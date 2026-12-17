@@ -71,7 +71,11 @@ Referencia conceptual: Cidef_bonos_dealers (README, docs/architecture.md y docs/
 | P3 — Comunicación | Plantilla determinista de aviso, criterios faltantes y explicación; registrar revisión médica. |
 | Evaluación | Comparar con etiquetas y baseline simple de palabras clave. |
 
-Flujo: nota original local → anonimización → extracción P1 → staging de evidencia → auditoría → P2 → P3 → revisión humana.
+Flujo: nota original local → anonimización → preparación de opciones P1 por backend → selección semántica acotada (LLM cuando corresponda) → validación/consolidación → P2 → P3 → revisión humana.
+
+**Principio acordado:** el LLM sólo elige dentro del pool determinado por backend; backend hace cruces, validaciones y cálculos. No hay decisión clínica a cargo del LLM.
+
+Ver [arquitectura funcional y contrato backend–LLM](docs/ARQUITECTURA.md): flujo, instancias, estados por actor, transacciones P1/P2, modelo lógico de ocho tablas y decisiones pendientes. La activación automática es propuesta funcional, no implementación ni decisión ratificada.
 
 ### Resguardos propuestos
 - Una cita redactada no se presenta como literal: usar únicamente fragmentos seguros que existan intactos en la nota original.
@@ -99,7 +103,11 @@ Trabajar por objetivos completos: auditar, diseñar, implementar, validar y docu
 |---|---|
 | Registrar bases y metodología | Registrado |
 | Incorporar y auditar ocho archivos originales | Completado — ver auditoría y respaldo |
-| Definir contratos, modelo de datos y baseline | Pendiente |
+| Definir flujo e instancias | Documentado como propuesta; ratificación pendiente |
+| Contrato backend–LLM con opciones acotadas | Principio acordado; contrato lógico documentado |
+| Responsabilidades y estados por actor | Documentados como modelo de trabajo |
+| Modelo de datos | Propuesta lógica documentada; esquema físico pendiente |
+| Definir baseline y pruebas | Pendiente |
 | Implementar privacidad y P1 | Pendiente |
 | Implementar P2 y P3 | Pendiente |
 | Ejecutar evaluación y validar CA1–CA7 | Pendiente |
@@ -107,7 +115,8 @@ Trabajar por objetivos completos: auditar, diseñar, implementar, validar y docu
 | Retirar este archivo de la entrega | Pendiente |
 
 ## 4. Decisiones pendientes
-- Cerrar arquitectura técnica, lenguaje, modelo y dependencias a partir de auditoría.
+- Ratificar flujo automático, enrutamiento de avisos y modelo lógico; cerrar contratos y esquema físico.
+- Seleccionar arquitectura técnica, lenguaje, modelo y dependencias a partir de auditoría.
 - Incorporar pruebas independientes de RUT (no detectado en el corpus), fechas límite, valores frontera, contradicciones y negaciones.
 - Definir estrategia de evaluación sin contaminación de etiquetas y protocolo de privacidad verificable.
 - Resolver posibles tensiones entre R3 (literalidad) y R6 (privacidad) sin alterar citas ni exponer PII.
@@ -118,5 +127,11 @@ Trabajar por objetivos completos: auditar, diseñar, implementar, validar y docu
 - Diez bloques de contacto ficticios: cuatro teléfonos y seis correos, todos con nombre; no se detectó RUT. Agregar prueba específica.
 - Originales intactos en `data/original/`; no incluir corpus original ni etiquetas en runtime, despliegue ni llamadas al modelo.
 - Siguiente objetivo: contratos de entrada/salida y modelo de datos P1–P2–P3, baseline y estrategia de validación.
+
+## 6. Avance objetivo 2 — diseño
+
+- Registro de arquitectura funcional en `docs/ARQUITECTURA.md`.
+- La selección semántica se limita a opciones y citas provistas por el backend, con abstención y validación; P2 es puramente determinista; P3 comunica mediante plantilla.
+- Flujo, estados por actor y modelo lógico respaldados; pendientes de ratificación funcional y cierre técnico. No se considera cerrada la arquitectura.
 
 No hay implementación ni resultados de evaluación certificados a esta fecha.
