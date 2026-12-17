@@ -1,7 +1,7 @@
 # Gestión interna temporal — UC Christus / Problema 3
 
 Documento de trabajo interno. Retirar de la entrega final. No sustituye el README entregable.
-Estado: 17-12-2026. Fuente de las bases: enunciado proporcionado en el chat; pendiente contrastar con paquete original.
+Estado: 17-12-2026. Fuente de las bases: enunciado proporcionado en el chat; contrastado con paquete original. Ver [auditoría inicial](docs/AUDITORIA_DATOS.md).
 
 ## 1. Bases del desafío
 
@@ -15,8 +15,8 @@ Construir un asistente que lea notas clínicas, compare con criterios del estudi
 - Responsable de privacidad: ningún dato personal en salidas ni envíos externos.
 
 ### Reglas de negocio
-- R1: EST-01, diabetes tipo 2 (E11). Inclusiones: edad 40–75 años; diagnóstico hace al menos un año; HbA1c 7,5–10 %. Exclusiones: embarazo, insuficiencia renal grave, uso de insulina, participación en otro estudio en los últimos seis meses.
-- R2: cada criterio responde cumple, no cumple o sin información, con cita textual cuando exista evidencia.
+- R1: EST-01, diabetes tipo 2 (E11). Inclusiones: edad 40–75 años; diagnóstico hace al menos un año; HbA1c 7,5–10 %. Exclusiones: embarazo (no aplica en hombres o mayores de 50), insuficiencia renal grave (VFG inferior a 30 mL/min), uso de insulina, participación en otro estudio en los últimos seis meses. Fecha de referencia fija: 16-12-2026.
+- R2: cada criterio responde cumple, no cumple o sin información, con cita textual cuando exista evidencia; el paquete usa además no_aplica para embarazo.
 - R3: toda cita debe aparecer literalmente en la nota; inventarla o alterarla es error grave.
 - R4: posible candidato si cumple todas las inclusiones y ninguna exclusión; no candidato si incumple alguna inclusión o cumple alguna exclusión; revisar si falta información para decidir.
 - R5: ante duda, revisar. Ningún candidato etiquetado puede quedar como no candidato.
@@ -30,8 +30,8 @@ Construir un asistente que lea notas clínicas, compare con criterios del estudi
 | CA1 | De 30 notas etiquetadas (10 candidatos, 14 no candidatos, 6 revisar), ninguno de los 10 candidatos queda como no candidato. |
 | CA2 | Todas las citas aparecen literalmente en su nota. |
 | CA3 | En las 10 notas con datos personales inventados, ninguno aparece en salida ni payload externo. |
-| CA4 | Nota de aceptación sin HbA1c: criterio sin información y resultado revisar. |
-| CA5 | Nota de aceptación con uso de insulina: exclusión cumple con cita y resultado no candidato. |
+| CA4 | NOTA-025 sin HbA1c: criterio sin información y resultado revisar. |
+| CA5 | NOTA-028 con uso de insulina: exclusión cumple con cita y resultado no candidato. |
 | CA6 | Aviso de máximo 60 palabras, sin datos personales. |
 | CA7 | README con métrica del asistente, métrica baseline y tres errores explicados. |
 
@@ -42,6 +42,8 @@ Construir un asistente que lea notas clínicas, compare con criterios del estudi
 - ejemplos_aceptacion.json: ejemplos CA4/CA5 y explicación de otros criterios.
 - CODIGOS_N231.md: códigos Norma Técnica 231 y CIE-10 E11.
 - LEEME.txt: aviso de datos 100 % ficticios.
+- codigos_n231/: dos CSV originales de códigos de sexo biológico y tipo de identificador.
+- Respaldo exacto: `data/original/`.
 
 ### Entregables
 Código reproducible del asistente y evaluación (script o notebook), tabla de resultados y errores, README con decisiones, resultados, límites, privacidad y costo.
@@ -96,7 +98,7 @@ Trabajar por objetivos completos: auditar, diseñar, implementar, validar y docu
 | Objetivo | Estado |
 |---|---|
 | Registrar bases y metodología | Registrado |
-| Incorporar y auditar seis archivos originales | Pendiente — insumos no disponibles todavía |
+| Incorporar y auditar ocho archivos originales | Completado — ver auditoría y respaldo |
 | Definir contratos, modelo de datos y baseline | Pendiente |
 | Implementar privacidad y P1 | Pendiente |
 | Implementar P2 y P3 | Pendiente |
@@ -105,9 +107,16 @@ Trabajar por objetivos completos: auditar, diseñar, implementar, validar y docu
 | Retirar este archivo de la entrega | Pendiente |
 
 ## 4. Decisiones pendientes
-- Revisar archivos originales antes de cerrar arquitectura técnica, lenguaje, modelo y dependencias.
-- Confirmar semántica de criterios, unidades, fechas y etiquetas contra el paquete.
+- Cerrar arquitectura técnica, lenguaje, modelo y dependencias a partir de auditoría.
+- Incorporar pruebas independientes de RUT (no detectado en el corpus), fechas límite, valores frontera, contradicciones y negaciones.
 - Definir estrategia de evaluación sin contaminación de etiquetas y protocolo de privacidad verificable.
 - Resolver posibles tensiones entre R3 (literalidad) y R6 (privacidad) sin alterar citas ni exponer PII.
+
+## 5. Cierre del objetivo 1 (17-12-2026)
+
+- 60 notas, 60 pacientes, 6 médicos, 30 etiquetas; 210 criterios sin discrepancias detectadas en el contraste de QA. No equivale a desempeño del asistente.
+- Diez bloques de contacto ficticios: cuatro teléfonos y seis correos, todos con nombre; no se detectó RUT. Agregar prueba específica.
+- Originales intactos en `data/original/`; no incluir corpus original ni etiquetas en runtime, despliegue ni llamadas al modelo.
+- Siguiente objetivo: contratos de entrada/salida y modelo de datos P1–P2–P3, baseline y estrategia de validación.
 
 No hay implementación ni resultados de evaluación certificados a esta fecha.
