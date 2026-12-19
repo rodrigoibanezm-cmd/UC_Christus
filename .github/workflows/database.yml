@@ -64,3 +64,5 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f db/tests/p3_atomic.sql
       - name: Local privacy and P3 integration
         run: python -m tests.integration_privacy
+      - name: P1 factual certification and concurrent sessions
+        run: python -m tests.integration_p1

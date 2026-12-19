@@ -1,5 +1,6 @@
 """Trusted origin orchestration. P1 facts and P3 commit together."""
 from dataclasses import dataclass
+from copy import deepcopy
 import hashlib
 import re
 from time import monotonic
@@ -87,7 +88,7 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                 _event(conn,ctx,rid,eid,"llm_requested",request_versions)
             call_start = monotonic()
             try:
-                response = selector.select(request)
+                response = selector.select(deepcopy(request))
                 facts[idx] = validate_selection(fact, request, response)
             except Exception:
                 with conn.transaction():
