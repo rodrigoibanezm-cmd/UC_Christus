@@ -1,6 +1,6 @@
 # Arquitectura funcional y contrato backend–LLM — EST-01
 
-Estado: arquitectura lógica consolidada para iniciar el modelo físico. Fecha: 19-12-2026. No implementada.
+Estado: arquitectura lógica consolidada y modelo físico validado en CI PostgreSQL. Fecha: 19-12-2026. Motores y despliegue pendientes.
 Fuentes: [requisitos del desafío](REQUISITOS.md), protocolo original y [auditoría de datos](AUDITORIA_DATOS.md). La [metodología de diseño](METODOLOGIA_DISENO.md) define las responsabilidades canónicas; [STATUS.md](../STATUS.md) mantiene el estado vigente.
 
 ## 1. Principio rector
@@ -221,8 +221,8 @@ El agente externo puede investigar, contrastar y explicar usando esas herramient
 | Evaluación automática por CSV y panel de avisos | Decisión técnica para prototipo; sin integración clínica ni correo real |
 | Responsabilidades/estados por actor | Documentados como modelo de trabajo |
 | Multi-tenant, P3 transversal, MCP de lectura y P4 externo | Diseño consolidado, sin implementación |
-| Modelo físico PostgreSQL | DDL y pruebas versionados; ejecución por verificar |
+| Modelo físico PostgreSQL | DDL y pruebas aprobados en CI; sin despliegue |
 | Stack, modelo IA, alojamiento, baseline y pruebas | Pendientes |
-| Código, infraestructura y resultados de evaluación | No implementados |
+| Código de aplicación, infraestructura y resultados de evaluación | No implementados |
 
-Siguiente objetivo: verificar pruebas de aislamiento y journal; después privacidad local. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
+Siguiente objetivo: privacidad local y evidencia literal segura. Pruebas de esquema aprobadas; controles clínicos pendientes. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
