@@ -45,7 +45,10 @@ ALTER TABLE actors FORCE ROW LEVEL SECURITY;
 ALTER TABLE tenant_memberships ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tenant_memberships FORCE ROW LEVEL SECURITY;
 CREATE POLICY tenant_self ON tenants FOR SELECT TO uc_runtime, uc_auditor
-    USING (tenant_id = uc.current_tenant() AND active);
+    USING (tenant_id = uc.current_tenant() AND active AND EXISTS (
+        SELECT 1 FROM uc.tenant_memberships m WHERE m.tenant_id = tenants.tenant_id
+        AND m.actor_id = uc.current_actor() AND m.active
+    ));
 CREATE POLICY actor_self ON actors FOR SELECT TO uc_runtime, uc_auditor
     USING (actor_id = uc.current_actor() AND active);
 CREATE POLICY membership_self ON tenant_memberships FOR SELECT TO uc_runtime, uc_auditor

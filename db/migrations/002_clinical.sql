@@ -82,7 +82,8 @@ CREATE TABLE evaluations (
     FOREIGN KEY (tenant_id, run_id) REFERENCES execution_runs,
     FOREIGN KEY (tenant_id, note_id) REFERENCES clinical_notes,
     FOREIGN KEY (tenant_id, study_version_id) REFERENCES studies,
-    CHECK ((pipeline_status IN ('p2_evaluado','aviso_generado')) = (result IS NOT NULL)),
+    CHECK (pipeline_status = 'error_tecnico' OR
+        ((pipeline_status IN ('p2_evaluado','aviso_generado')) = (result IS NOT NULL))),
     CHECK ((result IS NULL) = (completed_at IS NULL))
 );
 CREATE TABLE clinical_facts (
@@ -230,6 +231,16 @@ BEGIN
 END $$;
 CREATE TRIGGER evaluation_guard BEFORE INSERT ON evaluations
 FOR EACH ROW EXECUTE FUNCTION guard_evaluation();
+CREATE FUNCTION guard_evaluation_update() RETURNS trigger LANGUAGE plpgsql
+SET search_path = pg_catalog AS $
+BEGIN
+    IF OLD.result IS NOT NULL AND (NEW.result,NEW.completed_at) IS DISTINCT FROM (OLD.result,OLD.completed_at) THEN
+        RAISE EXCEPTION 'computed result immutable; reprocess in a new run' USING ERRCODE='23514';
+    END IF;
+    RETURN NEW;
+END $;
+CREATE TRIGGER evaluation_result_guard BEFORE UPDATE ON evaluations
+FOR EACH ROW EXECUTE FUNCTION guard_evaluation_update();
 
 -- Literal against the redacted note; original literal and privacy are checked locally.
 CREATE FUNCTION guard_evidence() RETURNS trigger LANGUAGE plpgsql
@@ -252,6 +263,10 @@ FOR EACH ROW EXECUTE FUNCTION guard_evidence();
 CREATE FUNCTION guard_alert() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER
 SET search_path = pg_catalog, uc AS $$
 BEGIN
+    IF NOT coalesce(uc.allowed_tenant(NEW.tenant_id,false),false) OR
+        NEW.source_tenant_id <> NEW.tenant_id OR NEW.destination_tenant_id <> NEW.tenant_id THEN
+        RAISE EXCEPTION 'delivery tenant denied' USING ERRCODE='23514';
+    END IF;
     IF NOT EXISTS (
         SELECT 1 FROM uc.evaluations e JOIN uc.clinical_notes n USING (tenant_id,note_id)
         JOIN uc.tenant_memberships m ON m.tenant_id=n.tenant_id AND m.actor_id=n.physician_actor_id

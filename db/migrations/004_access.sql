@@ -35,6 +35,6 @@ CREATE POLICY security_read ON security_events FOR SELECT TO uc_security USING (
 GRANT INSERT, SELECT ON security_events TO uc_security;
 -- No public execution of trigger helpers; trigger execution is internal.
 REVOKE EXECUTE ON FUNCTION guard_study(), guard_criterion(), guard_evaluation(),
-    guard_evidence(), guard_alert_event(), assign_journal_sequence(),
+    guard_evidence(), guard_evaluation_update(), guard_alert_event(), assign_journal_sequence(),
     require_ingress_event(), guard_run(), reject_history_change() FROM PUBLIC;
 COMMIT;
