@@ -94,7 +94,30 @@ class IntegrationP1(unittest.TestCase):
                 a,b = list(pool.map(lambda _:worker(),range(2)))
             self.assertEqual(a[0].evaluation_id,b[0].evaluation_id)
             self.assertEqual(a[1]+b[1],1)
+            # Fail the final semantic journal event after facts and links
+            # have been written. The whole P1 transaction must roll back.
+            fault_ctx = Context(A,ACTOR,uuid4())
+            fault_raw = "Edad 55 años. No usa insulina."
+            fault = admit(conn,fault_ctx,NoteInput("NOTA-991","PAC-991",PHYSICIAN,"7","1",fault_raw),
+                          fallback,evidence_store=store)
             conn.execute("RESET ROLE")
+            conn.execute("""ALTER TABLE uc.execution_journal ADD CONSTRAINT test_p1_failure
+                CHECK (event_type <> 'p1_completed') NOT VALID""")
+            try:
+                conn.execute("SET ROLE uc_runtime")
+                with self.assertRaises(P1Error):
+                    certify(conn,fault_ctx,fault.run_id,fault_raw,STUDY,store,fallback)
+            finally:
+                conn.execute("RESET ROLE")
+                conn.execute("ALTER TABLE uc.execution_journal DROP CONSTRAINT test_p1_failure")
+            fault_eval = conn.execute("SELECT evaluation_id,pipeline_status,result FROM uc.evaluations WHERE run_id=%s",
+                                      (fault.run_id,)).fetchone()
+            self.assertEqual(fault_eval[1:],("error_tecnico",None))
+            for table in ("clinical_facts","evidence_fragments","fact_evidence"):
+                self.assertEqual(conn.execute("SELECT count(*) FROM uc."+table+" WHERE evaluation_id=%s",
+                                              (fault_eval[0],)).fetchone()[0],0)
+            self.assertEqual(conn.execute("SELECT count(*) FROM uc.execution_journal WHERE run_id=%s AND event_type='p1_failed'",
+                                          (fault.run_id,)).fetchone()[0],1)
             for _,rid,raw,result in admissions:
                 facts = conn.execute("SELECT field_code,state FROM uc.clinical_facts WHERE evaluation_id=%s",
                                      (result.evaluation_id,)).fetchall()

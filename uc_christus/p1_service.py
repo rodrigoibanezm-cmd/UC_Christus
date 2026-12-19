@@ -78,6 +78,7 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                  hashlib.sha256(safe.text.encode()).hexdigest())).fetchone()[0]
         owned = True
         facts = list(extract(safe, sex))
+        model_calls = 0
         for idx, fact in enumerate(facts):
             if selector is None or fact.field_code != "insulin_current" or fact.state != "accepted":
                 continue
@@ -88,6 +89,7 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                 _event(conn,ctx,rid,eid,"llm_requested",request_versions)
             call_start = monotonic()
             try:
+                model_calls += 1
                 response = selector.select(deepcopy(request))
                 facts[idx] = validate_selection(fact, request, response)
             except Exception:
@@ -124,8 +126,8 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                                  (ctx.tenant_id,eid,fid,evidence_ids[ev]))
             conn.execute("UPDATE uc.evaluations SET pipeline_status='p1_validado' WHERE tenant_id=%s AND evaluation_id=%s",
                          (ctx.tenant_id,eid))
-            _event(conn,ctx,rid,eid,"p1_completed",versions,duration=int((monotonic()-started)*1000),
-                   cost=0 if selector is None else None)
+            _event(conn,ctx,rid,eid,"p1_completed",{**versions,"model_calls":model_calls},
+                   duration=int((monotonic()-started)*1000),cost=0 if model_calls==0 else None)
         return P1Result(rid,eid,"p1_validado")
     except Exception:
         # No partial facts, no clinical result. Do not overwrite a concurrent
@@ -135,10 +137,11 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                 with conn.transaction():
                     _context(conn, ctx)
                     if owned:
-                        conn.execute("""UPDATE uc.evaluations SET pipeline_status='error_tecnico'
-                            WHERE tenant_id=%s AND evaluation_id=%s AND pipeline_status='p1_en_curso'""",
-                            (ctx.tenant_id,eid))
-                        _event(conn,ctx,rid,eid,"p1_failed",versions,"p1_execution_failed")
+                        changed = conn.execute("""UPDATE uc.evaluations SET pipeline_status='error_tecnico'
+                            WHERE tenant_id=%s AND evaluation_id=%s AND pipeline_status='p1_en_curso'
+                            RETURNING evaluation_id""", (ctx.tenant_id,eid)).fetchone()
+                        if changed:
+                            _event(conn,ctx,rid,eid,"p1_failed",versions,"p1_execution_failed")
                     else:
                         # Only log on an origin belonging to this authenticated request.
                         if conn.execute("""SELECT 1 FROM uc.execution_runs WHERE tenant_id=%s AND run_id=%s
