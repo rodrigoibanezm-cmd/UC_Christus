@@ -7,7 +7,7 @@ Corte: 19-12-2026. Alcance: esquema SQL y pruebas de base de datos incorporados;
 | 0 | Insumos y auditoría | Terminado documental | data/original/ y docs/AUDITORIA_DATOS.md; 60 notas, 30 etiquetas; no certifica desempeño. |
 | 1 | Arquitectura y metodología | Terminado documental | docs/METODOLOGIA_DISENO.md, docs/ARQUITECTURA.md, docs/REQUISITOS.md, AGENTS.md; flujo, tenants, contratos, P3 y MCP definidos a nivel lógico. |
 | 2 | Modelo físico PostgreSQL | Terminado en CI | Cuatro migraciones, 17 tablas, pruebas de aislamiento y de integridad clínica; [CI 50531843786](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50531843786), SHA 93e7be0. Sin despliegue. |
-| 3 | Privacidad local | Pendiente — siguiente | Redacción, evidencia literal segura, bloqueo y pruebas PII. |
+| 3 | Privacidad local | Pendiente — siguiente tras fixes P3 | Redacción, evidencia literal segura, bloqueo y pruebas PII. |
 | 4 | P1 | Pendiente | Pool, contrato de selección, validación y abstención. |
 | 5 | P2 | Pendiente | Reglas versionadas, pruebas frontera y resultados reproducibles. |
 | 6 | Comunicación y P3 | Pendiente | P3 se implementa desde objetivo 2 y se integra en cada etapa; completar avisos, eventos humanos y reconstrucción. |
@@ -15,7 +15,14 @@ Corte: 19-12-2026. Alcance: esquema SQL y pruebas de base de datos incorporados;
 | 8 | Evaluación y entrega | Pendiente | Baseline, CA1–CA7, métricas, costo, errores, README reproducible y auditoría independiente. |
 
 ## Decisiones y límites
-Multi-tenant desde el ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local con activación automática y panel autenticado como decisiones técnicas del prototipo, no requisitos del enunciado. Sin correo real ni EHR real. P3 permanente y transversal. MCP de lectura fuera del flujo crítico. P4 externo sin orquestador propio. Pendientes: autenticación real, autorización fina de backend, integración transaccional P3 de las etapas futuras, stack, proveedor IA, transporte MCP y benchmark. CI de esquema aprobada; no se certifican CA1–CA7 ni controles de privacidad clínica. No ampliar alcance sin autorización.
+Multi-tenant desde el ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local con activación automática y panel autenticado como decisiones técnicas del prototipo, no requisitos del enunciado. Sin correo real ni EHR real. P3 permanente y transversal. MCP de lectura fuera del flujo crítico. P4 externo sin orquestador propio. Pendientes: autenticación real, autorización fina de backend, eventos semánticos P3 de las etapas futuras, stack, proveedor IA, transporte MCP y benchmark. CI de esquema aprobada; no se certifican CA1–CA7 ni controles de privacidad clínica. No ampliar alcance sin autorización.
 
 ## Siguiente objetivo
 Privacidad local: anonimizar nombres, teléfonos, correos y RUT; conservar citas literales seguras y registrar bloqueos P3. Probar corpus ficticio y casos independientes antes de conectar un LLM. Mantener P3 desde ingreso. Mantener originales intactos y fuera de despliegue. Sin provisionar servicios ni publicar aplicaciones sin autorización específica.
+
+## Auditoría del objetivo 2 — seguimiento
+- Alta: escritura operativa sin evento P3. Corrección en migración 005: triggers atómicos para mutaciones clínicas y configuración de estudios; CI pendiente.
+- Alta: nota sin vínculo directo al ingreso. Corrección en migración 005: run_id obligatorio y FK compuesta; CI pendiente.
+- Media: permisos específicos por actor — objetivo backend/autenticación, antes de exposición de API y panel (objetivos 4–6).
+- Media: pruebas concurrentes entre sesiones — antes de integración P1/P2 (objetivo 4).
+- Media: deduplicación de avisos por paciente y estudio — objetivo 6; definir política de reaviso antes de implementar.

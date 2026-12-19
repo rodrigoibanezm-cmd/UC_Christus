@@ -4,9 +4,9 @@ SET ROLE uc_runtime;
 BEGIN;
 SELECT set_config('uc.tenant_id','10000000-0000-0000-0000-000000000002',true),
        set_config('uc.actor_id','20000000-0000-0000-0000-000000000002',true);
-INSERT INTO clinical_notes (tenant_id,note_id,source_note_code,revision,patient_code,physician_actor_id,
+INSERT INTO clinical_notes (tenant_id,run_id,note_id,source_note_code,revision,patient_code,physician_actor_id,
     identifier_type,biological_sex_code,redacted_text,privacy_version)
-VALUES (current_tenant(),'70000000-0000-0000-0000-000000000002','TEST_NOTE',1,'PAC-001',
+VALUES (current_tenant(),start_run(current_tenant(),'60000000-0000-0000-0000-000000000003','integration'),'70000000-0000-0000-0000-000000000002','TEST_NOTE',1,'PAC-001',
     '20000000-0000-0000-0000-000000000004','test','test','Edad 55.','v1');
 COMMIT;
 BEGIN;
@@ -27,9 +27,9 @@ DECLARE a uuid := current_tenant();
         evidence uuid;
 BEGIN
     run := start_run(a,'60000000-0000-0000-0000-000000000002','integration');
-    INSERT INTO clinical_notes (tenant_id,note_id,source_note_code,revision,patient_code,physician_actor_id,
+    INSERT INTO clinical_notes (tenant_id,run_id,note_id,source_note_code,revision,patient_code,physician_actor_id,
         identifier_type,biological_sex_code,redacted_text,privacy_version)
-    VALUES (a,note,'TEST_NOTE',1,'PAC-001',physician,'test','test','Edad 55.','v1');
+    VALUES (a,run,note,'TEST_NOTE',1,'PAC-001',physician,'test','test','Edad 55.','v1');
     BEGIN
         INSERT INTO evaluations (tenant_id,run_id,note_id,study_version_id,engine_versions,input_fingerprint)
         VALUES (a,run,other_note,study,'{}',repeat('a',64));
@@ -51,8 +51,6 @@ BEGIN
     INSERT INTO criterion_facts VALUES (a,ev,criterion,fact);
     UPDATE evaluations SET pipeline_status='p2_evaluado',result='candidato',completed_at=clock_timestamp()
     WHERE tenant_id=a AND evaluation_id=ev;
-    INSERT INTO execution_journal (tenant_id,run_id,idempotency_key,evaluation_id,actor_id,stage,event_type)
-    VALUES (a,run,gen_random_uuid(),ev,current_actor(),'p2','p2_evaluado');
     BEGIN
         UPDATE evaluations SET result='no_candidato' WHERE evaluation_id=ev;
         RAISE EXCEPTION 'computed result overwritten';
@@ -78,8 +76,6 @@ BEGIN
     INSERT INTO medical_alerts (tenant_id,alert_id,evaluation_id,source_tenant_id,destination_tenant_id,
         physician_actor_id,message,template_version)
     VALUES (a,alert,ev,a,a,physician,'PAC-001 test','v1');
-    INSERT INTO execution_journal (tenant_id,run_id,idempotency_key,evaluation_id,actor_id,stage,event_type)
-    VALUES (a,run,gen_random_uuid(),ev,current_actor(),'communication','aviso_generado');
     BEGIN
         INSERT INTO alert_events (tenant_id,alert_id,actor_id,event_type,idempotency_key)
         VALUES (a,alert,physician,'visto',gen_random_uuid());
@@ -92,9 +88,6 @@ SELECT set_config('uc.tenant_id','10000000-0000-0000-0000-000000000001',true),
        set_config('uc.actor_id','20000000-0000-0000-0000-000000000003',true);
 INSERT INTO alert_events (tenant_id,alert_id,actor_id,event_type,idempotency_key)
 VALUES (current_tenant(),'90000000-0000-0000-0000-000000000001',current_actor(),'visto',gen_random_uuid());
-INSERT INTO execution_journal (tenant_id,run_id,idempotency_key,evaluation_id,actor_id,stage,event_type)
-SELECT tenant_id,run_id,gen_random_uuid(),evaluation_id,current_actor(),'medical','visto'
-FROM evaluations WHERE evaluation_id='80000000-0000-0000-0000-000000000001';
 COMMIT;
 RESET ROLE;
 SELECT 'clinical integrity and delivery checks passed' AS result;

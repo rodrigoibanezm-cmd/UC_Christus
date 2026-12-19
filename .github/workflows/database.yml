@@ -46,3 +46,4 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
           psql -X -v ON_ERROR_STOP=1 -f db/tests/isolation.sql
           psql -X -v ON_ERROR_STOP=1 -f db/tests/clinical.sql
+          psql -X -v ON_ERROR_STOP=1 -f db/tests/p3_atomic.sql

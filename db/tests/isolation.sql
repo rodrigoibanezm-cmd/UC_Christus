@@ -49,9 +49,9 @@ BEGIN
         RAISE EXCEPTION 'run without journal allowed';
     EXCEPTION WHEN check_violation THEN NULL; END;
     BEGIN
-        INSERT INTO clinical_notes (tenant_id,source_note_code,revision,patient_code,physician_actor_id,
+        INSERT INTO clinical_notes (tenant_id,run_id,source_note_code,revision,patient_code,physician_actor_id,
             identifier_type,biological_sex_code,redacted_text,privacy_version)
-        VALUES (a,'TEST_CROSS',1,'PAC-001','20000000-0000-0000-0000-000000000004','test','test','safe','v1');
+        VALUES (a,run,'TEST_CROSS',1,'PAC-001','20000000-0000-0000-0000-000000000004','test','test','safe','v1');
         RAISE EXCEPTION 'cross physician FK allowed';
     EXCEPTION WHEN foreign_key_violation THEN NULL; END;
     PERFORM set_config('uc.tenant_id',b::text,true);

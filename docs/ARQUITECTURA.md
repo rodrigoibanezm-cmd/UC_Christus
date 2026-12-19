@@ -156,7 +156,7 @@ Eventos médicos se registran append-only con código de actor autorizado, fecha
 
 P3 registra desde el primer ingreso admitido, antes de P1, y también los casos bloqueados, fallidos, descartados o sin aviso. Un run_id correlaciona eventos y referencias de evidencia, versiones de protocolo, privacidad, extractor, modelo/prompt, motor de reglas y plantilla; estados, motivos, intentos, duración y costo cuando esté disponible (desconocido no es cero). No guardar notas crudas, PII, prompts sensibles ni mapas de identidad. Los eventos de seguridad sin tenant verificable se registran en un ámbito restringido separado, sin inventar un tenant ni divulgar datos. Los bloqueos locales sin conexión conservan registro seguro local y se sincronizan cuando exista un canal autorizado; no se afirma persistencia remota sin confirmación.
 
-Journal append-only para runtime; correcciones y reejecuciones generan nuevos eventos y referencias a la ejecución previa. Estado de negocio y evento correspondiente se confirman en la misma transacción cuando comparten base de datos. Si no se puede persistir el evento crítico, no se confirma el avance ni se emite aviso. Reintentos con claves de idempotencia. La revisión humana no sobrescribe P1/P2. Persistencia durante el ciclo de vida del prototipo; retención clínica real fuera de alcance. La auditoría debe reconstruir cualquier resultado desde referencias y versiones sin depender de logs efímeros.
+Journal append-only para runtime; correcciones y reejecuciones generan nuevos eventos y referencias a la ejecución previa. Estado de negocio y evento correspondiente se confirman en la misma transacción. La migración 005 automatiza el journal de mutaciones clínicas y configuración de estudios mediante triggers; los eventos sin mutación se registran explícitamente. Si no se puede persistir el evento crítico, no se confirma el avance ni se emite aviso. Reintentos con claves de idempotencia. La revisión humana no sobrescribe P1/P2. Persistencia durante el ciclo de vida del prototipo; retención clínica real fuera de alcance. La auditoría debe reconstruir cualquier resultado desde referencias y versiones sin depender de logs efímeros.
 
 ## 6. Modelo de datos lógico (propuesta PostgreSQL)
 
@@ -168,7 +168,7 @@ Ocho entidades funcionales originales, ampliadas con cuatro entidades de control
 | actors | actor_id (PK), subject_ref, status | Identidad opaca autenticada, sin PII clínica. |
 | tenant_memberships | tenant_id, actor_id, role, status | Membresía y rol; PK compuesta. |
 | execution_journal | tenant_id, event_id, run_id, sequence, event_type, stage, actor_ref, safe_refs, versions, reason_code, occurred_at | P3 append-only; UNIQUE(tenant_id, run_id, sequence); admite ejecución bloqueada sin evaluation_id. |
-| clinical_notes | note_id (PK), patient_code, physician_code, identifier_type, biological_sex_code, redacted_text, revision, privacy_status, privacy_version, created_at | Nota depurada y metadatos mínimos; múltiples notas por paciente. Identidad lógica de nota + revisión inmutable. |
+| clinical_notes | note_id (PK), run_id de origen obligatorio, patient_code, physician_code, identifier_type, biological_sex_code, redacted_text, revision, privacy_status, privacy_version, created_at | Nota depurada y metadatos mínimos; múltiples notas por paciente. Identidad lógica de nota + revisión inmutable. |
 | studies | study_version_id (PK), study_code, version, reference_date, status, published_at | Versionar estudios; UNIQUE(study_code, version). |
 | study_criteria | criterion_id (PK), study_version_id (FK), criterion_code, kind, rule_type, parameters, order | Configuración versionada; UNIQUE(study_version_id, criterion_code); reglas de catálogo y parámetros tipados, no código arbitrario. |
 | evaluations | evaluation_id (PK), run_id, note_id (FK), study_version_id (FK), reference_date, pipeline_status, result, engine_versions, input_fingerprint, created_at, completed_at | Ejecución correlacionada, histórica; re-procesar crea otra ejecución. Clave de idempotencia por revisión, versión y solicitud, para evitar avisos duplicados. |
@@ -194,7 +194,7 @@ erDiagram
     medical_alerts ||--o{ alert_events : registra
 ```
 
-El esquema físico usa tablas puente para evidencia y hechos, execution_runs para ingreso sin evaluación, y security_events separado para identidad no verificable. Las referencias de pertenencia son FK compuestas. JSONB se reserva para valores, parámetros y metadatos estructurados. Ver MODELO_DATOS.md. Nada de etiquetas entra en el esquema operativo. El corpus de evaluación se lee localmente aparte. Las notas originales y mapas de identidad/redacción no forman parte del modelo desplegado.
+El esquema físico usa tablas puente para evidencia y hechos, execution_runs para ingreso sin evaluación, y security_events separado para identidad no verificable y study_journal para configuración sin ingreso clínico. Las referencias de pertenencia son FK compuestas. JSONB se reserva para valores, parámetros y metadatos estructurados. Ver MODELO_DATOS.md. Nada de etiquetas entra en el esquema operativo. El corpus de evaluación se lee localmente aparte. Las notas originales y mapas de identidad/redacción no forman parte del modelo desplegado.
 
 ## 7. MCP de auditoría y P4
 

@@ -16,8 +16,25 @@ INSERT INTO tenant_memberships (tenant_id,actor_id,role_code) VALUES
 ('10000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000004','physician'),
 ('10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000005','auditor');
 -- Identical logical IDs across tenants intentionally exercise composite keys.
-INSERT INTO studies (tenant_id,study_version_id,study_code,version,reference_date)
-SELECT tenant_id,'40000000-0000-0000-0000-000000000001','TEST',1,'2026-12-16' FROM tenants;
-INSERT INTO study_criteria (tenant_id,study_version_id,criterion_id,criterion_code,kind,rule_type,parameters,ordinal)
-SELECT tenant_id,study_version_id,'50000000-0000-0000-0000-000000000001','TEST_AGE','inclusion','range','{}',1 FROM studies;
-UPDATE studies SET status='published',published_at=clock_timestamp();
+-- Configuration writes also require a valid actor context.
+BEGIN;
+SET LOCAL ROLE uc_runtime;
+DO $$
+DECLARE i integer;
+        t uuid;
+        a uuid;
+BEGIN
+    FOR i IN 1..2 LOOP
+        t := ('10000000-0000-0000-0000-00000000000' || i)::uuid;
+        a := ('20000000-0000-0000-0000-00000000000' || i)::uuid;
+        PERFORM set_config('uc.tenant_id',t::text,true);
+        PERFORM set_config('uc.actor_id',a::text,true);
+        INSERT INTO studies (tenant_id,study_version_id,study_code,version,reference_date)
+        VALUES (t,'40000000-0000-0000-0000-000000000001','TEST',1,'2026-12-16');
+        INSERT INTO study_criteria (tenant_id,study_version_id,criterion_id,criterion_code,kind,rule_type,parameters,ordinal)
+        VALUES (t,'40000000-0000-0000-0000-000000000001','50000000-0000-0000-0000-000000000001',
+            'TEST_AGE','inclusion','range','{}',1);
+        UPDATE studies SET status='published',published_at=clock_timestamp() WHERE tenant_id=t;
+    END LOOP;
+END $$;
+COMMIT;
