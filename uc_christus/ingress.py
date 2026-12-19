@@ -81,14 +81,15 @@ def _event(conn, ctx, run_id, kind, reason, duration):
     )
 
 
-def _fallback(path: Path, ctx: Context, run_id: UUID | None):
+def _fallback(path: Path, ctx: Context, run_id: UUID | None, *,
+              event="privacy_persistence_failed", version=VERSION):
     """Restricted local P3 incident record when remote persistence is uncertain.
     No raw data, source identifiers, error details or automatic replay.
     """
     record = json.dumps({
         "tenant_id": str(ctx.tenant_id), "actor_id": str(ctx.actor_id),
         "request_id": str(ctx.request_id), "run_id": str(run_id) if run_id else None,
-        "event": "privacy_persistence_failed", "version": VERSION,
+        "event": event, "version": version,
         "at": datetime.now(timezone.utc).isoformat(),
     }, separators=(",", ":")).encode() + b"\n"
     # Linux local origin; configured private directory, not a shared log sink.

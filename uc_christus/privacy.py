@@ -6,7 +6,7 @@ name dictionary, patient-specific exceptions or free-text pass-through.
 from dataclasses import dataclass, field
 import re
 
-VERSION = "privacy-est01-1.1.0"
+VERSION = "privacy-est01-1.2.0"
 MAX_CHARS = 16000
 
 MONTH = r"(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)"
@@ -46,6 +46,15 @@ CLINICAL = re.compile(
         rf"HbA1c {NUM} %",
         rf"VFG {NUM} mL/min",
         rf"Edad {AGE} años",
+        rf"Paciente de {AGE} años",
+        rf"Hemoglobina glicosilada {NUM}(?: %)?",
+        rf"Diabetes mellitus tipo [12](?: diagnosticada en {MONTH} de {YEAR}| desde {YEAR}| en control regular)?",
+        r"Usa insulina",
+        r"Insulina suspendida",
+        r"Uso previo de insulina",
+        r"Uso de insulina no confirmado",
+        r"Embarazo no confirmado",
+        r"Participación en estudio no confirmada",
     ]) + r")\.(?=\s|$)"
 )
 # Names are not recognizable from arbitrary prose by regex. Only the

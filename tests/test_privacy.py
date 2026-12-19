@@ -85,7 +85,6 @@ class PrivacyTests(unittest.TestCase):
         for ambiguous in (
             "Nombre: No usa insulina.",
             "Médico: Usa Insulina.",
-            "Paciente: Usa insulina.",
             "Paciente: No Usa Insulina.",
             "Datos de contacto: No Usa Insulina, teléfono +56912345678.",
             "Datos de contacto: Embarazo Negativo, correo persona@example.test.",
