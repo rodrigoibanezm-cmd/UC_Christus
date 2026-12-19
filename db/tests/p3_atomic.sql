@@ -92,4 +92,34 @@ DO $$ BEGIN
 END $$;
 COMMIT;
 RESET ROLE;
+-- Fault injection on the journal itself, not on the business table.
+-- The NOT VALID check leaves prior events intact but rejects new note events.
+ALTER TABLE execution_journal ADD CONSTRAINT test_journal_failure
+    CHECK (entity_type IS DISTINCT FROM 'clinical_notes') NOT VALID;
+SET ROLE uc_runtime;
+BEGIN;
+SELECT set_config('uc.tenant_id','10000000-0000-0000-0000-000000000001',true),
+       set_config('uc.actor_id','20000000-0000-0000-0000-000000000001',true);
+DO $$
+DECLARE rid uuid;
+        failed_constraint text;
+BEGIN
+    rid := start_run(current_tenant(),gen_random_uuid(),'integration');
+    BEGIN
+        INSERT INTO clinical_notes (tenant_id,run_id,source_note_code,revision,patient_code,physician_actor_id,
+            identifier_type,biological_sex_code,redacted_text,privacy_version)
+        VALUES (current_tenant(),rid,'P3_FAILURE',1,'PAC-004','20000000-0000-0000-0000-000000000003',
+            'test','test','Texto seguro.','v1');
+        RAISE EXCEPTION 'journal failure did not stop business write';
+    EXCEPTION WHEN check_violation THEN
+        GET STACKED DIAGNOSTICS failed_constraint = CONSTRAINT_NAME;
+        IF failed_constraint IS DISTINCT FROM 'test_journal_failure' THEN RAISE; END IF;
+    END;
+    IF EXISTS (SELECT 1 FROM clinical_notes WHERE run_id=rid)
+        OR (SELECT count(*) FROM execution_journal WHERE run_id=rid) <> 1
+    THEN RAISE EXCEPTION 'journal failure left a partial write'; END IF;
+END $$;
+COMMIT;
+RESET ROLE;
+ALTER TABLE execution_journal DROP CONSTRAINT test_journal_failure;
 SELECT 'P3 atomic mutation and pre-evaluation trace checks passed' AS result;
