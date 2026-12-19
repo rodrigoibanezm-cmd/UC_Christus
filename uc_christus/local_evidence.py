@@ -91,8 +91,9 @@ class LocalEvidenceStore:
             try:
                 os.link(temp, name, src_dir_fd=fd, dst_dir_fd=fd, follow_symlinks=False)
             except FileExistsError:
-                if self._read(fd, name) != data:
-                    raise PrivacyBlocked("evidence_manifest_conflict")
+                pass  # the existing immutable record must match below
+            if self._read(fd, name) != data:
+                raise PrivacyBlocked("evidence_manifest_conflict")
             os.fsync(fd)
         finally:
             try:

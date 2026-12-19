@@ -89,6 +89,7 @@ class PrivacyTests(unittest.TestCase):
             "Paciente: No Usa Insulina.",
             "Datos de contacto: No Usa Insulina, teléfono +56912345678.",
             "Datos de contacto: Embarazo Negativo, correo persona@example.test.",
+            "Datos de contacto: Hipertensión Arterial, correo persona@example.test.",
             "Datos de contacto: Persona Ficticia, teléfono +56912345678. Sin insulina.",
         ):
             with self.assertRaises(PrivacyBlocked):

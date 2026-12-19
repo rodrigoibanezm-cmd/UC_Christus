@@ -113,6 +113,16 @@ class IntegrationTests(unittest.TestCase):
                                               (result.run_id,)).fetchone()[0], 0)
                 self.assertEqual(conn.execute("SELECT event_type FROM uc.execution_journal WHERE run_id=%s ORDER BY sequence",
                                               (result.run_id,)).fetchall(), [("recibido",), ("bloqueado_privacidad",)])
+            # The manifest written before the induced remote failure is an orphan.
+            # A fresh authorized reader must not recover it as admitted evidence.
+            orphan = incidents[2]
+            orphan_run = UUID(orphan["run_id"])
+            self.assertTrue((directory / f"{A}_{orphan_run}.json").is_file())
+            with psycopg.connect(autocommit=True) as fresh:
+                fresh.execute("SET ROLE uc_runtime")
+                with self.assertRaises(PrivacyBlocked):
+                    recover_evidence(fresh, Context(A, ACTOR, UUID(orphan["request_id"])),
+                                     orphan_run, "Edad 55 años.", store)
             for incident in incidents[1:]:
                 self.assertEqual(conn.execute("SELECT event_type FROM uc.execution_journal WHERE run_id=%s ORDER BY sequence",
                                               (incident["run_id"],)).fetchall(), [("recibido",), ("error_privacidad",)])

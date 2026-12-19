@@ -68,7 +68,10 @@ CLINICAL_WORD = re.compile(
     r"embaraz\w*|gestaci[oó]n|renal|insuficiencia|enfermedad|estudio|particip\w*|"
     r"diagn[oó]stic\w*|edad|paciente|medicaci[oó]n|medicamento\w*|metformina|"
     r"glargina|nph|hba1c|vfg|glicemia|creatinina|negativ\w*|positiv\w*|"
-    r"actual\w*|previo\w*|suspend\w*|antecedente\w*|refiere|presenta|niega)\b",
+    r"actual\w*|previo\w*|suspend\w*|antecedente\w*|refiere|presenta|niega|"
+    r"hipertensi[oó]n|arterial|control|regular|examen\w*|f[ií]sico|hallazgo\w*|"
+    r"colesterol|peso|estable|lesi[oó]n\w*|s[ií]ntoma\w*|presi[oó]n|adherencia|"
+    r"tratad\w*|medic\w*|dosis|alerg\w*|dolor|fiebre|cr[oó]nic\w*|grave)\b",
     re.IGNORECASE,
 )
 PRIVATE = re.compile(
