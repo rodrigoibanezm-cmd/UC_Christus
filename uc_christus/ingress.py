@@ -103,6 +103,19 @@ def _fallback(path: Path, ctx: Context, run_id: UUID | None):
         os.close(fd)
 
 
+def _terminal(conn, ctx, run_id):
+    return conn.execute(
+        """SELECT 1 FROM uc.execution_journal WHERE tenant_id=%s AND run_id=%s
+        AND stage='privacy' AND event_type IN ('privacidad_validada','bloqueado_privacidad','error_privacidad')""",
+        (ctx.tenant_id, run_id),
+    ).fetchone()
+
+
+def _lock_run(conn, ctx, run_id):
+    conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s::text || %s::text,0))",
+                 (ctx.tenant_id, run_id))
+
+
 def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path) -> Admission:
     """Connection must be idle and use a trusted non-owner runtime login.
 
@@ -123,14 +136,8 @@ def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path) -> Admission
                                   (ctx.tenant_id, ctx.request_id, ctx.source_role)).fetchone()[0]
         with conn.transaction():
             _context(conn, ctx)
-            conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s::text || %s::text,0))",
-                         (ctx.tenant_id, run_id))
-            terminal = conn.execute(
-                """SELECT 1 FROM uc.execution_journal WHERE tenant_id=%s AND run_id=%s
-                AND stage='privacy' AND event_type IN ('privacidad_validada','bloqueado_privacidad','error_privacidad')""",
-                (ctx.tenant_id, run_id),
-            ).fetchone()
-            if terminal:
+            _lock_run(conn, ctx, run_id)
+            if _terminal(conn, ctx, run_id):
                 return Admission(run_id, None, "solicitud_ya_procesada")
             try:
                 note.validate()
@@ -153,7 +160,20 @@ def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path) -> Admission
             _event(conn, ctx, run_id, "privacidad_validada", None, int((monotonic()-started)*1000))
         return Admission(run_id, note_id, "privacidad_validada", safe)
     except Exception:
-        # Database/commit failure: no dispatch. Record a safe local incident.
+        # Database/commit failure: no dispatch. If ingress is confirmed and
+        # the DB is reachable, record a terminal technical event in a new
+        # transaction. An ambiguous commit may already have a terminal event.
+        if run_id is not None:
+            try:
+                if conn.info.transaction_status.name == "IDLE":
+                    with conn.transaction():
+                        _context(conn, ctx)
+                        _lock_run(conn, ctx, run_id)
+                        if not _terminal(conn, ctx, run_id):
+                            _event(conn, ctx, run_id, "error_privacidad", "persistence_failed",
+                                   int((monotonic()-started)*1000))
+            except Exception:
+                pass  # local incident is mandatory below
         # Never expose driver exceptions (which can contain SQL values).
         try:
             _fallback(fallback_path, ctx, run_id)

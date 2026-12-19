@@ -35,7 +35,7 @@ class IntegrationTests(unittest.TestCase):
                                  row["tipo_identificador"], row["sexo_biologico_codigo"], row["texto"])
                 result = admit(conn, ctx, note, fallback)
                 self.assertEqual(result.status, "privacidad_validada")
-                self.assertEqual(result.external_payload()["text"], row["texto"].partition("Datos de contacto:")[0].rstrip())
+                self.assertTrue(result.external_payload()["text"] == row["texto"].partition("Datos de contacto:")[0].rstrip(), "payload mismatch")
                 runs.append(result.run_id)
                 repeat = admit(conn, ctx, note, fallback)
                 self.assertEqual(repeat.status, "solicitud_ya_procesada")
@@ -77,7 +77,7 @@ class IntegrationTests(unittest.TestCase):
             for rid, raw in zip(runs, (row["texto"] for row in rows)):
                 saved = conn.execute("SELECT redacted_text FROM uc.clinical_notes WHERE tenant_id=%s AND run_id=%s",
                                      (A, rid)).fetchone()[0]
-                self.assertEqual(saved, raw.partition("Datos de contacto:")[0].rstrip())
+                self.assertTrue(saved == raw.partition("Datos de contacto:")[0].rstrip(), "persisted text mismatch")
                 events = conn.execute("SELECT event_type FROM uc.execution_journal WHERE tenant_id=%s AND run_id=%s ORDER BY sequence",
                                       (A, rid)).fetchall()
                 self.assertEqual(events, [("recibido",), ("nota_persistida",), ("privacidad_validada",)])
@@ -87,8 +87,8 @@ class IntegrationTests(unittest.TestCase):
                 self.assertEqual(conn.execute("SELECT event_type FROM uc.execution_journal WHERE run_id=%s ORDER BY sequence",
                                               (result.run_id,)).fetchall(), [("recibido",), ("bloqueado_privacidad",)])
             for incident in incidents[1:]:
-                self.assertEqual(conn.execute("SELECT event_type FROM uc.execution_journal WHERE run_id=%s",
-                                              (incident["run_id"],)).fetchall(), [("recibido",)])
+                self.assertEqual(conn.execute("SELECT event_type FROM uc.execution_journal WHERE run_id=%s ORDER BY sequence",
+                                              (incident["run_id"],)).fetchall(), [("recibido",), ("error_privacidad",)])
             self.assertEqual(conn.execute("SELECT count(*) FROM uc.clinical_notes WHERE source_note_code IN ('NOTA-904','NOTA-905')").fetchone()[0], 0)
 
 

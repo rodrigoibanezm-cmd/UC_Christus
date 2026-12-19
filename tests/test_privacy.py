@@ -20,21 +20,21 @@ class PrivacyTests(unittest.TestCase):
             # intended removal. No labels or note IDs used in the detector.
             prefix, marker, private = raw.partition("Datos de contacto:")
             safe = sanitize(raw)
-            self.assertEqual(safe.text, prefix.rstrip())
+            self.assertTrue(safe.text == prefix.rstrip(), 'clinical text mismatch')
             self.assertEqual(safe.removed_fields, int(bool(marker)))
             payload = safe.external_payload()
             self.assertEqual(set(payload), {"text"})
-            self.assertEqual(payload["text"], safe.text)
-            self.assertEqual(safe.evidence(0, len(safe.text)), prefix.rstrip())
+            self.assertTrue(payload["text"] == safe.text, "payload mismatch")
+            self.assertTrue(safe.evidence(0, len(safe.text)) == prefix.rstrip(), 'literal mismatch')
             for span in safe.ranges:
-                self.assertEqual(safe.text[span.safe_start:span.safe_end],
-                                 raw[span.original_start:span.original_end])
+                self.assertTrue(safe.text[span.safe_start:span.safe_end] ==
+                                raw[span.original_start:span.original_end], 'offset mismatch')
             if marker:
                 contact_count += 1
                 name, _, contact = private.strip().partition(",")
                 value = contact.strip().split(" ", 1)[1].rstrip(".")
-                self.assertNotIn(name, json.dumps(payload, ensure_ascii=False))
-                self.assertNotIn(value, json.dumps(payload, ensure_ascii=False))
+                self.assertFalse(name in json.dumps(payload, ensure_ascii=False), 'name leak')
+                self.assertFalse(value in json.dumps(payload, ensure_ascii=False), 'contact leak')
                 phone_count += "teléfono" in contact
                 email_count += "correo" in contact
         self.assertEqual((contact_count, phone_count, email_count), (10, 4, 6))
