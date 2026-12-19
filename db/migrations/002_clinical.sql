@@ -232,13 +232,13 @@ END $$;
 CREATE TRIGGER evaluation_guard BEFORE INSERT ON evaluations
 FOR EACH ROW EXECUTE FUNCTION guard_evaluation();
 CREATE FUNCTION guard_evaluation_update() RETURNS trigger LANGUAGE plpgsql
-SET search_path = pg_catalog AS $
+SET search_path = pg_catalog AS $guard$
 BEGIN
     IF OLD.result IS NOT NULL AND (NEW.result,NEW.completed_at) IS DISTINCT FROM (OLD.result,OLD.completed_at) THEN
         RAISE EXCEPTION 'computed result immutable; reprocess in a new run' USING ERRCODE='23514';
     END IF;
     RETURN NEW;
-END $;
+END $guard$;
 CREATE TRIGGER evaluation_result_guard BEFORE UPDATE ON evaluations
 FOR EACH ROW EXECUTE FUNCTION guard_evaluation_update();
 
