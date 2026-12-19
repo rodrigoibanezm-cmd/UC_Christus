@@ -1,6 +1,6 @@
 # Arquitectura funcional y contrato backend–LLM — EST-01
 
-Estado: arquitectura lógica consolidada, modelo físico y privacidad local sintética validados en CI. Fecha: 19-12-2026. P1/P2 y despliegue pendientes.
+Estado: arquitectura lógica consolidada, modelo físico, privacidad local sintética y P1 validados en CI. Fecha: 19-12-2026. P2 y despliegue pendientes.
 Fuentes: [requisitos del desafío](REQUISITOS.md), protocolo original y [auditoría de datos](AUDITORIA_DATOS.md). La [metodología de diseño](METODOLOGIA_DISENO.md) define las responsabilidades canónicas; [STATUS.md](../STATUS.md) mantiene el estado vigente.
 
 ## 1. Principio rector
@@ -215,14 +215,14 @@ El agente externo puede investigar, contrastar y explicar usando esas herramient
 
 | Decisión | Estado |
 |---|---|
-| Privacidad local y separación P1/P2/P3 | Gate local implementado y probado; P1/P2 pendientes |
+| Privacidad local y separación P1/P2/P3 | Gate local y P1 implementados y probados; P2 pendiente |
 | Backend construye pool acotado; LLM sólo selecciona; backend valida/cruza/calcula | Acordada como principio de diseño |
-| Contrato de IDs/estados y validación de selección | Propuesta técnica derivada del principio; documentada |
+| Contrato de IDs/estados y validación de selección | Implementado; selector simulado en CI, proveedor real pendiente |
 | Evaluación automática por CSV y panel de avisos | Decisión técnica para prototipo; sin integración clínica ni correo real |
 | Responsabilidades/estados por actor | Documentados como modelo de trabajo |
 | Multi-tenant, P3 transversal, MCP de lectura y P4 externo | Diseño consolidado, sin implementación |
 | Modelo físico PostgreSQL | DDL y pruebas aprobados en CI; sin despliegue |
 | Stack, modelo IA, alojamiento, baseline y pruebas | Pendientes |
-| Código de aplicación, infraestructura y resultados de evaluación | No implementados |
+| Código de aplicación, infraestructura y resultados de evaluación | Privacidad y P1 implementados; infraestructura y evaluación clínica pendientes |
 
-Siguiente objetivo: auditoría independiente de privacidad y después P1. Ver [contrato de privacidad](PRIVACIDAD.md), gramática clínica positiva y bloqueo de texto desconocido; pruebas de esquema y privacidad sintética aprobadas, controles clínicos pendientes. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
+Siguiente objetivo: auditoría independiente de P1 y después P2. Ver [contrato de privacidad](PRIVACIDAD.md) y [P1 implementado](P1.md); esquema, privacidad y P1 aprobados en CI con selector simulado, sin proveedor real ni benchmark clínico. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
