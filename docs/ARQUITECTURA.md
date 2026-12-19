@@ -1,6 +1,6 @@
 # Arquitectura funcional y contrato backend–LLM — EST-01
 
-Estado: arquitectura lógica consolidada y modelo físico validado en CI PostgreSQL. Fecha: 19-12-2026. Motores y despliegue pendientes.
+Estado: arquitectura lógica consolidada, modelo físico y privacidad local sintética validados en CI. Fecha: 19-12-2026. P1/P2 y despliegue pendientes.
 Fuentes: [requisitos del desafío](REQUISITOS.md), protocolo original y [auditoría de datos](AUDITORIA_DATOS.md). La [metodología de diseño](METODOLOGIA_DISENO.md) define las responsabilidades canónicas; [STATUS.md](../STATUS.md) mantiene el estado vigente.
 
 ## 1. Principio rector
@@ -154,7 +154,7 @@ Eventos médicos se registran append-only con código de actor autorizado, fecha
 
 ### P3 — journal permanente
 
-P3 registra desde el primer ingreso admitido, antes de P1, y también los casos bloqueados, fallidos, descartados o sin aviso. Un run_id correlaciona eventos y referencias de evidencia, versiones de protocolo, privacidad, extractor, modelo/prompt, motor de reglas y plantilla; estados, motivos, intentos, duración y costo cuando esté disponible (desconocido no es cero). No guardar notas crudas, PII, prompts sensibles ni mapas de identidad. Los eventos de seguridad sin tenant verificable se registran en un ámbito restringido separado, sin inventar un tenant ni divulgar datos. Los bloqueos locales sin conexión conservan registro seguro local y se sincronizan cuando exista un canal autorizado; no se afirma persistencia remota sin confirmación.
+P3 registra desde el primer ingreso admitido, antes de P1, y también los casos bloqueados, fallidos, descartados o sin aviso. Un run_id correlaciona eventos y referencias de evidencia, versiones de protocolo, privacidad, extractor, modelo/prompt, motor de reglas y plantilla; estados, motivos, intentos, duración y costo cuando esté disponible (desconocido no es cero). No guardar notas crudas, PII, prompts sensibles ni mapas de identidad. Los eventos de seguridad sin tenant verificable se registran en un ámbito restringido separado, sin inventar un tenant ni divulgar datos. Los fallos de persistencia conservan registro seguro local (implementado); reconciliación/sincronización autorizada pendiente. No se afirma persistencia remota sin confirmación.
 
 Journal append-only para runtime; correcciones y reejecuciones generan nuevos eventos y referencias a la ejecución previa. Estado de negocio y evento correspondiente se confirman en la misma transacción. La migración 005 automatiza el journal de mutaciones clínicas y configuración de estudios mediante triggers; los eventos sin mutación se registran explícitamente. Si no se puede persistir el evento crítico, no se confirma el avance ni se emite aviso. Reintentos con claves de idempotencia. La revisión humana no sobrescribe P1/P2. Persistencia durante el ciclo de vida del prototipo; retención clínica real fuera de alcance. La auditoría debe reconstruir cualquier resultado desde referencias y versiones sin depender de logs efímeros.
 
@@ -215,7 +215,7 @@ El agente externo puede investigar, contrastar y explicar usando esas herramient
 
 | Decisión | Estado |
 |---|---|
-| Privacidad local y separación P1/P2/P3 | Acordada |
+| Privacidad local y separación P1/P2/P3 | Gate local implementado y probado; P1/P2 pendientes |
 | Backend construye pool acotado; LLM sólo selecciona; backend valida/cruza/calcula | Acordada como principio de diseño |
 | Contrato de IDs/estados y validación de selección | Propuesta técnica derivada del principio; documentada |
 | Evaluación automática por CSV y panel de avisos | Decisión técnica para prototipo; sin integración clínica ni correo real |
@@ -225,4 +225,4 @@ El agente externo puede investigar, contrastar y explicar usando esas herramient
 | Stack, modelo IA, alojamiento, baseline y pruebas | Pendientes |
 | Código de aplicación, infraestructura y resultados de evaluación | No implementados |
 
-Siguiente objetivo: privacidad local y evidencia literal segura. Pruebas de esquema aprobadas; controles clínicos pendientes. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
+Siguiente objetivo: auditoría independiente de privacidad y después P1. Ver [contrato de privacidad](PRIVACIDAD.md), gramática clínica positiva y bloqueo de texto desconocido; pruebas de esquema y privacidad sintética aprobadas, controles clínicos pendientes. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
