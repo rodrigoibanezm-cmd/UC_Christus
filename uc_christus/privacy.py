@@ -6,7 +6,7 @@ name dictionary, patient-specific exceptions or free-text pass-through.
 from dataclasses import dataclass, field
 import re
 
-VERSION = "privacy-est01-1.0.0"
+VERSION = "privacy-est01-1.1.0"
 MAX_CHARS = 16000
 
 MONTH = r"(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)"
@@ -17,7 +17,7 @@ AGE = r"[0-9]{1,3}"
 # Grammar is a positive allowlist of clinical concepts, not note IDs or labels.
 # Unknown prose is blocked, never silently considered free of names.
 CLINICAL = re.compile(
-    r"(?:"
+    r"(?:Paciente:[ \t]*)?(?:"
     + "|".join([
         rf"Control ambulatorio del [0-9]{{1,2}} de {MONTH} de {YEAR}",
         rf"Paciente (?:hombre|mujer) de {AGE} años",
@@ -48,18 +48,31 @@ CLINICAL = re.compile(
         rf"Edad {AGE} años",
     ]) + r")\.(?=\s|$)"
 )
-LETTER = r"[^\W\d_]"
-NAME = rf"{LETTER}+(?:[-’']{LETTER}+)*(?:[ \t]+{LETTER}+(?:[-’']{LETTER}+)*){{0,7}}"
+# Names are not recognizable from arbitrary prose by regex. Only the
+# explicitly delimited contact suffix of the source dialect is removable.
+# Unstructured name-like fields are blocked, not guessed.
+NAME_WORD = r"[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+"
+NAME = rf"{NAME_WORD}(?:[ \t]+{NAME_WORD}){{1,3}}"
 EMAIL = r"[A-Za-z0-9.!#$%&'*+/=?^_{}|~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"
 PHONE = r"(?:\+?56[ \t.-]*)?(?:\(?[2-9]\)?[ \t.-]*)?[0-9](?:[ \t.-]*[0-9]){6,9}"
 RUT = r"(?:[0-9]{1,2}\.[0-9]{3}\.[0-9]{3}|[0-9]{7,8})[ \t]*-?[ \t]*[0-9Kk]"
 CONTACT_VALUE = rf"(?:(?:teléfono|telefono|celular|fono)[ \t]*:?[ \t]*{PHONE}|(?:correo(?: electrónico)?|email)[ \t]*:?[ \t]*{EMAIL}|(?:RUT|RUN)[ \t]*:?[ \t]*{RUT})"
-# A contact field must have a known delimiter. Do not remove a whole arbitrary
-# line that might contain clinical evidence. Invalid check digits are still PII.
+CONTACT_SUFFIX = re.compile(
+    rf"Datos de contacto:[ \t]*(?P<name>{NAME}),[ \t]*(?i:{CONTACT_VALUE}(?:,[ \t]*{CONTACT_VALUE})*)\.[ \t\r\n]*\Z"
+)
+# Conservative ambiguity guard for the structured field. This is not a name
+# classifier; it rejects protocol vocabulary and clinical modifiers even in
+# title case. Other source dialects require a separately validated contract.
+CLINICAL_WORD = re.compile(
+    r"\b(?:no|sin|con|usa|uso|utiliza|recibe|toma|tratamiento|insulina|diabetes|diab[eé]tic\w*|"
+    r"embaraz\w*|gestaci[oó]n|renal|insuficiencia|enfermedad|estudio|particip\w*|"
+    r"diagn[oó]stic\w*|edad|paciente|medicaci[oó]n|medicamento\w*|metformina|"
+    r"glargina|nph|hba1c|vfg|glicemia|creatinina|negativ\w*|positiv\w*|"
+    r"actual\w*|previo\w*|suspend\w*|antecedente\w*|refiere|presenta|niega)\b",
+    re.IGNORECASE,
+)
 PRIVATE = re.compile(
-    rf"(?:Datos de contacto:[ \t]*{NAME},[ \t]*{CONTACT_VALUE}(?:,[ \t]*{CONTACT_VALUE})*"
-    rf"|(?:Nombre(?: del paciente)?|Paciente|Médico(?: tratante)?|Doctor(?:a)?|Dr\.|Dra\.)[ \t]*:[ \t]*{NAME}"
-    rf"|{CONTACT_VALUE}|{EMAIL}|{RUT}|{PHONE})\.(?=\s|$)",
+    rf"(?:{CONTACT_VALUE}|{EMAIL}|{RUT}|{PHONE})\.(?=\s|$)",
     re.IGNORECASE,
 )
 SPACE = re.compile(r"[ \t\r\n]+")
@@ -140,6 +153,13 @@ def sanitize(raw: str) -> SafeNote:
                 ranges.append(LiteralRange(start, length, pos, end))
             previous_end = end
             pos = end
+            continue
+        contact = CONTACT_SUFFIX.match(raw, pos)
+        if contact:
+            if not ranges or CLINICAL_WORD.search(contact.group("name")):
+                raise PrivacyBlocked("ambiguous_contact")
+            removed += 1
+            pos = contact.end()
             continue
         match = PRIVATE.match(raw, pos)
         if match:

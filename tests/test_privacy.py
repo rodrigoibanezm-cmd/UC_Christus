@@ -41,9 +41,6 @@ class PrivacyTests(unittest.TestCase):
 
     def test_independent_pii_variants(self):
         for pii in (
-            "Nombre: maría del carmen pérez.",
-            "Médico tratante: Ana-María O’Connor.",
-            "Paciente: Juan Pérez.",
             "RUT: 12.345.678-0.",
             "RUN 12345678-K.",
             "RUT: 123456789.",
@@ -51,7 +48,6 @@ class PrivacyTests(unittest.TestCase):
             "Correo: persona+prueba@example.test.",
             "Teléfono: +56 9 1234 5678.",
             "Fono: (2) 2345 6789.",
-            "Datos de contacto: Persona Ficticia, teléfono +56912345678, RUT 12345678-0.",
         ):
             raw = f"Edad 55 años. {pii} HbA1c 7,5 %."
             safe = sanitize(raw)
@@ -65,6 +61,9 @@ class PrivacyTests(unittest.TestCase):
     def test_fail_closed_unknown_names_and_obfuscation(self):
         for raw in (
             "Paciente Juan Pérez de 55 años.",
+            "Edad 55 años. Nombre: maría del carmen pérez.",
+            "Edad 55 años. Médico tratante: Ana-María O’Connor.",
+            "Edad 55 años. Paciente: Juan Pérez.",
             "Edad 55 años. juan pérez.",
             "Edad 55 años. contacto: juan (arroba) correo.",
             "Edad 55 años. RUT: 12 345 678 9.",
@@ -76,6 +75,27 @@ class PrivacyTests(unittest.TestCase):
         ):
             with self.assertRaises(PrivacyBlocked):
                 sanitize(raw)
+
+    def test_name_ambiguity_regression(self):
+        for clinical in ("No usa insulina.", "Sin insulina.", "Test de embarazo negativo.",
+                         "No participa en otros estudios clínicos."):
+            raw = "Edad 55 años. Paciente: " + clinical
+            self.assertEqual(sanitize(raw).text, raw)
+            self.assertEqual(sanitize(raw).removed_fields, 0)
+        for ambiguous in (
+            "Nombre: No usa insulina.",
+            "Médico: Usa Insulina.",
+            "Paciente: Usa insulina.",
+            "Paciente: No Usa Insulina.",
+            "Datos de contacto: No Usa Insulina, teléfono +56912345678.",
+            "Datos de contacto: Embarazo Negativo, correo persona@example.test.",
+            "Datos de contacto: Persona Ficticia, teléfono +56912345678. Sin insulina.",
+        ):
+            with self.assertRaises(PrivacyBlocked):
+                sanitize("Edad 55 años. " + ambiguous)
+        safe = sanitize("Edad 55 años. Datos de contacto: Persona Ficticia, teléfono +56912345678, RUT 12345678-0.")
+        self.assertEqual(safe.text, "Edad 55 años.")
+        self.assertEqual(safe.removed_fields, 1)
 
     def test_clinical_values_and_literal_whitespace(self):
         raw = "  Edad 40 años.\nHbA1c 10,0 %.  VFG 30 mL/min. "

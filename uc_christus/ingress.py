@@ -10,6 +10,7 @@ from time import monotonic
 from uuid import UUID, uuid5
 
 from .privacy import PrivacyBlocked, SafeNote, VERSION, sanitize
+from .local_evidence import LocalEvidenceStore
 
 
 class IngressUnavailable(Exception):
@@ -116,7 +117,8 @@ def _lock_run(conn, ctx, run_id):
                  (ctx.tenant_id, run_id))
 
 
-def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path) -> Admission:
+def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path,
+          *, evidence_store: LocalEvidenceStore) -> Admission:
     """Connection must be idle and use a trusted non-owner runtime login.
 
     Commit ingress before processing. A terminal request is never dispatched
@@ -157,6 +159,9 @@ def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path) -> Admission
                 (ctx.tenant_id, run_id, note.note_code, note.revision, note.patient_code,
                  note.physician_id, note.identifier_type, note.sex_code, safe.text, VERSION),
             ).fetchone()[0]
+            # The local manifest must be durable before the DB can confirm privacy.
+            # An orphan after rollback is not usable: recovery requires committed P3.
+            evidence_store.save(ctx.tenant_id, run_id, note_id, note.raw, safe)
             _event(conn, ctx, run_id, "privacidad_validada", None, int((monotonic()-started)*1000))
         return Admission(run_id, note_id, "privacidad_validada", safe)
     except Exception:
@@ -180,3 +185,35 @@ def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path) -> Admission
         except Exception:
             raise IngressUnavailable("privacy_persistence_and_local_journal_failed") from None
         raise IngressUnavailable("privacy_persistence_failed") from None
+
+
+def recover_evidence(conn, ctx: Context, run_id: UUID, raw: str,
+                     evidence_store: LocalEvidenceStore) -> SafeNote:
+    """Local verification only; not a second admission or external dispatch.
+
+    The authenticated original integration actor must supply the original
+    request and exact RAW. Never recover from a manifest alone.
+    """
+    if not isinstance(run_id, UUID) or conn.info.transaction_status.name != "IDLE":
+        raise PrivacyBlocked("evidence_recovery_denied")
+    try:
+        with conn.transaction():
+            _context(conn, ctx)
+            row = conn.execute(
+                """SELECT n.note_id,n.redacted_text,n.privacy_version
+                FROM uc.clinical_notes n
+                JOIN uc.execution_runs r ON (r.tenant_id,r.run_id)=(n.tenant_id,n.run_id)
+                WHERE n.tenant_id=%s AND n.run_id=%s AND r.source_actor_id=%s
+                AND r.idempotency_key=%s AND r.source_role=%s
+                AND EXISTS (SELECT 1 FROM uc.execution_journal j
+                    WHERE j.tenant_id=n.tenant_id AND j.run_id=n.run_id
+                    AND j.stage='privacy' AND j.event_type='privacidad_validada')""",
+                (ctx.tenant_id, run_id, ctx.actor_id, ctx.request_id, ctx.source_role),
+            ).fetchone()
+            if row is None or row[2] != VERSION:
+                raise PrivacyBlocked("evidence_recovery_denied")
+            return evidence_store.verify(ctx.tenant_id, run_id, row[0], raw, row[1])
+    except PrivacyBlocked:
+        raise
+    except Exception:
+        raise PrivacyBlocked("evidence_recovery_failed") from None
