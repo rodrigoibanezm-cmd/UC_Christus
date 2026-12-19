@@ -160,7 +160,7 @@ Journal append-only para runtime; correcciones y reejecuciones generan nuevos ev
 
 ## 6. Modelo de datos lógico (propuesta PostgreSQL)
 
-Ocho entidades funcionales originales, ampliadas con cuatro entidades de control (tenants, actors, tenant_memberships, execution_journal). No se han creado físicamente. Todas las tablas operativas de la lista llevan tenant_id obligatorio, claves y referencias compuestas de pertenencia; los actores usan identificadores opacos, sin PII clínica. La relación de ingreso y salida se verifica en backend y base de datos. El run_id existe incluso si no se crea nota o evaluación.
+Ocho entidades funcionales originales, ampliadas con cuatro entidades de control (tenants, actors, tenant_memberships, execution_journal). El esquema físico está versionado en db/migrations, con [contrato y diferencias](MODELO_DATOS.md); no se ha desplegado. Todas las tablas operativas de la lista llevan tenant_id obligatorio, claves y referencias compuestas de pertenencia; los actores usan identificadores opacos, sin PII clínica. La relación de ingreso y salida se verifica en backend y base de datos. El run_id existe incluso si no se crea nota o evaluación.
 
 | Tabla | Clave y campos esenciales | Propósito |
 |---|---|---|
@@ -194,7 +194,7 @@ erDiagram
     medical_alerts ||--o{ alert_events : registra
 ```
 
-Para evidencia múltiple y referencias a hechos se propone inicialmente JSONB estructurado con validación de esquema y pertenencia transaccional, sin desnormalizar todas las notas en la tabla final. Si se necesita integridad referencial relacional para enlaces múltiples, pasar a tabla puente antes de implementar; la elección física queda pendiente. Nada de etiquetas entra en el esquema operativo. El corpus de evaluación se lee localmente aparte. Las notas originales y mapas de identidad/redacción no forman parte del modelo desplegado.
+El esquema físico usa tablas puente para evidencia y hechos, execution_runs para ingreso sin evaluación, y security_events separado para identidad no verificable. Las referencias de pertenencia son FK compuestas. JSONB se reserva para valores, parámetros y metadatos estructurados. Ver MODELO_DATOS.md. Nada de etiquetas entra en el esquema operativo. El corpus de evaluación se lee localmente aparte. Las notas originales y mapas de identidad/redacción no forman parte del modelo desplegado.
 
 ## 7. MCP de auditoría y P4
 
@@ -221,8 +221,8 @@ El agente externo puede investigar, contrastar y explicar usando esas herramient
 | Evaluación automática por CSV y panel de avisos | Decisión técnica para prototipo; sin integración clínica ni correo real |
 | Responsabilidades/estados por actor | Documentados como modelo de trabajo |
 | Multi-tenant, P3 transversal, MCP de lectura y P4 externo | Diseño consolidado, sin implementación |
-| Modelo lógico ampliado, PostgreSQL | Propuesta documentada, sin DDL |
-| Stack, modelo IA, alojamiento, esquema físico, baseline y pruebas | Pendientes |
+| Modelo físico PostgreSQL | DDL y pruebas versionados; ejecución por verificar |
+| Stack, modelo IA, alojamiento, baseline y pruebas | Pendientes |
 | Código, infraestructura y resultados de evaluación | No implementados |
 
-Siguiente objetivo: modelo físico PostgreSQL, contratos de persistencia y pruebas de aislamiento y journal. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
+Siguiente objetivo: verificar pruebas de aislamiento y journal; después privacidad local. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.

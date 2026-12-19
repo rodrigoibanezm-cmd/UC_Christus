@@ -9,7 +9,7 @@ Construir el asistente de preselección clínica ficticia EST-01. Leer antes de 
 - Ante incertidumbre clínica, revisar; ante fallo técnico, registrar el fallo sin inventar clasificación. No contactar pacientes.
 - Multi-tenant desde el primer esquema y contrato: institución o unidad organizativa como frontera de aislamiento. Separar actores, canales de ingreso y salida de la identidad del tenant. En el alcance actual, origen y destino deben pertenecer al mismo tenant; no implementar intercambio entre tenants.
 - Resolver tenant desde identidad autenticada o credencial de integración, nunca confiar sólo en un ID aportado por el cliente. Propagar contexto validado por toda transacción, trabajos asíncronos y auditoría; revalidar destinatario y permisos al salir.
-- PostgreSQL: tenant_id obligatorio en entidades operativas, claves y referencias compuestas que impidan cruces, RLS con rol de aplicación sin bypass; probar aislamiento de lectura, escritura, exportación y avisos. No usar roles propietarios para operaciones normales. El modelo físico sigue pendiente.
+- PostgreSQL: tenant_id obligatorio en entidades operativas, claves y referencias compuestas que impidan cruces, RLS con rol de aplicación sin bypass; probar aislamiento de lectura, escritura, exportación y avisos. No usar roles propietarios para operaciones normales. Ver [modelo físico y contrato de conexión](docs/MODELO_DATOS.md); no confundir migraciones versionadas con controles desplegados.
 - MCP auditor de solo lectura dentro de la hoja de ruta, fuera del flujo crítico; reutilizar servicios y controles existentes. No exponer RAW, mutaciones ni SQL libre.
 
 ## 3. Conducta de desarrollo
