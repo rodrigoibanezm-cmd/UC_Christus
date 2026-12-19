@@ -1,8 +1,7 @@
 # Arquitectura funcional y contrato backend–LLM — EST-01
 
-Estado: diseño lógico documentado, sujeto a revisión antes de implementación. Fecha: 17-12-2026.
-Fuentes: enunciado y `data/original/criterios_EST-01.md`; [auditoría de datos](AUDITORIA_DATOS.md); decisiones de trabajo registradas en `GESTION_TEMPORAL.md`.
-Referencia conceptual: [arquitectura Bonos Dealers](https://github.com/rodrigoibanezm-cmd/Cidef_bonos_dealers/blob/main/docs/architecture.md), [extracción y auditoría](https://github.com/rodrigoibanezm-cmd/Cidef_bonos_dealers/blob/main/docs/document_extraction.md) y [lookup de versiones y vigencias](https://github.com/rodrigoibanezm-cmd/Cidef_bonos_dealers/blob/main/docs/price_lookup_motor_llm.md). Se traslada el patrón de separación, determinismo y resolución explícita de ambigüedad, no las reglas comerciales ni datos del repositorio de referencia.
+Estado: arquitectura lógica consolidada para iniciar el modelo físico. Fecha: 19-12-2026. No implementada.
+Fuentes: [requisitos del desafío](REQUISITOS.md), protocolo original y [auditoría de datos](AUDITORIA_DATOS.md). La [metodología de diseño](METODOLOGIA_DISENO.md) define las responsabilidades canónicas; [STATUS.md](../STATUS.md) mantiene el estado vigente.
 
 ## 1. Principio rector
 
@@ -16,40 +15,61 @@ Referencia conceptual: [arquitectura Bonos Dealers](https://github.com/rodrigoib
 
 ## 2. Flujo e instancias
 
-Propuesta operativa para el prototipo: activar la evaluación automáticamente al ingresar una nota válida, contra la versión publicada del estudio aplicable. Esta modalidad es la recomendada por el diseño, **pendiente de ratificación funcional**; el mismo motor admite ejecución masiva CSV para el desafío y futura integración por API. No requiere integrar una ficha clínica electrónica real.
+Decisión de diseño para el prototipo: importación CSV local que activa evaluación automática de cada nota válida contra la versión publicada del estudio. API de integración futura, sin ficha clínica real. La salida inicial es un panel/consulta autenticada de avisos y revisión; no se envía correo real ni se contacta al paciente. Los canales de ingreso y salida son independientes y configurables por tenant. La elección de panel y automatización es una decisión técnica del diseño, no una exigencia del enunciado.
 
 ```mermaid
 flowchart TD
-    A[Equipo científico: publica estudio versionado] --> B[Backend: reglas y criterios]
-    C[Origen local: CSV o nota clínica] --> D[Privacidad local y control de salida]
-    D -->|bloqueo| E[Revisión técnica/privacidad]
-    D -->|apto| F[Nota depurada y referencias verificadas]
+    A[Equipo científico: estudio versionado] --> B[Backend: reglas y criterios]
+    C[Origen local: CSV] --> T[Identidad y tenant de entrada]
+    T --> D[Privacidad local]
+    D -->|bloqueo| E[Revisión técnica]
+    D -->|apto| F[Nota depurada y referencias]
     F --> G[P1 backend: pool de hechos y fragmentos]
     B --> G
-    G -->|opción inequívoca| J[Validación y consolidación P1]
-    G -->|requiere interpretación| H[LLM: selección acotada]
-    H --> I[Backend: valida selección y cita]
-    I --> J
-    J --> K[P2: reglas deterministas de elegibilidad]
+    G -->|inequívoco| J[P1 validación]
+    G -->|interpretación| H[LLM: selección acotada]
+    H --> J
+    J --> K[P2: elegibilidad determinista]
     B --> K
-    K --> L[P3: aviso o cola de revisión]
-    L --> M[Médico tratante: registra acción]
+    K --> L[Servicio de avisos o revisión]
+    L --> S[Validación tenant de salida y destinatario]
+    S --> M[Médico: registra acción]
     M --> N[Equipo científico: evaluación humana]
+    T -.-> P[P3: journal y linaje]
+    D -.-> P
+    E -.-> P
+    J -.-> P
+    K -.-> P
+    L -.-> P
+    S -.-> P
+    M -.-> P
+    P --> Q[MCP auditor: lectura autorizada]
+    J --> Q
+    K --> Q
+    Q --> R[P4: agente externo de análisis]
 ```
 
 | Instancia | Responsable | Entrada / salida |
 |---|---|---|
 | Configuración y publicación | Equipo científico | Protocolo → versión inmutable con criterios y fecha de referencia. |
-| Ingreso | Sistema de origen / importador local | CSV o nota → identificación interna y validación de formato. |
+| Ingreso | Sistema de origen / importador local | CSV o nota → identidad de integración, tenant validado, identificación interna y validación de formato. |
 | Privacidad | Motor local, supervisado por responsable de privacidad | Nota original → texto depurado y referencias literales seguras; bloqueo si hay duda. |
 | P1 preparación | Backend | Texto depurado, metadatos permitidos → candidatos acotados, opciones y fragmentos. |
 | P1 interpretación | LLM, si se requiere | Selección de IDs o abstención; nunca respuesta clínica libre. |
 | P1 validación | Backend | Selección → hechos aceptados, ausentes o conflictivos y evidencia trazable. |
 | P2 evaluación | Backend determinista | Hechos aceptados + versión del estudio → siete resultados y clasificación. |
-| P3 comunicación | Backend | Clasificación y criterios → aviso de hasta 60 palabras o cola operativa. |
+| Comunicación | Backend | Clasificación y criterios → aviso de hasta 60 palabras o cola operativa, previa autorización de salida. |
+| P3 transversal | Backend | Eventos y referencias seguras de cada etapa → journal persistente y linaje. |
+| MCP / P4 externo | Auditor autorizado | Consultas de P1/P2/P3 → evidencia, métricas y análisis sin mutación. |
 | Revisión | Médico autenticado | Visto / aceptó evaluar / descartó; no modifica evidencia computada. |
 | Confirmación | Equipo científico | Confirmación clínica fuera del alcance automatizado; puede solicitar nueva información. |
 | Evaluación de calidad | Equipo científico/desarrollo | Benchmark offline con etiquetas, baseline y pruebas de privacidad. |
+
+### Multi-tenant y fronteras de entrada/salida
+
+Un tenant es una frontera de datos y permisos (institución o unidad organizativa); no equivale a un médico ni a un canal. Origen y destino se resuelven por separado: identidad autenticada de integración y pertenencia del estudio/nota al entrar; identidad del destinatario, pertenencia y permisos al salir. Se conserva source_tenant_id y destination_tenant_id en el contrato de entrega, derivados y comprobados por el backend. En esta versión deben coincidir con el tenant de la evaluación; si no coinciden, se deniega y registra el intento sin divulgar información del otro tenant. No se implementan relaciones ni transferencias entre tenants. Dos especialidades pueden representarse como tenants de prueba aislados, sin cruzar historiales clínicos.
+
+Cada entidad operativa tiene tenant_id, referencias compuestas y políticas RLS; rol runtime sin bypass ni propiedad de tablas, contexto transaccional validado, incluyendo jobs y MCP. No confiar en tenant del cliente ni usar tenant por defecto. El modelo físico debe probar acceso cruzado, reutilización de conexiones, exportaciones y notificaciones. Los códigos PAC/MED sólo son únicos dentro de su tenant. El actor de ingreso y el médico destinatario pueden ser diferentes; no se deduce autorización de su coincidencia.
 
 ### Frontera de confianza y privacidad
 
@@ -114,9 +134,9 @@ Prioridad determinista:
 
 El LLM jamás recibe las opciones candidato/no_candidato para seleccionar. CA1 (0/10 descartes erróneos) se mide offline, no se usa la etiqueta para proteger artificialmente un caso en runtime.
 
-## 5. P3 — comunicación y estados
+## 5. Comunicación, estados y P3 transversal
 
-Propuesta de enrutamiento:
+Enrutamiento de diseño del prototipo:
 - Posible candidato: aviso al médico responsable.
 - Revisar: cola de casos que requieren información, no presentarlos como candidatos confirmados.
 - No candidato: resultado consultable con su evidencia; sin aviso proactivo de candidatura.
@@ -126,52 +146,83 @@ El aviso se arma por plantilla determinista, máximo 60 palabras, sólo PAC-### 
 
 | Dimensión | Estados propuestos | Responsable |
 |---|---|---|
-| Pipeline técnico | recibido, privacidad_validada, bloqueado_privacidad, p1_en_curso, p1_validado, p2_evaluado, p3_generado, error_tecnico | Backend / privacidad |
+| Pipeline técnico | recibido, privacidad_validada, bloqueado_privacidad, p1_en_curso, p1_validado, p2_evaluado, aviso_generado, error_tecnico | Backend / privacidad |
 | Resultado computado | candidato, no_candidato, revisar; ausente hasta P2 | P2 |
 | Aviso/revisión | pendiente, visto, acepto_evaluar, descartado | Médico autenticado |
 
 Eventos médicos se registran append-only con código de actor autorizado, fecha, tipo y referencia al aviso. Una acción de aceptar evaluar no equivale a elegibilidad confirmada; la decisión humana no sobrescribe la evaluación técnica. Confirmación científica permanece fuera del flujo automatizado.
 
+### P3 — journal permanente
+
+P3 registra desde el primer ingreso admitido, antes de P1, y también los casos bloqueados, fallidos, descartados o sin aviso. Un run_id correlaciona eventos y referencias de evidencia, versiones de protocolo, privacidad, extractor, modelo/prompt, motor de reglas y plantilla; estados, motivos, intentos, duración y costo cuando esté disponible (desconocido no es cero). No guardar notas crudas, PII, prompts sensibles ni mapas de identidad. Los eventos de seguridad sin tenant verificable se registran en un ámbito restringido separado, sin inventar un tenant ni divulgar datos. Los bloqueos locales sin conexión conservan registro seguro local y se sincronizan cuando exista un canal autorizado; no se afirma persistencia remota sin confirmación.
+
+Journal append-only para runtime; correcciones y reejecuciones generan nuevos eventos y referencias a la ejecución previa. Estado de negocio y evento correspondiente se confirman en la misma transacción cuando comparten base de datos. Si no se puede persistir el evento crítico, no se confirma el avance ni se emite aviso. Reintentos con claves de idempotencia. La revisión humana no sobrescribe P1/P2. Persistencia durante el ciclo de vida del prototipo; retención clínica real fuera de alcance. La auditoría debe reconstruir cualquier resultado desde referencias y versiones sin depender de logs efímeros.
+
 ## 6. Modelo de datos lógico (propuesta PostgreSQL)
 
-Ocho tablas iniciales, derivadas del flujo; no se han creado físicamente. La propuesta evita tablas de identidad pobladas con PII. Todos los identificadores, versiones y relaciones se validan en backend.
+Ocho entidades funcionales originales, ampliadas con cuatro entidades de control (tenants, actors, tenant_memberships, execution_journal). No se han creado físicamente. Todas las tablas operativas de la lista llevan tenant_id obligatorio, claves y referencias compuestas de pertenencia; los actores usan identificadores opacos, sin PII clínica. La relación de ingreso y salida se verifica en backend y base de datos. El run_id existe incluso si no se crea nota o evaluación.
 
 | Tabla | Clave y campos esenciales | Propósito |
 |---|---|---|
+| tenants | tenant_id (PK), tenant_code, status | Frontera de aislamiento. |
+| actors | actor_id (PK), subject_ref, status | Identidad opaca autenticada, sin PII clínica. |
+| tenant_memberships | tenant_id, actor_id, role, status | Membresía y rol; PK compuesta. |
+| execution_journal | tenant_id, event_id, run_id, sequence, event_type, stage, actor_ref, safe_refs, versions, reason_code, occurred_at | P3 append-only; UNIQUE(tenant_id, run_id, sequence); admite ejecución bloqueada sin evaluation_id. |
 | clinical_notes | note_id (PK), patient_code, physician_code, identifier_type, biological_sex_code, redacted_text, revision, privacy_status, privacy_version, created_at | Nota depurada y metadatos mínimos; múltiples notas por paciente. Identidad lógica de nota + revisión inmutable. |
 | studies | study_version_id (PK), study_code, version, reference_date, status, published_at | Versionar estudios; UNIQUE(study_code, version). |
 | study_criteria | criterion_id (PK), study_version_id (FK), criterion_code, kind, rule_type, parameters, order | Configuración versionada; UNIQUE(study_version_id, criterion_code); reglas de catálogo y parámetros tipados, no código arbitrario. |
-| evaluations | evaluation_id (PK), note_id (FK), study_version_id (FK), reference_date, pipeline_status, result, engine_versions, input_fingerprint, created_at, completed_at | Ejecución correlacionada, histórica; re-procesar crea otra ejecución. Clave de idempotencia por revisión, versión y solicitud, para evitar avisos duplicados. |
+| evaluations | evaluation_id (PK), run_id, note_id (FK), study_version_id (FK), reference_date, pipeline_status, result, engine_versions, input_fingerprint, created_at, completed_at | Ejecución correlacionada, histórica; re-procesar crea otra ejecución. Clave de idempotencia por revisión, versión y solicitud, para evitar avisos duplicados. |
 | clinical_facts | fact_id (PK), evaluation_id (FK), field_code, state, normalized_value, unit, safe_evidence, choice_audit, source | P1; estado extraído/ausente/conflictivo; evidencia estructurada con IDs, rangos depurados y literalidad verificada en origen; historial de elecciones sin PII. |
 | criterion_results | criterion_result_id (PK), evaluation_id (FK), criterion_id (FK), status, fact_refs, reason_code, applied_rule | P2; UNIQUE(evaluation_id, criterion_id); referencias a hechos de la misma evaluación, criterio de su misma versión. |
-| medical_alerts | alert_id (PK), evaluation_id (FK, UNIQUE), physician_code, message, status, created_at | P3; máximo un aviso por evaluación; paciente por código. |
+| medical_alerts | alert_id (PK), evaluation_id (FK, UNIQUE), physician_code, source_tenant_id, destination_tenant_id, message, status, created_at | Comunicación; máximo un aviso por evaluación; paciente por código. |
 | alert_events | event_id (PK), alert_id (FK), actor_code, event_type, occurred_at | Trazabilidad de acciones humanas, append-only. |
 
 ```mermaid
 erDiagram
+    tenants ||--o{ tenant_memberships : autoriza
+    actors ||--o{ tenant_memberships : pertenece
+    tenants ||--o{ clinical_notes : aisla
+    tenants ||--o{ studies : aisla
+    tenants ||--o{ execution_journal : registra
     clinical_notes ||--o{ evaluations : origina
     studies ||--o{ study_criteria : define
     studies ||--o{ evaluations : aplica
     evaluations ||--o{ clinical_facts : P1
     evaluations ||--o{ criterion_results : P2
     study_criteria ||--o{ criterion_results : evalua
-    evaluations ||--o| medical_alerts : P3
+    evaluations ||--o| medical_alerts : comunica
     medical_alerts ||--o{ alert_events : registra
 ```
 
 Para evidencia múltiple y referencias a hechos se propone inicialmente JSONB estructurado con validación de esquema y pertenencia transaccional, sin desnormalizar todas las notas en la tabla final. Si se necesita integridad referencial relacional para enlaces múltiples, pasar a tabla puente antes de implementar; la elección física queda pendiente. Nada de etiquetas entra en el esquema operativo. El corpus de evaluación se lee localmente aparte. Las notas originales y mapas de identidad/redacción no forman parte del modelo desplegado.
 
-## 7. Estado de decisiones y siguiente objetivo
+## 7. MCP de auditoría y P4
+
+MCP de solo lectura como objetivo del prototipo, fuera del flujo crítico. No ejecuta evaluación, modifica registros, contacta pacientes ni expone RAW, etiquetas operativas, secretos o datos personales. Usa servicios de consulta existentes y rol de lectura restringido, sin SQL arbitrario. Autenticación y autorización por tenant y herramienta; el tenant se deriva del contexto, no del parámetro del agente. Paginación y límites de consulta; errores explícitos y auditoría de accesos sin recursión.
+
+Contratos lógicos iniciales (nombres propuestos; esquema físico y transporte pendientes):
+
+| Herramienta | Entrada | Salida |
+|---|---|---|
+| get_evaluation | evaluation_id | P1/P2, estados, citas seguras y versiones; referencias a P3. |
+| get_run_trace | run_id, cursor | Eventos ordenados, estados, motivos y referencias seguras. |
+| list_evaluations | filtros tipados, cursor | Resultados del tenant con paginación. |
+| get_quality_summary | versión, período | Conteos y denominadores, fallos, faltantes, costos conocidos; métricas de benchmark sólo de corridas offline autorizadas y separadas. |
+
+El agente externo puede investigar, contrastar y explicar usando esas herramientas: es el rol P4, sin desplegar un orquestador propio. El backend calcula métricas, no el MCP ni el agente. Cada respuesta identifica alcance, versión, referencias y limitaciones; si no hay evidencia, devuelve desconocido. Pruebas: reconstrucción de candidato, descarte, revisar y bloqueo; aislamiento de tenant; denegación de mutación; ausencia de PII; concordancia con consultas backend. El MCP no sustituye auditoría independiente del código ni evaluación offline.
+
+## 8. Estado de decisiones y siguiente objetivo
 
 | Decisión | Estado |
 |---|---|
 | Privacidad local y separación P1/P2/P3 | Acordada |
 | Backend construye pool acotado; LLM sólo selecciona; backend valida/cruza/calcula | Acordada como principio de diseño |
 | Contrato de IDs/estados y validación de selección | Propuesta técnica derivada del principio; documentada |
-| Evaluación automática al ingresar nota y distribución de avisos/revisión | Propuesta funcional documentada; pendiente ratificar |
+| Evaluación automática por CSV y panel de avisos | Decisión técnica para prototipo; sin integración clínica ni correo real |
 | Responsabilidades/estados por actor | Documentados como modelo de trabajo |
-| Modelo lógico de ocho tablas, PostgreSQL | Propuesta documentada, sin DDL |
+| Multi-tenant, P3 transversal, MCP de lectura y P4 externo | Diseño consolidado, sin implementación |
+| Modelo lógico ampliado, PostgreSQL | Propuesta documentada, sin DDL |
 | Stack, modelo IA, alojamiento, esquema físico, baseline y pruebas | Pendientes |
 | Código, infraestructura y resultados de evaluación | No implementados |
 
-Siguiente objetivo: confirmar el flujo y sus instancias, cerrar contrato de entradas/salidas y casos de abstención; después definir modelo físico y estrategia reproducible de evaluación. No afirmar cierre arquitectónico ni aprobación de CA1–CA7 antes de validar estos contratos y ejecutar pruebas.
+Siguiente objetivo: modelo físico PostgreSQL, contratos de persistencia y pruebas de aislamiento y journal. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.

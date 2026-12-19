@@ -1,18 +1,19 @@
 # AGENTS.md — Manual obligatorio de desarrollo y auditoría
 
 ## 1. Propósito y fuentes
-Construir el asistente de preselección clínica ficticia EST-01. Leer antes de modificar: [arquitectura](docs/ARQUITECTURA.md), [auditoría de datos](docs/AUDITORIA_DATOS.md) y protocolo en data/original/. El protocolo manda sobre las reglas clínicas; este manual manda sobre las prácticas de ingeniería. Registrar discrepancias y resolverlas antes de implementar. No presentar propuestas como decisiones aprobadas ni pruebas pendientes como aprobadas.
+Construir el asistente de preselección clínica ficticia EST-01. Leer antes de modificar: [metodología de diseño](docs/METODOLOGIA_DISENO.md), [arquitectura](docs/ARQUITECTURA.md), [estado vigente](STATUS.md), [requisitos](docs/REQUISITOS.md), [auditoría de datos](docs/AUDITORIA_DATOS.md) y protocolo en data/original/. El protocolo manda sobre las reglas clínicas; este manual manda sobre las prácticas de ingeniería. Registrar discrepancias y resolverlas antes de implementar. No presentar propuestas como decisiones aprobadas ni pruebas pendientes como aprobadas.
 
 ## 2. Invariantes arquitectónicos
 - El LLM interpreta. El software determina. El médico decide.
-- P1: backend prepara opciones finitas y evidencia literal segura; LLM sólo selecciona IDs o se abstiene; backend valida. P2: reglas, cruces y cálculos deterministas. P3: avisos por plantilla y revisión humana.
+- P1: backend prepara opciones finitas y evidencia literal segura; LLM sólo selecciona IDs o se abstiene; backend valida. P2: reglas, cruces y cálculos deterministas. P3: journal y linaje transversal permanente desde ingreso, incluso fallos y casos sin aviso. Avisos por plantilla y revisión humana son consumidores de P2 con eventos P3. P4: investigación externa sobre contratos de lectura; sin motor propio.
 - Ante incertidumbre clínica, revisar; ante fallo técnico, registrar el fallo sin inventar clasificación. No contactar pacientes.
 - Multi-tenant desde el primer esquema y contrato: institución o unidad organizativa como frontera de aislamiento. Separar actores, canales de ingreso y salida de la identidad del tenant. En el alcance actual, origen y destino deben pertenecer al mismo tenant; no implementar intercambio entre tenants.
 - Resolver tenant desde identidad autenticada o credencial de integración, nunca confiar sólo en un ID aportado por el cliente. Propagar contexto validado por toda transacción, trabajos asíncronos y auditoría; revalidar destinatario y permisos al salir.
 - PostgreSQL: tenant_id obligatorio en entidades operativas, claves y referencias compuestas que impidan cruces, RLS con rol de aplicación sin bypass; probar aislamiento de lectura, escritura, exportación y avisos. No usar roles propietarios para operaciones normales. El modelo físico sigue pendiente.
-- MCP opcional, fuera del flujo crítico y del alcance inicial; si se aprueba, reutilizar servicios y controles existentes.
+- MCP auditor de solo lectura dentro de la hoja de ruta, fuera del flujo crítico; reutilizar servicios y controles existentes. No exponer RAW, mutaciones ni SQL libre.
 
 ## 3. Conducta de desarrollo
+Aplicar la metodología de diseño antes de implementar. AGENTS.md conserva reglas estables; STATUS.md conserva estado, objetivo, pendientes y evidencia; Git conserva historial. No acumular microavances en AGENTS.md.
 1. Trabajar por objetivo completo: inspeccionar, definir aceptación, diseñar, implementar, probar, documentar y verificar cierre. No fragmentar en microautorizaciones.
 2. Leer código y contratos existentes antes de crear componentes. Reutilizar funciones y capacidades nativas; evitar duplicación, capas innecesarias y dependencias sin justificación.
 3. Preferir la solución más simple verificable. No hardcode de pacientes, notas, etiquetas o resultados; reglas clínicas versionadas y parámetros tipados. SQL first para operaciones relacionales; consultas parametrizadas y transacciones explícitas.
@@ -47,7 +48,7 @@ La revisión debe comprobar:
 - reproducibilidad de instalación, pruebas, benchmark y costos;
 - evidencia de resultados y límites clínicos.
 Registrar hallazgos con severidad, archivo/línea, evidencia, impacto y corrección. Bloquear entrega ante incumplimientos críticos de privacidad, aislamiento, integridad clínica o criterios de aceptación. Corregir y repetir revisión; documentar pendientes no críticos. No garantizar una calificación externa.
-Retirar GESTION_TEMPORAL.md de la entrega y conservar las decisiones relevantes en documentación permanente.
+Retirar GESTION_TEMPORAL.md de la entrega; requisitos y decisiones vigentes deben vivir en documentación permanente. Verificar P3 desde ingreso y reconstrucción por MCP, no sólo avisos.
 
 ## 7. Definición de terminado
 Objetivo implementado, pruebas pertinentes ejecutadas, resultados verificables, documentación sincronizada, diff revisado y commit confirmado. Informar archivos, commit, pruebas realizadas y no realizadas, bloqueos y decisiones no autorizadas explícitamente. Si sólo se modificó documentación, no afirmar que existen controles técnicos implementados.
