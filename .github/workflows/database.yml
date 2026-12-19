@@ -3,10 +3,18 @@ on:
   push:
     paths:
       - 'db/**'
+      - 'uc_christus/**'
+      - 'tests/**'
+      - 'requirements.lock'
+      - 'data/original/notas_clinicas.csv'
       - '.github/workflows/database.yml'
   pull_request:
     paths:
       - 'db/**'
+      - 'uc_christus/**'
+      - 'tests/**'
+      - 'requirements.lock'
+      - 'data/original/notas_clinicas.csv'
       - '.github/workflows/database.yml'
   workflow_dispatch:
 permissions:
@@ -37,6 +45,13 @@ jobs:
       PGDATABASE: uc_test
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Local privacy unit checks
+        run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Install pinned PostgreSQL driver
+        run: python -m pip install --no-deps -r requirements.lock
       - name: Apply migrations and run SQL tests
         run: |
           set -euo pipefail
@@ -47,3 +62,5 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f db/tests/isolation.sql
           psql -X -v ON_ERROR_STOP=1 -f db/tests/clinical.sql
           psql -X -v ON_ERROR_STOP=1 -f db/tests/p3_atomic.sql
+      - name: Local privacy and P3 integration
+        run: python -m tests.integration_privacy
