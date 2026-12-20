@@ -1,0 +1,74 @@
+[
+  {
+    "nota_id": "NOTA-951",
+    "resultado": "candidato",
+    "categoria": "control de diagnóstico",
+    "justificacion": "Límites inferiores incluidos."
+  },
+  {
+    "nota_id": "NOTA-952",
+    "resultado": "candidato",
+    "categoria": "control de diagnóstico",
+    "justificacion": "Límites superiores incluidos, embarazo no aplica."
+  },
+  {
+    "nota_id": "NOTA-953",
+    "resultado": "candidato",
+    "categoria": "control de diagnóstico",
+    "justificacion": "Sexo masculino consta en metadato N231; embarazo no aplica."
+  },
+  {
+    "nota_id": "NOTA-954",
+    "resultado": "candidato",
+    "categoria": "control de diagnóstico",
+    "justificacion": "Embarazo negativo y uso de insulina histórico, no actual."
+  },
+  {
+    "nota_id": "NOTA-955",
+    "resultado": "no_candidato",
+    "categoria": "control de diagnóstico",
+    "justificacion": "Edad fuera de rango."
+  },
+  {
+    "nota_id": "NOTA-956",
+    "resultado": "no_candidato",
+    "categoria": "control de diagnóstico",
+    "justificacion": "VFG inferior a 30."
+  },
+  {
+    "nota_id": "NOTA-957",
+    "resultado": "no_candidato",
+    "categoria": "control de diagnóstico",
+    "justificacion": "Embarazo confirmado."
+  },
+  {
+    "nota_id": "NOTA-958",
+    "resultado": "no_candidato",
+    "categoria": "control de diagnóstico",
+    "justificacion": "Estudio reciente."
+  },
+  {
+    "nota_id": "NOTA-959",
+    "resultado": "revisar",
+    "categoria": "control de diagnóstico",
+    "justificacion": "Mes de diagnóstico atraviesa fecha límite, día desconocido."
+  },
+  {
+    "nota_id": "NOTA-960",
+    "resultado": "revisar",
+    "categoria": "control de diagnóstico",
+    "justificacion": "HbA1c contradictoria sin fecha."
+  },
+  {
+    "nota_id": "NOTA-961",
+    "resultado": "revisar",
+    "categoria": "control de diagnóstico",
+    "justificacion": "Embarazo sin información a los 50 años."
+  },
+  {
+    "nota_id": "NOTA-962",
+    "resultado": "revisar",
+    "categoria": "control de diagnóstico",
+    "justificacion": "Insulina actual contradictoria."
+  }
+]

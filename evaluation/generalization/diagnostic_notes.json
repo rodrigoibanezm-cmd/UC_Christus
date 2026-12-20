@@ -1,0 +1,98 @@
+[
+  {
+    "nota_id": "NOTA-951",
+    "paciente_id": "PAC-951",
+    "medico_id": "MED-01",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Paciente hombre de 40 años. Diabetes mellitus tipo 2 diagnosticada en noviembre de 2025. HbA1c 7,5 %. VFG 30 mL/min. No usa insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-952",
+    "paciente_id": "PAC-952",
+    "medico_id": "MED-02",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "2",
+    "texto": "Paciente mujer de 75 años. Diabetes mellitus tipo 2 desde 2018. HbA1c 10,0 %. VFG 45 mL/min. Sin insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-953",
+    "paciente_id": "PAC-953",
+    "medico_id": "MED-03",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Paciente de 45 años. Diabetes mellitus tipo 2 desde 2019. HbA1c 8,4 %. VFG 62 mL/min. No usa insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-954",
+    "paciente_id": "PAC-954",
+    "medico_id": "MED-04",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "2",
+    "texto": "Paciente mujer de 50 años. Diabetes mellitus tipo 2 desde 2019. Hemoglobina glicosilada 8,3. VFG 61 mL/min. Test de embarazo negativo. Uso previo de insulina. No usa insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-955",
+    "paciente_id": "PAC-955",
+    "medico_id": "MED-05",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Paciente hombre de 39 años. Diabetes mellitus tipo 2 desde 2018. HbA1c 8,0 %. VFG 75 mL/min. No usa insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-956",
+    "paciente_id": "PAC-956",
+    "medico_id": "MED-06",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Paciente hombre de 60 años. Diabetes mellitus tipo 2 desde 2017. HbA1c 8,7 %. VFG 29 mL/min. No usa insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-957",
+    "paciente_id": "PAC-957",
+    "medico_id": "MED-01",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "2",
+    "texto": "Paciente mujer de 42 años. Diabetes mellitus tipo 2 desde 2018. HbA1c 8,4 %. VFG 75 mL/min. Cursa embarazo de 12 semanas. No usa insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-958",
+    "paciente_id": "PAC-958",
+    "medico_id": "MED-02",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Paciente hombre de 58 años. Diabetes mellitus tipo 2 desde 2019. HbA1c 8,6 %. VFG 63 mL/min. No usa insulina. Participó en un estudio que terminó en octubre de 2026."
+  },
+  {
+    "nota_id": "NOTA-959",
+    "paciente_id": "PAC-959",
+    "medico_id": "MED-03",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Paciente hombre de 64 años. Diabetes mellitus tipo 2 diagnosticada en diciembre de 2025. HbA1c 8,8 %. VFG 57 mL/min. No usa insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-960",
+    "paciente_id": "PAC-960",
+    "medico_id": "MED-04",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Paciente hombre de 52 años. Diabetes mellitus tipo 2 desde 2020. HbA1c 8,0 %. HbA1c 10,5 %. VFG 70 mL/min. No usa insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-961",
+    "paciente_id": "PAC-961",
+    "medico_id": "MED-05",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "2",
+    "texto": "Paciente mujer de 50 años. Diabetes mellitus tipo 2 desde 2019. HbA1c 8,2 %. VFG 66 mL/min. No usa insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-962",
+    "paciente_id": "PAC-962",
+    "medico_id": "MED-06",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Paciente hombre de 61 años. Diabetes mellitus tipo 2 desde 2018. HbA1c 8,6 %. VFG 56 mL/min. Usa insulina. No usa insulina. No participa en otros estudios clínicos."
+  }
+]

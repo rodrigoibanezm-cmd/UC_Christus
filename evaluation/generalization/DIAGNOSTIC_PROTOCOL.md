@@ -1,0 +1,3 @@
+# Cohorte diagnóstica suplementaria
+
+12 notas adicionales (4 por clase), etiquetadas antes de ejecutar cualquier predicción del objetivo 9. A diferencia del corpus principal de 30 notas, se diseñaron después de leer la gramática de privacidad del motor congelado para separar cobertura de ingreso de comportamiento P1/P2. No son una estimación independiente de generalización. No reemplazan ni alteran el corpus principal ni se combinan sus métricas. El caso con sexo masculino sólo en metadato usa el código N231 oficial del paquete como dato disponible. Se aplican las mismas métricas y controles del protocolo principal. No se modifica el motor ni se reajustan las etiquetas después de ejecutar.
