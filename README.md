@@ -62,11 +62,11 @@ Para reproducir todas las pruebas en otra base nueva, aplicar migraciones/fixtur
     python -m tests.integration_auditor
     python -m tests.integration_delivery
     python -m evaluation.benchmark --output benchmark-results.json
-    python -m pip install 'mcp>=1.26,<2'
+    python -m pip install --no-deps -r requirements-mcp-test.lock
     python -m pip check
     python -m tests.mcp_external_client
 
-El SDK externo es sólo una dependencia de prueba; el runtime no depende de él. CI conserva versiones resueltas del cliente y resultados JSON. Los scripts de prueba usan credenciales efímeras de CI; no son configuración de producción.
+El SDK externo 1.30.0 es sólo una dependencia de prueba; el runtime no depende de él. Las versiones exactas verificadas están en requirements-mcp-test.lock. CI conserva versiones resueltas y resultados JSON. Los scripts de prueba usan credenciales efímeras de CI; no son configuración de producción.
 
 ## Interfaz local y auditoría
 
