@@ -5,6 +5,8 @@ on:
       - 'db/**'
       - 'uc_christus/**'
       - 'tests/**'
+      - 'evaluation/**'
+      - 'data/original/etiquetas.csv'
       - 'requirements.lock'
       - 'data/original/notas_clinicas.csv'
       - '.github/workflows/database.yml'
@@ -13,6 +15,8 @@ on:
       - 'db/**'
       - 'uc_christus/**'
       - 'tests/**'
+      - 'evaluation/**'
+      - 'data/original/etiquetas.csv'
       - 'requirements.lock'
       - 'data/original/notas_clinicas.csv'
       - '.github/workflows/database.yml'
@@ -74,3 +78,10 @@ jobs:
 
       - name: MCP auditor and P3 access integration
         run: python -m tests.integration_auditor
+
+      - name: Offline benchmark and acceptance
+        run: python -m evaluation.benchmark --output benchmark-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: benchmark-results.json

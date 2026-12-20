@@ -11,8 +11,8 @@ Corte: 20-12-2026. Alcance: esquema SQL y pruebas de base de datos incorporados;
 | 4 | P1 | Aprobado con observaciones; corrección alta y temporalidad verificadas en CI | 60 notas, 540 hechos persistidos (incluye faltantes), evidencia literal, selección simulada, linaje, concurrencia y rollback P3; [CI 50539085132](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50539085132), SHA 316945d. docs/P1.md. |
 | 5 | P2 | Aprobado por auditoría independiente | 60 notas, 420 criterios, 20 candidato/28 no_candidato/12 revisar; CA4/CA5, integridad P1, concurrencia y rollback P3; [CI 50652717945](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50652717945), SHA 0c289ba. docs/P2.md. |
 | 6 | Comunicación y P3 | Aprobado con observaciones | 20 avisos, 40 sin aviso, CA6, permisos, dedup, acciones humanas, recuperación y rollback P3; [CI 50655650152](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50655650152), SHA b304f44. docs/COMUNICACION_P3.md. |
-| 7 | MCP auditor | Terminado en CI; auditoría independiente pendiente | Cuatro herramientas, 60 evaluaciones y 420 criterios contrastados, reconstrucción P3, accesos auditados, login dedicado y stdio real; [CI 50669519477](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50669519477), SHA f64efa2. docs/MCP_AUDITOR.md. |
-| 8 | Evaluación y entrega | Pendiente — siguiente tras auditoría | Baseline, CA1–CA7, métricas, costo, errores, README reproducible y auditoría independiente. |
+| 7 | MCP auditor | Aprobado con observaciones | Cuatro herramientas, 60 evaluaciones y 420 criterios contrastados, reconstrucción P3, accesos auditados, login dedicado y stdio real; [CI 50669519477](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50669519477), SHA f64efa2. docs/MCP_AUDITOR.md. |
+| 8 | Evaluación y entrega | En implementación | Baseline, CA1–CA7, métricas, costo, errores, README reproducible y auditoría independiente. |
 
 ## Decisiones y límites
 Multi-tenant desde el ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local con activación automática y panel autenticado como decisiones técnicas del prototipo, no requisitos del enunciado. Sin correo real ni EHR real. P3 permanente y transversal. MCP de lectura fuera del flujo crítico. P4 externo sin orquestador propio. Pendientes: autenticación real y autorización en transporte/API/panel, interfaz de privacidad, integración CSV automática y directorio MED, stack, proveedor IA y benchmark. MCP local stdio implementado; transporte remoto fuera de alcance actual. Servicios de comunicación y revisión con permisos por actor y P3 implementados. CI de esquema, privacidad sintética, P1, P2, comunicación y MCP aprobadas; no se certifican CA1–CA7 completos ni privacidad clínica real. No ampliar alcance sin autorización.
@@ -58,3 +58,9 @@ Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido de
 - Media: cambio de médico. Deduplicación pasa a tenant/PAC/versión/médico asignado, sin reaviso al mismo médico; no transfiere ni revoca automáticamente avisos históricos. Pruebas de deduplicación concurrente y nuevo médico aprobadas en CI 50669519477.
 - Media: accesos a evidencia sin P3. Nuevo stream access_journal append-only y registro de consultas médicas, científicas y MCP; fallo de persistencia bloquea respuesta. Pruebas aprobadas en CI 50669519477.
 - Media: login PostgreSQL dedicado probado en CI; autenticación de usuario final y anclaje independiente de RAW pendientes de entrega; no desplegar ni afirmar resueltos.
+
+## Auditoría del objetivo 7 — seguimiento
+- Media: orden de commit del stream de accesos bajo concurrencia.
+- Media: denegaciones no registradas.
+- Media: interoperabilidad con cliente MCP externo pendiente.
+- Media: autenticación de usuario final y anclaje independiente de RAW pendientes.
