@@ -92,7 +92,11 @@ class P1Tests(unittest.TestCase):
         req = selection_request(facts("No usa insulina.")["insulin_current"])
         selector = ChatSelector("https://example.test/v1/chat/completions","test-model","fake")
         expected = json.dumps({"request_id":req["request_id"],"selected_option_id":"O2"})
-        with patch("uc_christus.selector.build_opener") as opener:
+        with patch("uc_christus.selector.build_opener") as blocked:
+            with self.assertRaises(P1Error):
+                selector.select(req)
+            blocked.assert_not_called()
+        with patch("uc_christus.selector.NETWORK_APPROVED",True), patch("uc_christus.selector.build_opener") as opener:
             handle = MagicMock()
             handle.__enter__.return_value.read.return_value = json.dumps(
                 {"choices":[{"message":{"content":expected}}]}).encode()

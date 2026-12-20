@@ -52,6 +52,8 @@ jobs:
           python -m pip install --no-deps -r requirements.lock
           for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration" || exit 1; done
           psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
+      - name: Metadata provenance and network restriction
+        run: python -m tests.integration_objective10
       - name: Execute frozen and additional cohorts
         run: python -m evaluation.objective10.run --output objective10-results.json
       - uses: actions/upload-artifact@v4
