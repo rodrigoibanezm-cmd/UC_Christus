@@ -1,6 +1,6 @@
 # Arquitectura funcional y contrato backend–LLM — EST-01
 
-Estado: arquitectura lógica consolidada, modelo físico, privacidad local sintética y P1 validados en CI. Fecha: 19-12-2026. P2 y despliegue pendientes.
+Estado: arquitectura lógica consolidada, modelo físico, privacidad local sintética, P1 y P2 validados en CI. Fecha: 20-12-2026. Comunicación, MCP, benchmark y despliegue pendientes.
 Fuentes: [requisitos del desafío](REQUISITOS.md), protocolo original y [auditoría de datos](AUDITORIA_DATOS.md). La [metodología de diseño](METODOLOGIA_DISENO.md) define las responsabilidades canónicas; [STATUS.md](../STATUS.md) mantiene el estado vigente.
 
 ## 1. Principio rector
@@ -132,7 +132,7 @@ Prioridad determinista:
 3. Todas las inclusiones cumplidas, todas las exclusiones no_cumple/no_aplica → `candidato` (presentación «posible candidato»).
 4. Una evaluación bloqueada, incompleta por fallo de infraestructura o no ejecutada tiene estado técnico; no debe emitir un resultado clínico final no sustentado.
 
-El LLM jamás recibe las opciones candidato/no_candidato para seleccionar. CA1 (0/10 descartes erróneos) se mide offline, no se usa la etiqueta para proteger artificialmente un caso en runtime.
+Implementación: [P2](P2.md), protocolo EST-01 v1 versionado y migración 007 de integridad de etapas. El LLM jamás recibe las opciones candidato/no_candidato para seleccionar. CA1 (0/10 descartes erróneos) se mide offline, no se usa la etiqueta para proteger artificialmente un caso en runtime.
 
 ## 5. Comunicación, estados y P3 transversal
 
@@ -215,7 +215,7 @@ El agente externo puede investigar, contrastar y explicar usando esas herramient
 
 | Decisión | Estado |
 |---|---|
-| Privacidad local y separación P1/P2/P3 | Gate local y P1 implementados y probados; P2 pendiente |
+| Privacidad local y separación P1/P2/P3 | Gate local, P1 y P2 implementados y probados |
 | Backend construye pool acotado; LLM sólo selecciona; backend valida/cruza/calcula | Acordada como principio de diseño |
 | Contrato de IDs/estados y validación de selección | Implementado; selector simulado en CI, proveedor real pendiente |
 | Evaluación automática por CSV y panel de avisos | Decisión técnica para prototipo; sin integración clínica ni correo real |
@@ -223,6 +223,6 @@ El agente externo puede investigar, contrastar y explicar usando esas herramient
 | Multi-tenant, P3 transversal, MCP de lectura y P4 externo | Diseño consolidado, sin implementación |
 | Modelo físico PostgreSQL | DDL y pruebas aprobados en CI; sin despliegue |
 | Stack, modelo IA, alojamiento, baseline y pruebas | Pendientes |
-| Código de aplicación, infraestructura y resultados de evaluación | Privacidad y P1 implementados; infraestructura y evaluación clínica pendientes |
+| Código de aplicación, infraestructura y resultados de evaluación | Privacidad, P1 y P2 implementados; infraestructura y benchmark clínico pendientes |
 
-Siguiente objetivo: auditoría independiente de P1 y después P2. Ver [contrato de privacidad](PRIVACIDAD.md) y [P1 implementado](P1.md); esquema, privacidad y P1 aprobados en CI con selector simulado, sin proveedor real ni benchmark clínico. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
+Siguiente objetivo: auditoría independiente de P2 y correcciones P1, después comunicación y P3. Ver [privacidad](PRIVACIDAD.md), [P1](P1.md) y [P2](P2.md); CI aprobada con selector simulado, sin proveedor real ni benchmark clínico. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
