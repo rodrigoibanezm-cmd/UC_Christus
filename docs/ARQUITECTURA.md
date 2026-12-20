@@ -226,3 +226,6 @@ El agente externo puede investigar, contrastar y explicar usando esas herramient
 | Código de aplicación, infraestructura y resultados de evaluación | Flujo local completo y benchmark sintético implementados; sin infraestructura desplegada |
 
 Evaluación y entrega: ver [README](../README.md) y [controles de entrega](ENTREGA.md). Benchmark de 30 etiquetas: 30/30 clasificaciones y 210/210 criterios correctos; baseline 16/30. Selector simulado sin aporte incremental medido. Autenticación local por login, anclaje HMAC y P3 de accesos implementados; validación final según STATUS.md. No se afirma aptitud clínica real, autenticación web ni despliegue. Auditoría independiente final pendiente.
+
+## Actualización experimental — objetivo 10
+Consultar [OBJETIVO10.md](OBJETIVO10.md) y [reporte de evaluación](../evaluation/objective10/REPORT.md) para el estado vigente. La descripción anterior conserva la arquitectura y evidencia histórica de objetivos 1–9. El candidato local usa política lexical de privacidad independiente de la gramática de P1, interpretación variable y certificación estructurada del sexo N231 mediante migración 012. P2/P3 mantienen responsabilidad. Sin ingreso remoto ni transporte LLM externo hasta auditoría independiente; no es una política aprobada para datos reales.

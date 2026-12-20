@@ -105,3 +105,8 @@ Documentación: [requisitos](docs/REQUISITOS.md), [metodología](docs/METODOLOGI
 
 ## Evaluación adicional de generalización (objetivo 9)
 [Reporte separado](evaluation/generalization/REPORT.md) y [resultados por caso](evaluation/generalization/results.json). Motor congelado: 30 notas nuevas, todas bloqueadas por la gramática de privacidad; 12 controles diagnósticos compatibles, 11/12 correctos. El 100% del benchmark original no demuestra generalización. No se mezclan cohortes ni se modificó el motor. [CI de ejecución](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50674317330).
+
+## Objetivo 10 — candidato experimental local
+[Diseño y límites](docs/OBJETIVO10.md), [resultados](evaluation/objective10/REPORT.md). La privacidad lexical se desacopla de la gramática de P1 y el metadato N231 se certifica con procedencia separada. Regresión original 30/30; generalización 23/30, diagnóstico 12/12, adicional 11/12. No es anonimización universal ni validación clínica. Ingreso limitado a PostgreSQL local uc_test, transporte LLM externo deshabilitado y sin despliegue hasta auditoría independiente.
+
+Reproducción adicional, tras migraciones y fixtures en base local desechable: `python -m tests.integration_objective10` y `python -m evaluation.objective10.run --output objective10-results.json`. No modificar etiquetas. Los resultados del objetivo 9 permanecen históricos.

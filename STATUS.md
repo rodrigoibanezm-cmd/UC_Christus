@@ -1,5 +1,5 @@
 # Estado vigente — UC Christus
-Corte: 20-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría independiente comunicada por el usuario; objetivo 9 aprobado como evaluación por auditoría independiente; objetivo 10 en desarrollo. Sin despliegue ni LLM real.
+Corte: 20-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría independiente comunicada por el usuario; objetivo 9 aprobado como evaluación por auditoría independiente; objetivo 10 implementado experimentalmente y evaluado en CI; auditoría independiente pendiente. Sin despliegue ni LLM real.
 
 ## Objetivos
 | Orden | Objetivo | Estado | Evidencia / criterio de cierre |
@@ -13,14 +13,15 @@ Corte: 20-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría in
 | 6 | Comunicación y P3 | Aprobado con observaciones | 20 avisos, 40 sin aviso, CA6, permisos, dedup, acciones humanas, recuperación y rollback P3; [CI 50655650152](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50655650152), SHA b304f44. docs/COMUNICACION_P3.md. |
 | 7 | MCP auditor | Aprobado con observaciones | Cuatro herramientas, 60 evaluaciones y 420 criterios contrastados, reconstrucción P3, accesos auditados, login dedicado y stdio real; [CI 50669519477](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50669519477), SHA f64efa2. docs/MCP_AUDITOR.md. |
 | 8 | Evaluación y entrega | Aprobado con observaciones por auditoría independiente | CA1–CA7, 30/30 clasificaciones, 210/210 criterios, baseline 16/30, 58 llamadas simuladas sin cambio, costo pagado USD 0; [CI 50672387678](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672387678), SHA f6acc8d. README, evaluation/results.json, docs/ENTREGA.md. |
-
 | 9 | Generalización independiente del corpus original | Aprobado como evaluación; no validación clínica | 30 notas nuevas, 30 bloqueos de privacidad; 12 controles adicionales, 11/12 correctos, un candidato enviado a revisar. Motor congelado 1bc7531. [CI 50674317330](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50674317330), [reporte](evaluation/generalization/REPORT.md). |
+
+| 10 | Privacidad desacoplada y P1 variable | Candidato experimental local; auditoría pendiente | 23/30 principal, 12/12 diagnóstico, 11/12 adicional; 10/10 controles nuevos de privacidad, sin demostrar seguridad universal. [CI 50686035779](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50686035779), [reporte](evaluation/objective10/REPORT.md). |
 
 ## Decisiones y límites
 Multi-tenant desde ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local automático y CLI autenticada (no panel web), seis médicos ficticios, P3 permanente, MCP stdio de lectura, P4 externo. Login PostgreSQL vinculado y HMAC de RAW inmutable, no equivalen a autenticación web ni custodia clínica real. El runtime sigue siendo credencial de backend confiable. No proveedor LLM real: simulación permitida por enunciado, sin aporte incremental medido. No despliegue, datos reales, correo, EHR ni costo pagado. Benchmark fijo conocido, no validación clínica real. CA1–CA7 aprobados. No ampliar alcance sin autorización.
 
 ## Siguiente objetivo
-Objetivo 10 autorizado: desacoplar privacidad de interpretación, certificar metadatos, reejecutar benchmarks congelados y añadir casos nuevos. Candidato experimental local; no desplegar ni llamar a LLM real antes de auditoría independiente de privacidad. P2/P3 mantienen responsabilidad.
+Auditoría independiente del objetivo 10, en especial privacidad, metadatos y nuevos casos ciegos. No habilitar LLM real ni desplegar hasta aprobación.
 
 ## Auditoría del objetivo 2 — seguimiento
 Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido del journal y rollback. Auditoría independiente posterior aprobó avance; observación adicional registrada abajo.
@@ -73,4 +74,7 @@ CI 50672387678, SHA f6acc8d: 11 migraciones, 20 tablas, 20 unitarias, siete prue
 Revalidación final con dependencias SDK fijadas: [CI 50672569460](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672569460), SHA 2d71551. Todos los pasos y logs efectivos aprobados: 20 unitarias, siete integraciones, cuatro scripts SQL, CA1–CA7 y cliente MCP oficial; pip check sin dependencias rotas. Sólo documentación posterior.
 
 ## Evidencia objetivo 9
-Etiquetas principales congeladas f191678 y controles diagnósticos acaeb02 antes de ejecución. CI 50674317330 verde, código congelado verificado, 42 ingresos P3. Corpus principal 0/30 clasificados por bloqueo conservador de gramática; exactitud condicional no calculable. Cohorte diagnóstica 11/12 correctos, 3 avisos, 5 revisar, 4 no candidato; NOTA-953 discrepancia por sexo sólo en metadato. No combinar cohortes. Sin LLM real, sin modificación de motor ni originales. Revisión externa pendiente.
+Etiquetas principales congeladas f191678 y controles diagnósticos acaeb02 antes de ejecución. CI 50674317330 verde, código congelado verificado, 42 ingresos P3. Corpus principal 0/30 clasificados por bloqueo conservador de gramática; exactitud condicional no calculable. Cohorte diagnóstica 11/12 correctos, 3 avisos, 5 revisar, 4 no candidato; NOTA-953 discrepancia por sexo sólo en metadato. No combinar cohortes. Sin LLM real, sin modificación de motor ni originales. Auditoría independiente aprobó el objetivo 9 como evaluación, no validación clínica.
+
+## Evidencia objetivo 10
+Candidato local experimental aef8560; 54 ingresos P3, 50 admitidos, 13 avisos, cero descartes clínicos erróneos. Original 30/30 y CA1–CA7 conservados en CI final 50686035712 verde. CI 50686035779 verde, metadato estructurado y bloqueo de red comprobados. Privacidad lexical con riesgo de homónimos, no autorizada para salida externa; casos nuevos de misma autoría, auditoría ciega pendiente. Ver docs/OBJETIVO10.md y evaluation/objective10/REPORT.md.
