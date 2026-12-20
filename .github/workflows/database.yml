@@ -48,10 +48,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Local privacy unit checks
-        run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Install pinned PostgreSQL driver
         run: python -m pip install --no-deps -r requirements.lock
+      - name: Unit checks
+        run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Apply migrations and run SQL tests
         run: |
           set -euo pipefail
@@ -71,3 +71,6 @@ jobs:
         run: python -m tests.integration_p2
       - name: Medical communication and P3 review
         run: python -m tests.integration_communication
+
+      - name: MCP auditor and P3 access integration
+        run: python -m tests.integration_auditor

@@ -28,7 +28,7 @@ TOOLS=[
     _tool("get_evaluation","Persisted P1 facts, safe literal evidence, P2 criteria and human decisions.",
           {"evaluation_id":UUID_SCHEMA},("evaluation_id",)),
     _tool("get_run_trace","P3 ordered events and access history, including runs without evaluations.",
-          {"run_id":UUID_SCHEMA,"after_sequence":CURSOR,"after_access_id":CURSOR,"limit":LIMIT},("run_id",)),
+          {"run_id":UUID_SCHEMA,"after_sequence":CURSOR,"after_access_id":CURSOR,"access_through_id":CURSOR,"limit":LIMIT},("run_id",)),
     _tool("list_evaluations","Paginated EST-01 evaluations in the authorized tenant.",
           {"study_version_id":UUID_SCHEMA,"result":{"type":"string","enum":["candidato","no_candidato","revisar"]},
            "cursor":UUID_SCHEMA,"limit":LIMIT}),

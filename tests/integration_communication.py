@@ -108,7 +108,7 @@ class CommunicationIntegration(unittest.TestCase):
             with ThreadPoolExecutor(max_workers=2) as pool:
                 d1,d2=list(pool.map(worker,(first,second)))
             self.assertEqual({d1.status,d2.status},{"aviso_generado","duplicado_suprimido"})
-            reassigned=new_run("NOTA-993","PAC-994",SAME_TENANT_OTHER)
+            reassigned=new_run("NOTA-989","PAC-994",SAME_TENANT_OTHER)
             self.assertEqual(deliver(conn,reassigned[0],reassigned[1],fallback).status,"aviso_generado")
             self.assertEqual(len(list_alerts(conn,other)),1)
             # Recipient revoked after P2, no delivery and no result change.

@@ -1,7 +1,6 @@
 """P4 read contracts over persisted P1/P2/P3; no RAW or clinical writes."""
 from dataclasses import dataclass
 from datetime import date
-from decimal import Decimal
 import re
 from uuid import UUID
 
@@ -140,7 +139,7 @@ def _evaluation(conn,t,eid):
             "criteria":criteria,"criterion_facts":criterion_links,"alerts":alerts,"medical_actions":actions}
 
 
-def _trace(conn,t,rid,after,access_after,limit):
+def _trace(conn,t,rid,after,access_after,access_through,limit):
     run=_one(conn,"""SELECT run_id,previous_run_id,source_actor_id,source_role,created_at
         FROM uc.execution_runs WHERE tenant_id=%s AND run_id=%s""",(t,rid))
     events=_rows(conn,"""SELECT event_id,sequence,evaluation_id,actor_id,stage,event_type,reason_code,
@@ -151,12 +150,14 @@ def _trace(conn,t,rid,after,access_after,limit):
         e["versions"]=_safe_versions(e["versions"])
         e["entity_key"]=_safe_refs(e["entity_key"])
         e["entity_state"]=_safe_state(e["entity_state"])
+    if access_through is None:
+        access_through=_one(conn,"SELECT coalesce(max(access_id),0) AS last FROM uc.access_journal WHERE tenant_id=%s AND run_id=%s",(t,rid))["last"]
     accesses=_rows(conn,"""SELECT access_id,actor_id,role_code,operation,evaluation_id,occurred_at
-        FROM uc.access_journal WHERE tenant_id=%s AND run_id=%s AND access_id>%s
-        ORDER BY access_id LIMIT %s""",(t,rid,access_after,limit+1))
+        FROM uc.access_journal WHERE tenant_id=%s AND run_id=%s AND access_id>%s AND access_id<=%s
+        ORDER BY access_id LIMIT %s""",(t,rid,access_after,access_through,limit+1))
     return {"run":run,"events":events[:limit],"next_sequence":events[limit-1]["sequence"] if len(events)>limit else None,
             "accesses":accesses[:limit],"next_access_id":accesses[limit-1]["access_id"] if len(accesses)>limit else None,
-            "access_snapshot":"before_current_query"}
+            "access_through_id":access_through,"access_snapshot":"before_current_query"}
 
 
 def _list(conn,t,sid,result,after,limit):
@@ -176,8 +177,8 @@ def _summary(conn,t,sid,start,end):
     cohort="""FROM uc.evaluations e JOIN uc.studies s USING(tenant_id,study_version_id)
         WHERE e.tenant_id=%s AND s.study_code='EST-01'
         AND (%s::uuid IS NULL OR e.study_version_id=%s)
-        AND (%s::date IS NULL OR e.created_at >= %s::date AT TIME ZONE 'UTC')
-        AND (%s::date IS NULL OR e.created_at < %s::date AT TIME ZONE 'UTC')"""
+        AND (%s::date IS NULL OR e.created_at >= (%s::date::timestamp AT TIME ZONE 'UTC'))
+        AND (%s::date IS NULL OR e.created_at < (%s::date::timestamp AT TIME ZONE 'UTC'))"""
     args=(t,sid,sid,start,start,end,end)
     counts=_one(conn,"""SELECT count(*) AS evaluations,count(result) AS classified,
         count(*) FILTER(WHERE result='candidato') AS candidato,
@@ -200,8 +201,8 @@ def _summary(conn,t,sid,start,end):
         count(*) FILTER(WHERE NOT EXISTS(SELECT 1 FROM uc.evaluations e WHERE e.tenant_id=r.tenant_id
             AND e.run_id=r.run_id)) AS without_evaluation
         FROM uc.execution_runs r WHERE r.tenant_id=%s
-        AND (%s::date IS NULL OR r.created_at >= %s::date AT TIME ZONE 'UTC')
-        AND (%s::date IS NULL OR r.created_at < %s::date AT TIME ZONE 'UTC')""",(t,start,start,end,end))
+        AND (%s::date IS NULL OR r.created_at >= (%s::date::timestamp AT TIME ZONE 'UTC'))
+        AND (%s::date IS NULL OR r.created_at < (%s::date::timestamp AT TIME ZONE 'UTC'))""",(t,start,start,end,end))
     return {"study_version_id":sid,"from_date":start,"to_date_exclusive":end,"counts":counts,
             "facts_by_field":missing,"inference_cost":costs,"all_tenant_runs_in_period":runs,
             "accuracy":None,"benchmark":"offline_not_in_runtime"}
@@ -217,7 +218,7 @@ def query(conn,ctx,operation,args):
             raise AuditError("connection_not_idle")
         allowed={
             "get_evaluation":{"evaluation_id"},
-            "get_run_trace":{"run_id","after_sequence","after_access_id","limit"},
+            "get_run_trace":{"run_id","after_sequence","after_access_id","access_through_id","limit"},
             "list_evaluations":{"study_version_id","result","cursor","limit"},
             "get_quality_summary":{"study_version_id","from_date","to_date"},
         }[operation]
@@ -240,7 +241,9 @@ def query(conn,ctx,operation,args):
             elif operation=="get_run_trace":
                 rid=_uuid(args["run_id"])
                 data=_trace(conn,t,rid,_integer(args.get("after_sequence",0),0,2**63-1),
-                    _integer(args.get("after_access_id",0),0,2**63-1),_integer(args.get("limit",50),1,100))
+                    _integer(args.get("after_access_id",0),0,2**63-1),
+                    _integer(args["access_through_id"],0,2**63-1) if "access_through_id" in args else None,
+                    _integer(args.get("limit",50),1,100))
             else:
                 sid=_uuid(args["study_version_id"]) if "study_version_id" in args else None
                 if sid is not None:
