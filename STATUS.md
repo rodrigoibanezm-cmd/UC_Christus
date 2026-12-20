@@ -1,5 +1,5 @@
 # Estado vigente — UC Christus
-Corte: 20-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría independiente comunicada por el usuario; objetivo 9 ejecutado en CI, revisión externa pendiente. Sin despliegue ni LLM real.
+Corte: 20-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría independiente comunicada por el usuario; objetivo 9 aprobado como evaluación por auditoría independiente; objetivo 10 en desarrollo. Sin despliegue ni LLM real.
 
 ## Objetivos
 | Orden | Objetivo | Estado | Evidencia / criterio de cierre |
@@ -14,13 +14,13 @@ Corte: 20-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría in
 | 7 | MCP auditor | Aprobado con observaciones | Cuatro herramientas, 60 evaluaciones y 420 criterios contrastados, reconstrucción P3, accesos auditados, login dedicado y stdio real; [CI 50669519477](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50669519477), SHA f64efa2. docs/MCP_AUDITOR.md. |
 | 8 | Evaluación y entrega | Aprobado con observaciones por auditoría independiente | CA1–CA7, 30/30 clasificaciones, 210/210 criterios, baseline 16/30, 58 llamadas simuladas sin cambio, costo pagado USD 0; [CI 50672387678](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672387678), SHA f6acc8d. README, evaluation/results.json, docs/ENTREGA.md. |
 
-| 9 | Generalización independiente del corpus original | Ejecutado en CI; revisión externa pendiente | 30 notas nuevas, 30 bloqueos de privacidad; 12 controles adicionales, 11/12 correctos, un candidato enviado a revisar. Motor congelado 1bc7531. [CI 50674317330](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50674317330), [reporte](evaluation/generalization/REPORT.md). |
+| 9 | Generalización independiente del corpus original | Aprobado como evaluación; no validación clínica | 30 notas nuevas, 30 bloqueos de privacidad; 12 controles adicionales, 11/12 correctos, un candidato enviado a revisar. Motor congelado 1bc7531. [CI 50674317330](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50674317330), [reporte](evaluation/generalization/REPORT.md). |
 
 ## Decisiones y límites
 Multi-tenant desde ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local automático y CLI autenticada (no panel web), seis médicos ficticios, P3 permanente, MCP stdio de lectura, P4 externo. Login PostgreSQL vinculado y HMAC de RAW inmutable, no equivalen a autenticación web ni custodia clínica real. El runtime sigue siendo credencial de backend confiable. No proveedor LLM real: simulación permitida por enunciado, sin aporte incremental medido. No despliegue, datos reales, correo, EHR ni costo pagado. Benchmark fijo conocido, no validación clínica real. CA1–CA7 aprobados. No ampliar alcance sin autorización.
 
 ## Siguiente objetivo
-Revisión externa del objetivo 9. Objetivo 10 propuesto: despliegue de demostración y pruebas con LLM real, sólo datos sintéticos; requiere autorización específica de infraestructura/proveedor y costos. No se modifica el motor en objetivo 9.
+Objetivo 10 autorizado: desacoplar privacidad de interpretación, certificar metadatos, reejecutar benchmarks congelados y añadir casos nuevos. Candidato experimental local; no desplegar ni llamar a LLM real antes de auditoría independiente de privacidad. P2/P3 mantienen responsabilidad.
 
 ## Auditoría del objetivo 2 — seguimiento
 Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido del journal y rollback. Auditoría independiente posterior aprobó avance; observación adicional registrada abajo.

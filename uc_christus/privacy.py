@@ -43,10 +43,12 @@ TOKEN = re.compile(r"ABC-[0-9]{1,4}(?![A-Za-z0-9-])|[A-Za-zÁÉÍÓÚÜÑáéí�
 SEGMENT = re.compile(r".+?(?:[.;](?=\s|$)|(?=\r?\n|$))")
 TITLE_PAIR = re.compile(r"\b[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+[ \t]+[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+\b")
 IDENTITY_LABEL = re.compile(r"\b(?:nombre|m[eé]dico|contacto|rut|run|tel[eé]fono|correo|email|fono|celular|direcci[oó]n)\s*:", re.I)
-AMBIGUOUS_PATIENT = re.compile(r"\bpaciente\s*:\s*(?!No\b|Sin\b|Test\b)", re.I)
+AMBIGUOUS_PATIENT = re.compile(r"\bpaciente\s*:(?!\s*(?:No|Sin|Test)\b)", re.I)
 
 def _lexically_safe(text):
-    if TITLE_PAIR.search(text) or IDENTITY_LABEL.search(text) or AMBIGUOUS_PATIENT.search(text):
+    if (TITLE_PAIR.search(text) or IDENTITY_LABEL.search(text) or AMBIGUOUS_PATIENT.search(text)
+            or re.search(r"(?:[0-9][ .-]*){7,}", text)
+            or re.search(r"\b(?:paciente|hombre|mujer|varón)\s+(?:abril|mayo|junio|julio)\b",text,re.I)):
         return False
     pos = 0
     previous_numeric = False
