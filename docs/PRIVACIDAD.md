@@ -32,3 +32,6 @@ Validación aprobada el 19-12-2026: [CI 50534744423](https://github.com/rodrigoi
 
 ## Extensión 1.2.0 en P1
 Gramática positiva ampliada con variantes tipadas del protocolo y casos de incertidumbre clínica. Se conserva el bloqueo de texto desconocido. Los manifiestos son específicos de versión: para procesar con 1.2.0 se requiere admisión explícita desde RAW; no se reinterpretan manifiestos 1.1.0 como actuales. Ver [P1](P1.md).
+
+## Actualización de entrega (objetivo 8)
+Migración 011 agrega tag HMAC de RAW persistido e inmutable, clave UC_RAW_ANCHOR_KEY de 32 bytes fuera del directorio RAW. Recuperación exige tag y manifiesto coincidentes; filas anteriores sin tag requieren reingreso. No se exportan hash sin clave, RAW ni mapa. Prueba de modificación conjunta y benchmark CA2/CA3 incorporados. La reconciliación P3 ya está implementada (objetivo 6); los huérfanos requieren revisión manual. Ver [controles de entrega](ENTREGA.md) y [README](../README.md). No es privacidad clínica universal.

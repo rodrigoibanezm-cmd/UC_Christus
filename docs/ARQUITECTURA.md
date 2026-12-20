@@ -1,6 +1,6 @@
 # Arquitectura funcional y contrato backend–LLM — EST-01
 
-Estado: arquitectura lógica consolidada, modelo físico, privacidad local sintética, P1, P2, comunicación/P3 y MCP auditor local validados en CI. Fecha: 20-12-2026. Benchmark y despliegue pendientes.
+Estado: arquitectura lógica consolidada, modelo físico, privacidad local sintética, P1, P2, comunicación/P3 y MCP auditor local validados en CI. Fecha: 20-12-2026. Benchmark sintético ejecutado; sin despliegue.
 Fuentes: [requisitos del desafío](REQUISITOS.md), protocolo original y [auditoría de datos](AUDITORIA_DATOS.md). La [metodología de diseño](METODOLOGIA_DISENO.md) define las responsabilidades canónicas; [STATUS.md](../STATUS.md) mantiene el estado vigente.
 
 ## 1. Principio rector
@@ -15,7 +15,7 @@ Fuentes: [requisitos del desafío](REQUISITOS.md), protocolo original y [auditor
 
 ## 2. Flujo e instancias
 
-Decisión de diseño para el prototipo: importación CSV local que activa evaluación automática de cada nota válida contra la versión publicada del estudio. API de integración futura, sin ficha clínica real. La salida inicial es un panel/consulta autenticada de avisos y revisión; no se envía correo real ni se contacta al paciente. Los canales de ingreso y salida son independientes y configurables por tenant. La elección de panel y automatización es una decisión técnica del diseño, no una exigencia del enunciado.
+Decisión de diseño para el prototipo: importación CSV local que activa evaluación automática de cada nota válida contra la versión publicada del estudio. API de integración futura, sin ficha clínica real. La salida inicial es una CLI local autenticada de avisos y revisión (panel web no implementado); no se envía correo real ni se contacta al paciente. Los canales de ingreso y salida son independientes y configurables por tenant. La elección de panel y automatización es una decisión técnica del diseño, no una exigencia del enunciado.
 
 ```mermaid
 flowchart TD
@@ -75,7 +75,7 @@ Cada entidad operativa tiene tenant_id, referencias compuestas y políticas RLS;
 
 La nota original nunca se envía a un LLM externo ni se almacena en el entorno desplegado; se procesa en el origen local. El paso local conserva, solo dentro de su perímetro, la relación entre posiciones originales y fragmentos intactos autorizados en manifiestos duraderos por tenant/run/nota. La recuperación exige RAW exacto, versión, contexto de ingreso y confirmación P3; sin ellos bloquea. Ver [contrato de privacidad](PRIVACIDAD.md). Se valida que cada fragmento sea literal en la nota original, antes de transmitirlo. La anonimización puede usar sustituciones u omisiones para el texto contextual, pero una cita no puede contener sustituciones ni unir segmentos discontinuos simulando una cita literal. Si no puede obtenerse evidencia segura, se omite y se registra incertidumbre. Se comprueba nuevamente privacidad en el payload y en la salida. Los códigos PAC y MED son seudónimos de demostración, no una garantía de anonimato clínico real.
 
-No enviar al proveedor IDs permanentes de pacientes/médicos, etiquetas, nota cruda, logs sensibles ni mapas de redacción. Usar IDs efímeros de solicitud y opciones. El despliegue excluye `data/original/` y etiquetas. La trazabilidad conserva referencias y versión del control de privacidad, nunca los valores personales ocultados. El esquema de autenticación y el modelo/proveedor de IA se seleccionarán después; la arquitectura no depende de un proveedor.
+No enviar al proveedor IDs permanentes de pacientes/médicos, etiquetas, nota cruda, logs sensibles ni mapas de redacción. Usar IDs efímeros de solicitud y opciones. El despliegue excluye `data/original/` y etiquetas. La trazabilidad conserva referencias y versión del control de privacidad, nunca los valores personales ocultados. La identidad local se vincula al login PostgreSQL (migración 011); autenticación web y proveedor IA real no implementados. La arquitectura no depende de un proveedor.
 
 ## 3. Contrato lógico backend–LLM (P1)
 
@@ -154,7 +154,7 @@ Eventos médicos se registran append-only con código de actor autorizado, fecha
 
 ### P3 — journal permanente
 
-P3 registra desde el primer ingreso admitido, antes de P1, y también los casos bloqueados, fallidos, descartados o sin aviso. Un run_id correlaciona eventos y referencias de evidencia, versiones de protocolo, privacidad, extractor, modelo/prompt, motor de reglas y plantilla; estados, motivos, intentos, duración y costo cuando esté disponible (desconocido no es cero). No guardar notas crudas, PII, prompts sensibles ni mapas de identidad. Los eventos de seguridad sin tenant verificable se registran en un ámbito restringido separado, sin inventar un tenant ni divulgar datos. Los fallos de persistencia conservan registro seguro local (implementado); reconciliación atribuible e idempotente implementada; no resueltos quedan locales. Ver [comunicación y recuperación P3](COMUNICACION_P3.md). No se afirma persistencia remota sin confirmación.
+P3 registra desde el primer ingreso admitido, antes de P1, y también los casos bloqueados, fallidos, descartados o sin aviso. Un run_id correlaciona eventos y referencias de evidencia, versiones de protocolo, privacidad, extractor, modelo/prompt, motor de reglas y plantilla; estados, motivos, intentos, duración y costo cuando esté disponible (desconocido no es cero). No guardar notas crudas, PII, prompts sensibles ni mapas de identidad. Existe un ámbito de seguridad restringido para identidad sin tenant verificable; no se atribuyen referencias ajenas ni se afirma cobertura completa de intentos no autenticados. Los fallos de persistencia conservan registro seguro local (implementado); reconciliación atribuible e idempotente implementada; no resueltos quedan locales. Ver [comunicación y recuperación P3](COMUNICACION_P3.md). No se afirma persistencia remota sin confirmación.
 
 Journal append-only para runtime; correcciones y reejecuciones generan nuevos eventos y referencias a la ejecución previa. Estado de negocio y evento correspondiente se confirman en la misma transacción. La migración 005 automatiza el journal de mutaciones clínicas y configuración de estudios mediante triggers; los eventos sin mutación se registran explícitamente. Si no se puede persistir el evento crítico, no se confirma el avance ni se emite aviso. Reintentos con claves de idempotencia. La revisión humana no sobrescribe P1/P2. Persistencia durante el ciclo de vida del prototipo; retención clínica real fuera de alcance. La auditoría debe reconstruir cualquier resultado desde referencias y versiones sin depender de logs efímeros.
 
@@ -223,6 +223,6 @@ El agente externo puede investigar, contrastar y explicar usando esas herramient
 | Multi-tenant, P3 transversal, MCP de lectura y P4 externo | Implementados y validados en CI; P4 agente externo, no desplegado |
 | Modelo físico PostgreSQL | DDL y pruebas aprobados en CI; sin despliegue |
 | Stack, modelo IA, alojamiento, baseline y pruebas | Pendientes |
-| Código de aplicación, infraestructura y resultados de evaluación | Privacidad, P1 y P2 implementados; infraestructura y benchmark clínico pendientes |
+| Código de aplicación, infraestructura y resultados de evaluación | Flujo local completo y benchmark sintético implementados; sin infraestructura desplegada |
 
-Siguiente objetivo: auditoría independiente de MCP y correcciones de comunicación, después evaluación y entrega. Ver [privacidad](PRIVACIDAD.md), [P1](P1.md) y [P2](P2.md); CI aprobada con selector simulado, sin proveedor real ni benchmark clínico. Comunicación y recuperación P3 implementadas en [COMUNICACION_P3.md](COMUNICACION_P3.md). La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. MCP local stdio implementado y probado con login dedicado; proveedor IA, autenticación de usuario final, stack de despliegue y benchmark pendientes.
+Evaluación y entrega: ver [README](../README.md) y [controles de entrega](ENTREGA.md). Benchmark de 30 etiquetas: 30/30 clasificaciones y 210/210 criterios correctos; baseline 16/30. Selector simulado sin aporte incremental medido. Autenticación local por login, anclaje HMAC y P3 de accesos implementados; validación final según STATUS.md. No se afirma aptitud clínica real, autenticación web ni despliegue. Auditoría independiente final pendiente.
