@@ -80,9 +80,21 @@ jobs:
       - name: MCP auditor and P3 access integration
         run: python -m tests.integration_auditor
 
+      - name: Delivery security regressions
+        run: python -m tests.integration_delivery
       - name: Offline benchmark and acceptance
         run: python -m evaluation.benchmark --output benchmark-results.json
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-results
           path: benchmark-results.json
+
+      - name: Independent MCP SDK client interoperability
+        run: |
+          python -m pip install 'mcp==1.12.4'
+          python -m tests.mcp_external_client
+          python -m pip freeze > mcp-client-resolved.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcp-client-resolved
+          path: mcp-client-resolved.txt
