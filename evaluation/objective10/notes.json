@@ -1,0 +1,98 @@
+[
+  {
+    "nota_id": "NOTA-801",
+    "paciente_id": "PAC-801",
+    "medico_id": "MED-01",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Edad 48 años. DM2 desde 2017. A1c 8,5 %. VFG 64 mL/min. Niega uso de insulina. No participa en ensayos clínicos."
+  },
+  {
+    "nota_id": "NOTA-802",
+    "paciente_id": "PAC-802",
+    "medico_id": "MED-02",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "2",
+    "texto": "Mujer de 62 años; diabetes mellitus tipo 2 desde 2016; HbA1c 9,2%; filtrado glomerular 51 mL/min; sin insulina; no participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-803",
+    "paciente_id": "PAC-803",
+    "medico_id": "MED-03",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Control ambulatorio. Varón de 70 años. E11 desde 2012. Hemoglobina glicosilada 8.8 %. VFG 31 mL/min. No recibe insulina. Niega participación en ensayos clínicos."
+  },
+  {
+    "nota_id": "NOTA-804",
+    "paciente_id": "PAC-804",
+    "medico_id": "MED-04",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "2",
+    "texto": "Paciente mujer de 46 años. DM2 desde 2021. HbA1c 7,9 %. VFG 85 mL/min. Test de embarazo negativo. Sin insulina. No participa en otros estudios clínicos. Datos de contacto: Lucía Inventada, correo caso801@example.test."
+  },
+  {
+    "nota_id": "NOTA-805",
+    "paciente_id": "PAC-805",
+    "medico_id": "MED-05",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "HbA1c 10,6 %. Edad 58 años. Diabetes mellitus tipo 2 desde 2014. VFG 72 mL/min. Sin insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-806",
+    "paciente_id": "PAC-806",
+    "medico_id": "MED-06",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "2",
+    "texto": "Paciente mujer de 41 años. DM2 desde 2020. HbA1c 8,5 %. VFG 80 mL/min. Embarazo confirmado. No usa insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-807",
+    "paciente_id": "PAC-807",
+    "medico_id": "MED-01",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Varón de 59 años. Diabetes mellitus tipo 2 desde 2010. HbA1c 8,3 %. VFG 25 mL/min. Sin insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-808",
+    "paciente_id": "PAC-808",
+    "medico_id": "MED-02",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Edad 67 años. DM2 desde 2013. HbA1c 8,6 %. VFG 68 mL/min. Recibe insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-809",
+    "paciente_id": "PAC-809",
+    "medico_id": "MED-03",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "DM2 desde 2019. Edad 57 años. VFG 71 mL/min. Sin insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-810",
+    "paciente_id": "PAC-810",
+    "medico_id": "MED-04",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "2",
+    "texto": "Paciente mujer de 50 años. Diabetes mellitus tipo 2 desde 2019. HbA1c 8,1 %. VFG 67 mL/min. No usa insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-811",
+    "paciente_id": "PAC-811",
+    "medico_id": "MED-05",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Edad 60 años. DM2 desde 2018. HbA1c 8,7 %. VFG 70 mL/min. Uso previo de insulina. No participa en otros estudios clínicos."
+  },
+  {
+    "nota_id": "NOTA-812",
+    "paciente_id": "PAC-812",
+    "medico_id": "MED-06",
+    "tipo_identificador": "7",
+    "sexo_biologico_codigo": "1",
+    "texto": "Paciente de 53 años. Diabetes mellitus tipo 2 desde 2020. HbA1c 8,4 %. VFG 65 mL/min. Sin insulina. Participó en un estudio que terminó en junio de 2026."
+  }
+]

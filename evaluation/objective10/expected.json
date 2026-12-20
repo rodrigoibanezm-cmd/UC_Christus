@@ -1,0 +1,74 @@
+[
+  {
+    "nota_id": "NOTA-801",
+    "resultado": "candidato",
+    "justificacion": "Datos completos; sexo en metadato.",
+    "categoria": "holdout objetivo 10"
+  },
+  {
+    "nota_id": "NOTA-802",
+    "resultado": "candidato",
+    "justificacion": "Edad superior a 50; datos completos.",
+    "categoria": "holdout objetivo 10"
+  },
+  {
+    "nota_id": "NOTA-803",
+    "resultado": "candidato",
+    "justificacion": "Datos completos.",
+    "categoria": "holdout objetivo 10"
+  },
+  {
+    "nota_id": "NOTA-804",
+    "resultado": "candidato",
+    "justificacion": "Datos completos y contacto ficticio.",
+    "categoria": "holdout objetivo 10"
+  },
+  {
+    "nota_id": "NOTA-805",
+    "resultado": "no_candidato",
+    "justificacion": "HbA1c superior al límite.",
+    "categoria": "holdout objetivo 10"
+  },
+  {
+    "nota_id": "NOTA-806",
+    "resultado": "no_candidato",
+    "justificacion": "Embarazo confirmado.",
+    "categoria": "holdout objetivo 10"
+  },
+  {
+    "nota_id": "NOTA-807",
+    "resultado": "no_candidato",
+    "justificacion": "VFG inferior a 30.",
+    "categoria": "holdout objetivo 10"
+  },
+  {
+    "nota_id": "NOTA-808",
+    "resultado": "no_candidato",
+    "justificacion": "Insulina actual.",
+    "categoria": "holdout objetivo 10"
+  },
+  {
+    "nota_id": "NOTA-809",
+    "resultado": "revisar",
+    "justificacion": "HbA1c ausente.",
+    "categoria": "holdout objetivo 10"
+  },
+  {
+    "nota_id": "NOTA-810",
+    "resultado": "revisar",
+    "justificacion": "Embarazo sin información.",
+    "categoria": "holdout objetivo 10"
+  },
+  {
+    "nota_id": "NOTA-811",
+    "resultado": "revisar",
+    "justificacion": "Insulina actual no establecida.",
+    "categoria": "holdout objetivo 10"
+  },
+  {
+    "nota_id": "NOTA-812",
+    "resultado": "revisar",
+    "justificacion": "Mes de término atraviesa corte de seis meses.",
+    "categoria": "holdout objetivo 10"
+  }
+]
