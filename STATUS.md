@@ -1,5 +1,5 @@
 # Estado vigente — UC Christus
-Corte: 20-12-2026. Prototipo local completo, benchmark sintético y CA1–CA7 aprobados en CI. Sin despliegue ni proveedor LLM real. Auditoría independiente final pendiente.
+Corte: 20-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría independiente comunicada por el usuario; objetivo 9 ejecutado en CI, revisión externa pendiente. Sin despliegue ni LLM real.
 
 ## Objetivos
 | Orden | Objetivo | Estado | Evidencia / criterio de cierre |
@@ -12,13 +12,15 @@ Corte: 20-12-2026. Prototipo local completo, benchmark sintético y CA1–CA7 ap
 | 5 | P2 | Aprobado por auditoría independiente | 60 notas, 420 criterios, 20 candidato/28 no_candidato/12 revisar; CA4/CA5, integridad P1, concurrencia y rollback P3; [CI 50652717945](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50652717945), SHA 0c289ba. docs/P2.md. |
 | 6 | Comunicación y P3 | Aprobado con observaciones | 20 avisos, 40 sin aviso, CA6, permisos, dedup, acciones humanas, recuperación y rollback P3; [CI 50655650152](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50655650152), SHA b304f44. docs/COMUNICACION_P3.md. |
 | 7 | MCP auditor | Aprobado con observaciones | Cuatro herramientas, 60 evaluaciones y 420 criterios contrastados, reconstrucción P3, accesos auditados, login dedicado y stdio real; [CI 50669519477](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50669519477), SHA f64efa2. docs/MCP_AUDITOR.md. |
-| 8 | Evaluación y entrega | Terminado en CI; auditoría independiente final pendiente | CA1–CA7, 30/30 clasificaciones, 210/210 criterios, baseline 16/30, 58 llamadas simuladas sin cambio, costo pagado USD 0; [CI 50672387678](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672387678), SHA f6acc8d. README, evaluation/results.json, docs/ENTREGA.md. |
+| 8 | Evaluación y entrega | Aprobado con observaciones por auditoría independiente | CA1–CA7, 30/30 clasificaciones, 210/210 criterios, baseline 16/30, 58 llamadas simuladas sin cambio, costo pagado USD 0; [CI 50672387678](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672387678), SHA f6acc8d. README, evaluation/results.json, docs/ENTREGA.md. |
+
+| 9 | Generalización independiente del corpus original | Ejecutado en CI; revisión externa pendiente | 30 notas nuevas, 30 bloqueos de privacidad; 12 controles adicionales, 11/12 correctos, un candidato enviado a revisar. Motor congelado 1bc7531. [CI 50674317330](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50674317330), [reporte](evaluation/generalization/REPORT.md). |
 
 ## Decisiones y límites
 Multi-tenant desde ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local automático y CLI autenticada (no panel web), seis médicos ficticios, P3 permanente, MCP stdio de lectura, P4 externo. Login PostgreSQL vinculado y HMAC de RAW inmutable, no equivalen a autenticación web ni custodia clínica real. El runtime sigue siendo credencial de backend confiable. No proveedor LLM real: simulación permitida por enunciado, sin aporte incremental medido. No despliegue, datos reales, correo, EHR ni costo pagado. Benchmark fijo conocido, no validación clínica real. CA1–CA7 aprobados. No ampliar alcance sin autorización.
 
 ## Siguiente objetivo
-Auditoría independiente final sobre el repositorio y los resultados; corregir hallazgos críticos antes de entregar. Mantener originales intactos y fuera de despliegue. Sin provisionar servicios ni publicar aplicaciones sin autorización específica.
+Revisión externa del objetivo 9. Objetivo 10 propuesto: despliegue de demostración y pruebas con LLM real, sólo datos sintéticos; requiere autorización específica de infraestructura/proveedor y costos. No se modifica el motor en objetivo 9.
 
 ## Auditoría del objetivo 2 — seguimiento
 Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido del journal y rollback. Auditoría independiente posterior aprobó avance; observación adicional registrada abajo.
@@ -69,3 +71,6 @@ Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido de
 CI 50672387678, SHA f6acc8d: 11 migraciones, 20 tablas, 20 unitarias, siete pruebas de integración en seis módulos, cuatro scripts SQL, benchmark CA1–CA7 y cliente SDK oficial aprobados. 60 notas, 6 médicos ficticios, 20 avisos y 40 sin aviso; 30/30 resultados y 210/210 criterios; baseline 16/30; cero descartes erróneos de candidatos. Originales intactos y GESTION_TEMPORAL.md retirado. El reporte JSON conserva una ejecución anterior cuyo paso benchmark fue verde aunque el SDK falló por dependencia; la ejecución completa posterior confirmó los mismos resultados. No se afirma auditoría independiente final ni desempeño de un LLM real. El lock del SDK reproduce las versiones resueltas en CI 50672346862.
 
 Revalidación final con dependencias SDK fijadas: [CI 50672569460](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672569460), SHA 2d71551. Todos los pasos y logs efectivos aprobados: 20 unitarias, siete integraciones, cuatro scripts SQL, CA1–CA7 y cliente MCP oficial; pip check sin dependencias rotas. Sólo documentación posterior.
+
+## Evidencia objetivo 9
+Etiquetas principales congeladas f191678 y controles diagnósticos acaeb02 antes de ejecución. CI 50674317330 verde, código congelado verificado, 42 ingresos P3. Corpus principal 0/30 clasificados por bloqueo conservador de gramática; exactitud condicional no calculable. Cohorte diagnóstica 11/12 correctos, 3 avisos, 5 revisar, 4 no candidato; NOTA-953 discrepancia por sexo sólo en metadato. No combinar cohortes. Sin LLM real, sin modificación de motor ni originales. Revisión externa pendiente.

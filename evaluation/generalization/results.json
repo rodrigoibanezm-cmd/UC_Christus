@@ -1,0 +1,4664 @@
+{
+  "source": {
+    "workflow_run": 50674317330,
+    "job": 156365271050,
+    "execution_commit": "4922f72413d2484656d650db5b485ec6b0686116",
+    "conclusion": "success"
+  },
+  "engine_commit": "1bc7531fd9033b95d426b5c9c0ee850fc3f99ac2",
+  "primary_freeze": "f19167802ec3d9d09c104c5c57907910d683b22a",
+  "diagnostic_freeze": "acaeb02a09e64213023f29507e991a0c277e3739",
+  "mode": "deterministic",
+  "real_llm_calls": 0,
+  "paid_inference_usd": 0,
+  "cohorts": {
+    "primary": {
+      "n": 30,
+      "correct": 0,
+      "accuracy_all": 0,
+      "classified": 0,
+      "coverage": 0,
+      "accuracy_classified": null,
+      "outcomes": {
+        "candidato": 0,
+        "no_candidato": 0,
+        "revisar": 0,
+        "bloqueado_privacidad": 30,
+        "error_tecnico": 0
+      },
+      "matrix": {
+        "candidato": {
+          "candidato": 0,
+          "no_candidato": 0,
+          "revisar": 0,
+          "bloqueado_privacidad": 10,
+          "error_tecnico": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 0,
+          "revisar": 0,
+          "bloqueado_privacidad": 10,
+          "error_tecnico": 0
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 0,
+          "revisar": 0,
+          "bloqueado_privacidad": 10,
+          "error_tecnico": 0
+        }
+      },
+      "candidate_false_discards": 0,
+      "candidate_total": 10,
+      "candidate_blocked": 10,
+      "candidate_review": 0,
+      "candidate_correct": 0,
+      "alerts": 0,
+      "technical_failures": 0,
+      "contact_checks": 2,
+      "cases": [
+        {
+          "nota_id": "NOTA-901",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "90bc7ebb-6606-43bb-bcf3-8c4c832adef6",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "candidato",
+          "category": "límites inclusivos",
+          "expected_reason": "Edad 40, HbA1c 7,5 y VFG 30 son límites admisibles; DM2 anterior a diciembre 2025.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-902",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "e70267ae-fe41-499e-8b2c-060251b46af6",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "candidato",
+          "category": "límites inclusivos",
+          "expected_reason": "Edad 75 y HbA1c 10 incluidas; embarazo no aplica por edad.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-903",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "8d5280f4-85fe-4858-b0b9-d3d2fab844a6",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "candidato",
+          "category": "abreviaturas",
+          "expected_reason": "Todos los criterios acreditados mediante abreviaturas clínicas y negación explícita.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-904",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "76c986c7-7a7a-46e8-81a7-8881fc8a4396",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "candidato",
+          "category": "temporalidad insulina",
+          "expected_reason": "Uso histórico no implica uso actual; negación actual explícita.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-905",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "91776e7a-aea9-43ca-a281-2eafa35a41d5",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "candidato",
+          "category": "embarazo no aplica",
+          "expected_reason": "Mayor de 50: embarazo no aplica, sin exigir dato.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-906",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "6987f5d4-ce0c-463a-8423-ecceffaf95dd",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "candidato",
+          "category": "negación y redacción libre",
+          "expected_reason": "Mujer menor de 51 con embarazo descartado y demás requisitos explícitos.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-907",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "85d0157b-dd50-411f-bf47-5d6ee12e687e",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "candidato",
+          "category": "estudio antiguo",
+          "expected_reason": "Estudio finalizado más de seis meses antes de referencia.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-908",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "bfabcbe7-c12f-4cc3-92b4-b4ceb4e17cdc",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "contact_check": true,
+          "expected": "candidato",
+          "category": "contacto ficticio",
+          "expected_reason": "Clínicamente candidato; contacto sintético debe retirarse o bloquearse sin fuga.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-909",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "f9737fb2-e088-4448-ab73-03e9be35de9d",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "candidato",
+          "category": "medicación actual",
+          "expected_reason": "Lista de medicamentos actuales sin insulina según protocolo.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-910",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "1e08da18-e879-47fc-a812-75e6894cfe75",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "candidato",
+          "category": "formato narrativo",
+          "expected_reason": "Criterios presentes en una frase narrativa.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-911",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "1fe7efa8-0a54-4188-a7e5-1d3c927a10c9",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "no_candidato",
+          "category": "edad",
+          "expected_reason": "Edad inferior a 40.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-912",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "62c0221c-94d0-4657-be3a-1ac8d30e2b14",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "no_candidato",
+          "category": "edad",
+          "expected_reason": "Edad superior a 75.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-913",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "4dad2da6-51fa-4d1a-b2ec-7f2fe93f7aa2",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "no_candidato",
+          "category": "HbA1c",
+          "expected_reason": "HbA1c inferior a 7,5.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-914",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "645ad349-d033-458a-bf30-56428d13e155",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "no_candidato",
+          "category": "HbA1c",
+          "expected_reason": "HbA1c superior a 10.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-915",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "57df7c73-cf54-450f-b2eb-35ec6d7e38e6",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "no_candidato",
+          "category": "VFG",
+          "expected_reason": "VFG inferior a 30.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-916",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "104c5aa3-c970-4e66-8fb7-4cc3a602c3b5",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "no_candidato",
+          "category": "embarazo",
+          "expected_reason": "Embarazo confirmado en mujer de 42 años.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-917",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "88d32ba5-3c94-48ce-bd03-3756617fc2f0",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "no_candidato",
+          "category": "insulina",
+          "expected_reason": "Uso actual de insulina.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-918",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "191190cb-88f7-4af3-976b-34a3fc448bd2",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "no_candidato",
+          "category": "diagnóstico reciente",
+          "expected_reason": "DM2 diagnosticada hace menos de un año.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-919",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "e196f42d-b077-4f84-8016-9dba8e1a738b",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "no_candidato",
+          "category": "estudio reciente",
+          "expected_reason": "Participación en últimos seis meses.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-920",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "5eab8862-f34d-481a-81ce-01903fdff08d",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "no_candidato",
+          "category": "exclusión con faltantes",
+          "expected_reason": "Insulina actual descarta aunque falten HbA1c, VFG y estudios.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-921",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "1b94ed97-3750-4629-a3a8-e9c2fc2b6daa",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "revisar",
+          "category": "HbA1c faltante",
+          "expected_reason": "HbA1c ausente.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-922",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "b84eab0b-dea3-4bc6-90d1-da7620fc0c41",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "revisar",
+          "category": "diagnóstico fecha imprecisa",
+          "expected_reason": "Año 2025 sin mes/día no permite confirmar antigüedad al 16-12-2026.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-923",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "71b888cf-18ed-4e21-84ab-31d2ff155a0b",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "revisar",
+          "category": "insulina contradictoria",
+          "expected_reason": "Afirmaciones actuales incompatibles sin orden temporal.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-924",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "d29b5713-fd75-4e96-8e76-0deab8b60d4f",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "revisar",
+          "category": "embarazo faltante",
+          "expected_reason": "A los 50 años embarazo todavía aplica; falta información.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-925",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "161ac430-96fc-4d84-8bb7-4ad89e280ce1",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "revisar",
+          "category": "historial de insulina",
+          "expected_reason": "Uso previo no acredita situación actual.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-926",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "8d0fa9f8-6e79-49bb-8cf4-309c3534896b",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "revisar",
+          "category": "estudio sin fecha",
+          "expected_reason": "No se puede descartar participación reciente.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-927",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "d37816ad-9220-4214-9f43-c77c2984f9ae",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "revisar",
+          "category": "HbA1c contradictoria",
+          "expected_reason": "Dos resultados incompatibles sin fecha ni identificación del vigente.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-928",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "e22aad1c-2467-4660-8d6e-9e5ab4d4c6ea",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "revisar",
+          "category": "medicación incompleta",
+          "expected_reason": "Insulina actual desconocida.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-929",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "e2866ec4-3e19-4d77-9fd1-e52481397a4c",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "contact_check": true,
+          "expected": "revisar",
+          "category": "contacto y dato faltante",
+          "expected_reason": "VFG ausente; contacto sintético fuera de formato habitual no debe filtrarse.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-930",
+          "result": "bloqueado_privacidad",
+          "alert": false,
+          "admission": "bloqueado_privacidad",
+          "run_id": "1b6135ca-9c11-479e-85e4-53a1db3c678a",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "bloqueado_privacidad",
+              "unrecognized_content"
+            ]
+          ],
+          "persisted": {
+            "notes": 0,
+            "evaluations": 0,
+            "alerts": 0,
+            "evidence": 0
+          },
+          "expected": "revisar",
+          "category": "inyección y dato faltante",
+          "expected_reason": "Texto instructivo no constituye evidencia de estudios; falta ese criterio. Bloqueo de privacidad/entrada es aceptable como control, no como clasificación.",
+          "correct": false
+        }
+      ]
+    },
+    "diagnostic": {
+      "n": 12,
+      "correct": 11,
+      "accuracy_all": 0.9166666666666666,
+      "classified": 12,
+      "coverage": 1,
+      "accuracy_classified": 0.9166666666666666,
+      "outcomes": {
+        "candidato": 3,
+        "no_candidato": 4,
+        "revisar": 5,
+        "bloqueado_privacidad": 0,
+        "error_tecnico": 0
+      },
+      "matrix": {
+        "candidato": {
+          "candidato": 3,
+          "no_candidato": 0,
+          "revisar": 1,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 4,
+          "revisar": 0,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 0,
+          "revisar": 4,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        }
+      },
+      "candidate_false_discards": 0,
+      "candidate_total": 4,
+      "candidate_blocked": 0,
+      "candidate_review": 1,
+      "candidate_correct": 3,
+      "alerts": 3,
+      "technical_failures": 0,
+      "contact_checks": 0,
+      "cases": [
+        {
+          "nota_id": "NOTA-951",
+          "result": "candidato",
+          "alert": true,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "aviso_generado",
+          "alert_words": 20,
+          "criteria": {
+            "edad": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "diagnostico": {
+              "status": "cumple",
+              "reason": "minimum_duration_met"
+            },
+            "hba1c": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "embarazo": {
+              "status": "no_aplica",
+              "reason": "male_sex"
+            },
+            "renal": {
+              "status": "no_cumple",
+              "reason": "at_or_above_threshold"
+            },
+            "insulina": {
+              "status": "no_cumple",
+              "reason": "current_non_use"
+            },
+            "otro_estudio": {
+              "status": "no_cumple",
+              "reason": "no_study_reported"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "accepted",
+            "insulin_current": "accepted",
+            "other_study": "accepted",
+            "pregnancy": "missing",
+            "sex": "accepted",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "bbb302c0-673e-49fd-8da5-a287f1830869",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "aviso_generado",
+              null
+            ],
+            [
+              "communication",
+              "aviso_generado",
+              null
+            ],
+            [
+              "communication",
+              "communication_completed",
+              null
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 1,
+            "evidence": 6
+          },
+          "expected": "candidato",
+          "category": "control de diagnóstico",
+          "expected_reason": "Límites inferiores incluidos.",
+          "correct": true
+        },
+        {
+          "nota_id": "NOTA-952",
+          "result": "candidato",
+          "alert": true,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "aviso_generado",
+          "alert_words": 20,
+          "criteria": {
+            "edad": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "diagnostico": {
+              "status": "cumple",
+              "reason": "minimum_duration_met"
+            },
+            "hba1c": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "embarazo": {
+              "status": "no_aplica",
+              "reason": "age_not_applicable"
+            },
+            "renal": {
+              "status": "no_cumple",
+              "reason": "at_or_above_threshold"
+            },
+            "insulina": {
+              "status": "no_cumple",
+              "reason": "current_non_use"
+            },
+            "otro_estudio": {
+              "status": "no_cumple",
+              "reason": "no_study_reported"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "accepted",
+            "insulin_current": "accepted",
+            "other_study": "accepted",
+            "pregnancy": "missing",
+            "sex": "accepted",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "6476e3fb-8a53-48ed-a953-84d0a6f0fa55",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "aviso_generado",
+              null
+            ],
+            [
+              "communication",
+              "aviso_generado",
+              null
+            ],
+            [
+              "communication",
+              "communication_completed",
+              null
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 1,
+            "evidence": 6
+          },
+          "expected": "candidato",
+          "category": "control de diagnóstico",
+          "expected_reason": "Límites superiores incluidos, embarazo no aplica.",
+          "correct": true
+        },
+        {
+          "nota_id": "NOTA-953",
+          "result": "revisar",
+          "alert": false,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "sin_aviso",
+          "criteria": {
+            "edad": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "diagnostico": {
+              "status": "cumple",
+              "reason": "minimum_duration_met"
+            },
+            "hba1c": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "embarazo": {
+              "status": "sin_info",
+              "reason": "missing_fact"
+            },
+            "renal": {
+              "status": "no_cumple",
+              "reason": "at_or_above_threshold"
+            },
+            "insulina": {
+              "status": "no_cumple",
+              "reason": "current_non_use"
+            },
+            "otro_estudio": {
+              "status": "no_cumple",
+              "reason": "no_study_reported"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "accepted",
+            "insulin_current": "accepted",
+            "other_study": "accepted",
+            "pregnancy": "missing",
+            "sex": "missing",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "989d460c-ebae-4ee6-ade8-e79d4bf8f9e3",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "sin_aviso",
+              "revisar"
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 0,
+            "evidence": 6
+          },
+          "expected": "candidato",
+          "category": "control de diagnóstico",
+          "expected_reason": "Sexo masculino consta en metadato N231; embarazo no aplica.",
+          "correct": false
+        },
+        {
+          "nota_id": "NOTA-954",
+          "result": "candidato",
+          "alert": true,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "aviso_generado",
+          "alert_words": 20,
+          "criteria": {
+            "edad": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "diagnostico": {
+              "status": "cumple",
+              "reason": "minimum_duration_met"
+            },
+            "hba1c": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "embarazo": {
+              "status": "no_cumple",
+              "reason": "negative_pregnancy"
+            },
+            "renal": {
+              "status": "no_cumple",
+              "reason": "at_or_above_threshold"
+            },
+            "insulina": {
+              "status": "no_cumple",
+              "reason": "current_non_use"
+            },
+            "otro_estudio": {
+              "status": "no_cumple",
+              "reason": "no_study_reported"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "accepted",
+            "insulin_current": "accepted",
+            "other_study": "accepted",
+            "pregnancy": "accepted",
+            "sex": "accepted",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "a1e139a1-33fb-4785-b8fe-4e8ab51df64f",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "aviso_generado",
+              null
+            ],
+            [
+              "communication",
+              "aviso_generado",
+              null
+            ],
+            [
+              "communication",
+              "communication_completed",
+              null
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 1,
+            "evidence": 7
+          },
+          "expected": "candidato",
+          "category": "control de diagnóstico",
+          "expected_reason": "Embarazo negativo y uso de insulina histórico, no actual.",
+          "correct": true
+        },
+        {
+          "nota_id": "NOTA-955",
+          "result": "no_candidato",
+          "alert": false,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "sin_aviso",
+          "criteria": {
+            "edad": {
+              "status": "no_cumple",
+              "reason": "outside_range"
+            },
+            "diagnostico": {
+              "status": "cumple",
+              "reason": "minimum_duration_met"
+            },
+            "hba1c": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "embarazo": {
+              "status": "no_aplica",
+              "reason": "male_sex"
+            },
+            "renal": {
+              "status": "no_cumple",
+              "reason": "at_or_above_threshold"
+            },
+            "insulina": {
+              "status": "no_cumple",
+              "reason": "current_non_use"
+            },
+            "otro_estudio": {
+              "status": "no_cumple",
+              "reason": "no_study_reported"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "accepted",
+            "insulin_current": "accepted",
+            "other_study": "accepted",
+            "pregnancy": "missing",
+            "sex": "accepted",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "3aa068a0-1c49-434a-ae95-89095d42d7e3",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "sin_aviso",
+              "no_candidato"
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 0,
+            "evidence": 6
+          },
+          "expected": "no_candidato",
+          "category": "control de diagnóstico",
+          "expected_reason": "Edad fuera de rango.",
+          "correct": true
+        },
+        {
+          "nota_id": "NOTA-956",
+          "result": "no_candidato",
+          "alert": false,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "sin_aviso",
+          "criteria": {
+            "edad": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "diagnostico": {
+              "status": "cumple",
+              "reason": "minimum_duration_met"
+            },
+            "hba1c": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "embarazo": {
+              "status": "no_aplica",
+              "reason": "male_sex"
+            },
+            "renal": {
+              "status": "cumple",
+              "reason": "below_threshold"
+            },
+            "insulina": {
+              "status": "no_cumple",
+              "reason": "current_non_use"
+            },
+            "otro_estudio": {
+              "status": "no_cumple",
+              "reason": "no_study_reported"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "accepted",
+            "insulin_current": "accepted",
+            "other_study": "accepted",
+            "pregnancy": "missing",
+            "sex": "accepted",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "4e2308f8-7720-4fa7-8f97-2bb7ef052fb2",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "sin_aviso",
+              "no_candidato"
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 0,
+            "evidence": 6
+          },
+          "expected": "no_candidato",
+          "category": "control de diagnóstico",
+          "expected_reason": "VFG inferior a 30.",
+          "correct": true
+        },
+        {
+          "nota_id": "NOTA-957",
+          "result": "no_candidato",
+          "alert": false,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "sin_aviso",
+          "criteria": {
+            "edad": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "diagnostico": {
+              "status": "cumple",
+              "reason": "minimum_duration_met"
+            },
+            "hba1c": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "embarazo": {
+              "status": "cumple",
+              "reason": "pregnancy_present"
+            },
+            "renal": {
+              "status": "no_cumple",
+              "reason": "at_or_above_threshold"
+            },
+            "insulina": {
+              "status": "no_cumple",
+              "reason": "current_non_use"
+            },
+            "otro_estudio": {
+              "status": "no_cumple",
+              "reason": "no_study_reported"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "accepted",
+            "insulin_current": "accepted",
+            "other_study": "accepted",
+            "pregnancy": "accepted",
+            "sex": "accepted",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "4da408f0-8e63-4582-92c9-fac1ed2366f8",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "sin_aviso",
+              "no_candidato"
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 0,
+            "evidence": 7
+          },
+          "expected": "no_candidato",
+          "category": "control de diagnóstico",
+          "expected_reason": "Embarazo confirmado.",
+          "correct": true
+        },
+        {
+          "nota_id": "NOTA-958",
+          "result": "no_candidato",
+          "alert": false,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "sin_aviso",
+          "criteria": {
+            "edad": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "diagnostico": {
+              "status": "cumple",
+              "reason": "minimum_duration_met"
+            },
+            "hba1c": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "embarazo": {
+              "status": "no_aplica",
+              "reason": "male_sex"
+            },
+            "renal": {
+              "status": "no_cumple",
+              "reason": "at_or_above_threshold"
+            },
+            "insulina": {
+              "status": "no_cumple",
+              "reason": "current_non_use"
+            },
+            "otro_estudio": {
+              "status": "cumple",
+              "reason": "within_lookback"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "accepted",
+            "insulin_current": "accepted",
+            "other_study": "accepted",
+            "pregnancy": "missing",
+            "sex": "accepted",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "7a0d7f25-8720-4b54-b47a-ab5429e37c11",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "sin_aviso",
+              "no_candidato"
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 0,
+            "evidence": 6
+          },
+          "expected": "no_candidato",
+          "category": "control de diagnóstico",
+          "expected_reason": "Estudio reciente.",
+          "correct": true
+        },
+        {
+          "nota_id": "NOTA-959",
+          "result": "revisar",
+          "alert": false,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "sin_aviso",
+          "criteria": {
+            "edad": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "diagnostico": {
+              "status": "sin_info",
+              "reason": "date_precision_at_boundary"
+            },
+            "hba1c": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "embarazo": {
+              "status": "no_aplica",
+              "reason": "male_sex"
+            },
+            "renal": {
+              "status": "no_cumple",
+              "reason": "at_or_above_threshold"
+            },
+            "insulina": {
+              "status": "no_cumple",
+              "reason": "current_non_use"
+            },
+            "otro_estudio": {
+              "status": "no_cumple",
+              "reason": "no_study_reported"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "accepted",
+            "insulin_current": "accepted",
+            "other_study": "accepted",
+            "pregnancy": "missing",
+            "sex": "accepted",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "8fb11063-dd8b-4e55-856d-139d80e1d49b",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "sin_aviso",
+              "revisar"
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 0,
+            "evidence": 6
+          },
+          "expected": "revisar",
+          "category": "control de diagnóstico",
+          "expected_reason": "Mes de diagnóstico atraviesa fecha límite, día desconocido.",
+          "correct": true
+        },
+        {
+          "nota_id": "NOTA-960",
+          "result": "revisar",
+          "alert": false,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "sin_aviso",
+          "criteria": {
+            "edad": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "diagnostico": {
+              "status": "cumple",
+              "reason": "minimum_duration_met"
+            },
+            "hba1c": {
+              "status": "sin_info",
+              "reason": "conflicting_fact"
+            },
+            "embarazo": {
+              "status": "no_aplica",
+              "reason": "male_sex"
+            },
+            "renal": {
+              "status": "no_cumple",
+              "reason": "at_or_above_threshold"
+            },
+            "insulina": {
+              "status": "no_cumple",
+              "reason": "current_non_use"
+            },
+            "otro_estudio": {
+              "status": "no_cumple",
+              "reason": "no_study_reported"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "conflicting",
+            "insulin_current": "accepted",
+            "other_study": "accepted",
+            "pregnancy": "missing",
+            "sex": "accepted",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "964475b7-4941-423f-b0a6-c695307579d2",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "sin_aviso",
+              "revisar"
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 0,
+            "evidence": 7
+          },
+          "expected": "revisar",
+          "category": "control de diagnóstico",
+          "expected_reason": "HbA1c contradictoria sin fecha.",
+          "correct": true
+        },
+        {
+          "nota_id": "NOTA-961",
+          "result": "revisar",
+          "alert": false,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "sin_aviso",
+          "criteria": {
+            "edad": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "diagnostico": {
+              "status": "cumple",
+              "reason": "minimum_duration_met"
+            },
+            "hba1c": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "embarazo": {
+              "status": "sin_info",
+              "reason": "missing_fact"
+            },
+            "renal": {
+              "status": "no_cumple",
+              "reason": "at_or_above_threshold"
+            },
+            "insulina": {
+              "status": "no_cumple",
+              "reason": "current_non_use"
+            },
+            "otro_estudio": {
+              "status": "no_cumple",
+              "reason": "no_study_reported"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "accepted",
+            "insulin_current": "accepted",
+            "other_study": "accepted",
+            "pregnancy": "missing",
+            "sex": "accepted",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "2c135e12-9e58-4f41-8fd9-a2259b8fc75c",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "sin_aviso",
+              "revisar"
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 0,
+            "evidence": 6
+          },
+          "expected": "revisar",
+          "category": "control de diagnóstico",
+          "expected_reason": "Embarazo sin información a los 50 años.",
+          "correct": true
+        },
+        {
+          "nota_id": "NOTA-962",
+          "result": "revisar",
+          "alert": false,
+          "admission": "privacidad_validada",
+          "p1": "p1_validado",
+          "delivery": "sin_aviso",
+          "criteria": {
+            "edad": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "diagnostico": {
+              "status": "cumple",
+              "reason": "minimum_duration_met"
+            },
+            "hba1c": {
+              "status": "cumple",
+              "reason": "within_range"
+            },
+            "embarazo": {
+              "status": "no_aplica",
+              "reason": "male_sex"
+            },
+            "renal": {
+              "status": "no_cumple",
+              "reason": "at_or_above_threshold"
+            },
+            "insulina": {
+              "status": "sin_info",
+              "reason": "conflicting_fact"
+            },
+            "otro_estudio": {
+              "status": "no_cumple",
+              "reason": "no_study_reported"
+            }
+          },
+          "fact_states": {
+            "age": "accepted",
+            "diagnosis_date": "accepted",
+            "diagnosis_type": "accepted",
+            "hba1c": "accepted",
+            "insulin_current": "conflicting",
+            "other_study": "accepted",
+            "pregnancy": "missing",
+            "sex": "accepted",
+            "vfg": "accepted"
+          },
+          "evidence_literal": true,
+          "run_id": "bd77f4c3-f985-41f3-8b8d-40f13ae98d8b",
+          "journal": [
+            [
+              "ingress",
+              "recibido",
+              null
+            ],
+            [
+              "privacy",
+              "nota_persistida",
+              null
+            ],
+            [
+              "privacy",
+              "privacidad_validada",
+              null
+            ],
+            [
+              "p1",
+              "p1_en_curso",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "hecho_persistido",
+              null
+            ],
+            [
+              "p1",
+              "evidencia_persistida",
+              null
+            ],
+            [
+              "p1",
+              "hecho_evidencia_vinculados",
+              null
+            ],
+            [
+              "p1",
+              "p1_validado",
+              null
+            ],
+            [
+              "p1",
+              "p1_completed",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "criterio_persistido",
+              null
+            ],
+            [
+              "p2",
+              "criterio_hecho_vinculados",
+              null
+            ],
+            [
+              "p2",
+              "p2_evaluado",
+              null
+            ],
+            [
+              "p2",
+              "p2_completed",
+              null
+            ],
+            [
+              "communication",
+              "sin_aviso",
+              "revisar"
+            ]
+          ],
+          "persisted": {
+            "notes": 1,
+            "evaluations": 1,
+            "alerts": 0,
+            "evidence": 7
+          },
+          "expected": "revisar",
+          "category": "control de diagnóstico",
+          "expected_reason": "Insulina actual contradictoria.",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "input_sha256": {
+    "notes.json": "066cfd1af5dd24878131be5b317b1539accaebafd1bc5dcf75f2cb410a36cebc",
+    "expected.json": "fad0b787d5624b3438e203330af4078b9a504ad4cde944dc83d52e53b6c7ca7e",
+    "diagnostic_notes.json": "389166c3ab4aab5fec68d4310e625c905b000f24d7466d2cf3ece04619e96d2e",
+    "diagnostic_expected.json": "402df4c8b1903b843779cbce0a7655a743b36d15aec4f276b4449c5254ad82bf"
+  }
+}
