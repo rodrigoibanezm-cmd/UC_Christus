@@ -62,7 +62,10 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f db/tests/isolation.sql
           psql -X -v ON_ERROR_STOP=1 -f db/tests/clinical.sql
           psql -X -v ON_ERROR_STOP=1 -f db/tests/p3_atomic.sql
+          psql -X -v ON_ERROR_STOP=1 -f db/tests/certification.sql
       - name: Local privacy and P3 integration
         run: python -m tests.integration_privacy
       - name: P1 factual certification and concurrent sessions
         run: python -m tests.integration_p1
+      - name: P2 deterministic eligibility and transactional integration
+        run: python -m tests.integration_p2
