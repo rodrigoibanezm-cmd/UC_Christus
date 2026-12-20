@@ -91,7 +91,8 @@ jobs:
 
       - name: Independent MCP SDK client interoperability
         run: |
-          python -m pip install 'mcp==1.12.4'
+          python -m pip install 'mcp>=1.26,<2'
+          python -m pip check
           python -m tests.mcp_external_client
           python -m pip freeze > mcp-client-resolved.txt
       - uses: actions/upload-artifact@v4
