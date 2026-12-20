@@ -14,9 +14,9 @@ from uc_christus.ingress import Context, NoteInput, admit
 from uc_christus.local_evidence import LocalEvidenceStore
 from uc_christus.p1 import FIELDS, P1Error
 from uc_christus.p1_service import certify
+from uc_christus.p2_service import publish_est01
 from tests.integration_privacy import A, B, ACTOR, PHYSICIAN
 
-STUDY = UUID("40000000-0000-0000-0000-000000000001")
 CORPUS = Path(__file__).resolve().parents[1] / "data/original/notas_clinicas.csv"
 
 
@@ -38,6 +38,7 @@ class IntegrationP1(unittest.TestCase):
             store = LocalEvidenceStore(directory)
             fallback = Path(tmp) / "incidents.jsonl"
             conn.execute("SET ROLE uc_runtime")
+            STUDY = publish_est01(conn,Context(A,ACTOR,uuid4()))
             with CORPUS.open(encoding="utf-8-sig", newline="") as source:
                 rows = list(csv.DictReader(source))
             # Integration privacy already inserted revision 1 in this DB.
