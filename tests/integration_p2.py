@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 from threading import Barrier
 import unittest
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import psycopg
 
@@ -12,6 +12,7 @@ from uc_christus.ingress import Context, NoteInput, admit
 from uc_christus.local_evidence import LocalEvidenceStore
 from uc_christus.p1_service import certify
 from uc_christus.p2 import P2Error
+from uc_christus.access import ActorContext
 from uc_christus.p2_service import calculate, publish_est01
 from tests.integration_privacy import A,B,ACTOR,PHYSICIAN
 
@@ -31,7 +32,7 @@ class IntegrationP2(unittest.TestCase):
                 ORDER BY n.source_note_code""",(A,)).fetchall()
             self.assertEqual(len(rows),60)
             conn.execute("SET ROLE uc_runtime")
-            sid = publish_est01(conn,Context(A,ACTOR,uuid4()))
+            sid = publish_est01(conn,ActorContext(A,UUID('20000000-0000-0000-0000-000000000006'),uuid4(),'scientific'))
             results = {}
             for rid,key,code,eid in rows:
                 ctx = Context(A,ACTOR,key)

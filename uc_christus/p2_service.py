@@ -6,6 +6,7 @@ from uuid import UUID, uuid4
 from psycopg.types.json import Jsonb
 
 from .ingress import _context, _fallback, _lock_run
+from .access import require_role
 from .p2 import VERSION, CertifiedFact, Criterion, Protocol, P2Error, evaluate, load_protocol, validate_protocol
 
 
@@ -34,7 +35,7 @@ def publish_est01(conn, ctx):
         raise P2Error("connection_not_idle")
     protocol = load_protocol()
     with conn.transaction():
-        _context(conn,ctx)
+        require_role(conn,ctx,'scientific')
         # Serialize publication by tenant and protocol version.
         conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,1))",
                      (str(ctx.tenant_id)+protocol.code+str(protocol.version),))
