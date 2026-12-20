@@ -46,7 +46,7 @@ class DeliveryControls(unittest.TestCase):
             alert=conn.execute("""SELECT a.alert_id FROM uc.medical_alerts a
                 JOIN uc.evaluations e USING(tenant_id,evaluation_id)
                 JOIN uc.clinical_notes n USING(tenant_id,note_id)
-                JOIN uc.studies s USING(tenant_id,study_version_id)
+                JOIN uc.studies s ON (s.tenant_id,s.study_version_id)=(e.tenant_id,e.study_version_id)
                 WHERE a.tenant_id=%s AND a.physician_actor_id=%s
                 AND n.revision=2 AND s.study_code='EST-01' AND e.pipeline_status='aviso_generado'
                 LIMIT 1""",(A,PHYSICIAN)).fetchone()[0]
