@@ -67,24 +67,25 @@ BEGIN
     BEGIN
         INSERT INTO medical_alerts (tenant_id,evaluation_id,source_tenant_id,destination_tenant_id,
             physician_actor_id,message,template_version)
-        VALUES (a,ev,a,b,physician,'PAC-001 test','v1');
+        VALUES (a,ev,a,b,physician,alert_message(a,ev),'alert-est01-1.0.0');
         RAISE EXCEPTION 'cross tenant delivery allowed';
     EXCEPTION WHEN check_violation THEN NULL; END;
     BEGIN
         INSERT INTO medical_alerts (tenant_id,evaluation_id,source_tenant_id,destination_tenant_id,
             physician_actor_id,message,template_version)
-        VALUES (a,ev,a,a,'20000000-0000-0000-0000-000000000004','PAC-001 test','v1');
+        VALUES (a,ev,a,a,'20000000-0000-0000-0000-000000000004',alert_message(a,ev),'alert-est01-1.0.0');
         RAISE EXCEPTION 'wrong physician allowed';
     EXCEPTION WHEN check_violation THEN NULL; END;
     BEGIN
         INSERT INTO medical_alerts (tenant_id,evaluation_id,source_tenant_id,destination_tenant_id,
             physician_actor_id,message,template_version)
-        VALUES (a,ev,a,a,physician,repeat('word ',61),'v1');
+        VALUES (a,ev,a,a,physician,repeat('word ',61),'alert-est01-1.0.0');
         RAISE EXCEPTION 'overlong message allowed';
     EXCEPTION WHEN check_violation THEN NULL; END;
     INSERT INTO medical_alerts (tenant_id,alert_id,evaluation_id,source_tenant_id,destination_tenant_id,
         physician_actor_id,message,template_version)
-    VALUES (a,alert,ev,a,a,physician,'PAC-001 test','v1');
+    VALUES (a,alert,ev,a,a,physician,alert_message(a,ev),'alert-est01-1.0.0');
+    UPDATE evaluations SET pipeline_status='aviso_generado' WHERE evaluation_id=ev;
     BEGIN
         INSERT INTO alert_events (tenant_id,alert_id,actor_id,event_type,idempotency_key)
         VALUES (a,alert,physician,'visto',gen_random_uuid());

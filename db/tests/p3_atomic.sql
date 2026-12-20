@@ -13,8 +13,8 @@ DECLARE a uuid := current_tenant();
 BEGIN
     SELECT run_id INTO STRICT rid FROM evaluations WHERE evaluation_id=ev;
     -- Every successful mutation in clinical.sql has its own automatic event.
-    IF (SELECT count(*) FROM execution_journal WHERE run_id=rid) <> 20
-        OR (SELECT count(*) FROM execution_journal WHERE run_id=rid AND entity_type IS NOT NULL) <> 19
+    IF (SELECT count(*) FROM execution_journal WHERE run_id=rid) <> 21
+        OR (SELECT count(*) FROM execution_journal WHERE run_id=rid AND entity_type IS NOT NULL) <> 20
         OR (SELECT count(DISTINCT entity_type) FROM execution_journal WHERE run_id=rid) <> 9
     THEN RAISE EXCEPTION 'incomplete or duplicated mutation coverage'; END IF;
     IF NOT EXISTS (SELECT 1 FROM execution_journal j JOIN clinical_notes n

@@ -70,6 +70,10 @@ BEGIN
    WHERE evaluation_id=e;
    RAISE EXCEPTION 'P2 without fact links accepted';
  EXCEPTION WHEN check_violation THEN NULL; END;
+ BEGIN
+   INSERT INTO criterion_facts VALUES(t,e,c,(SELECT fact_id FROM clinical_facts WHERE evaluation_id=e AND field_code='sex'));
+   RAISE EXCEPTION 'irrelevant fact accepted';
+ EXCEPTION WHEN check_violation THEN NULL; END;
  INSERT INTO criterion_facts VALUES(t,e,c,f);
  BEGIN
    UPDATE evaluations SET pipeline_status='p2_evaluado',result='no_candidato',completed_at=clock_timestamp()
@@ -78,6 +82,10 @@ BEGIN
  EXCEPTION WHEN check_violation THEN NULL; END;
  UPDATE evaluations SET pipeline_status='p2_evaluado',result='candidato',completed_at=clock_timestamp()
  WHERE evaluation_id=e;
+ BEGIN
+   UPDATE evaluations SET pipeline_status='error_tecnico' WHERE evaluation_id=e;
+   RAISE EXCEPTION 'terminal error transition accepted';
+ EXCEPTION WHEN check_violation THEN NULL; END;
  BEGIN
    INSERT INTO criterion_facts VALUES(t,e,c,(SELECT fact_id FROM clinical_facts WHERE evaluation_id=e AND field_code='sex'));
    RAISE EXCEPTION 'late P2 link accepted';
