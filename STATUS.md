@@ -67,3 +67,5 @@ Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido de
 
 ## Evidencia final de objetivo 8
 CI 50672387678, SHA f6acc8d: 11 migraciones, 20 tablas, 20 unitarias, siete pruebas de integración en seis módulos, cuatro scripts SQL, benchmark CA1–CA7 y cliente SDK oficial aprobados. 60 notas, 6 médicos ficticios, 20 avisos y 40 sin aviso; 30/30 resultados y 210/210 criterios; baseline 16/30; cero descartes erróneos de candidatos. Originales intactos y GESTION_TEMPORAL.md retirado. El reporte JSON conserva una ejecución anterior cuyo paso benchmark fue verde aunque el SDK falló por dependencia; la ejecución completa posterior confirmó los mismos resultados. No se afirma auditoría independiente final ni desempeño de un LLM real. El lock del SDK reproduce las versiones resueltas en CI 50672346862.
+
+Revalidación final con dependencias SDK fijadas: [CI 50672569460](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672569460), SHA 2d71551. Todos los pasos y logs efectivos aprobados: 20 unitarias, siete integraciones, cuatro scripts SQL, CA1–CA7 y cliente MCP oficial; pip check sin dependencias rotas. Sólo documentación posterior.
