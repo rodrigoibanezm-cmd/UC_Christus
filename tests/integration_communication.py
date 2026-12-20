@@ -11,6 +11,7 @@ import psycopg
 from uc_christus.access import ActorContext,AccessDenied
 from uc_christus.communication import CommunicationError,deliver,list_alerts,detail,act
 from uc_christus.ingress import Context,NoteInput,admit
+from uc_christus.recovery import reconcile,abandon_interrupted
 from uc_christus.local_evidence import LocalEvidenceStore
 from uc_christus.p1_service import certify
 from uc_christus.p2_service import calculate,publish_est01
@@ -131,6 +132,22 @@ class CommunicationIntegration(unittest.TestCase):
                              ("p2_evaluado","candidato"))
             conn.execute("SET ROLE uc_runtime")
             self.assertEqual(deliver(conn,fault[0],fault[1],fallback).status,"aviso_generado")
+            # Local incident replay is attributable, idempotent and does not
+            # alter a clinical result. Unknown/denied records remain local.
+            counts=reconcile(conn,fault[0],fallback)
+            self.assertGreaterEqual(counts["imported"],1)
+            self.assertGreater(counts["unresolved"],0)
+            again=reconcile(conn,fault[0],fallback)
+            self.assertEqual(again["imported"],0)
+            self.assertEqual(again["already_imported"],counts["imported"])
+            # Explicit recovery of a stopped ingress, never implicit dispatch.
+            stopped=Context(A,ACTOR,uuid4())
+            with conn.transaction():
+                conn.execute("SELECT set_config('uc.tenant_id',%s,true),set_config('uc.actor_id',%s,true)",(str(A),str(ACTOR)))
+                stopped_run=conn.execute("SELECT uc.start_run(%s,%s,'integration')",(A,stopped.request_id)).fetchone()[0]
+            self.assertEqual(abandon_interrupted(conn,stopped,stopped_run),"error_privacidad")
+            self.assertEqual(abandon_interrupted(conn,stopped,stopped_run),"no_change")
+            self.assertEqual(abandon_interrupted(conn,fault[0],fault[1]),"no_change")
             conn.execute("RESET ROLE")
             self.assertEqual(conn.execute("SELECT count(*) FROM uc.alert_events WHERE alert_id=%s",(alerts[0],)).fetchone()[0],2)
             self.assertEqual(conn.execute("""SELECT count(*) FROM uc.execution_journal
