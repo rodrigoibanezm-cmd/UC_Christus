@@ -157,6 +157,29 @@ class CommunicationIntegration(unittest.TestCase):
             self.assertEqual(abandon_interrupted(conn,stopped,stopped_run),"error_privacidad")
             self.assertEqual(abandon_interrupted(conn,stopped,stopped_run),"no_change")
             self.assertEqual(abandon_interrupted(conn,fault[0],fault[1]),"no_change")
+            # A stopped P1 has an admitted note but no certified facts.
+            pctx=Context(A,ACTOR,uuid4())
+            pa=admit(conn,pctx,NoteInput("NOTA-998","PAC-998",PHYSICIAN,"7","1",RAW),
+                     fallback,evidence_store=store)
+            with conn.transaction():
+                conn.execute("SELECT set_config('uc.tenant_id',%s,true),set_config('uc.actor_id',%s,true)",(str(A),str(ACTOR)))
+                conn.execute("""INSERT INTO uc.evaluations(tenant_id,run_id,note_id,study_version_id,engine_versions,input_fingerprint)
+                    VALUES (%s,%s,%s,%s,'{}',repeat('a',64))""",(A,pa.run_id,pa.note_id,sid))
+            self.assertEqual(abandon_interrupted(conn,pctx,pa.run_id),"error_tecnico")
+            self.assertEqual(abandon_interrupted(conn,pctx,pa.run_id),"no_change")
+            # Medical action also rolls back if its automatic P3 event fails.
+            conn.execute("RESET ROLE")
+            conn.execute("""ALTER TABLE uc.execution_journal ADD CONSTRAINT test_medical_failure
+                CHECK(entity_type IS DISTINCT FROM 'alert_events') NOT VALID""")
+            try:
+                conn.execute("SET ROLE uc_runtime")
+                with self.assertRaises(CommunicationError):
+                    act(conn,ActorContext(A,PHYSICIAN,uuid4(),"physician"),alerts[2],"visto",fallback)
+                self.assertEqual(detail(conn,physician,alerts[2])["state"],"pendiente")
+            finally:
+                conn.execute("RESET ROLE")
+                conn.execute("ALTER TABLE uc.execution_journal DROP CONSTRAINT test_medical_failure")
+            conn.execute("SET ROLE uc_runtime")
             conn.execute("RESET ROLE")
             self.assertEqual(conn.execute("SELECT count(*) FROM uc.alert_events WHERE alert_id=%s",(alerts[0],)).fetchone()[0],2)
             self.assertEqual(conn.execute("""SELECT count(*) FROM uc.execution_journal

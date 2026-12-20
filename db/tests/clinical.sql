@@ -82,6 +82,12 @@ BEGIN
         VALUES (a,ev,a,a,physician,repeat('word ',61),'alert-est01-1.0.0');
         RAISE EXCEPTION 'overlong message allowed';
     EXCEPTION WHEN check_violation THEN NULL; END;
+    BEGIN
+        INSERT INTO medical_alerts (tenant_id,evaluation_id,source_tenant_id,destination_tenant_id,
+            physician_actor_id,message,template_version)
+        VALUES (a,ev,a,a,physician,'PAC-001 texto no autorizado','alert-est01-1.0.0');
+        RAISE EXCEPTION 'arbitrary message allowed';
+    EXCEPTION WHEN check_violation THEN NULL; END;
     INSERT INTO medical_alerts (tenant_id,alert_id,evaluation_id,source_tenant_id,destination_tenant_id,
         physician_actor_id,message,template_version)
     VALUES (a,alert,ev,a,a,physician,alert_message(a,ev),'alert-est01-1.0.0');
