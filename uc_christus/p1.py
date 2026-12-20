@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from .privacy import CLINICAL, MONTH, NUM, YEAR, SafeNote, PrivacyBlocked, sanitize
 
-VERSION = "p1-est01-1.0.0"
+VERSION = "p1-est01-1.1.0"
 PROMPT_VERSION = "selection-1.0.0"
 FIELDS = ("age", "sex", "diagnosis_type", "diagnosis_date", "hba1c", "vfg",
           "pregnancy", "insulin_current", "other_study")
@@ -74,6 +74,7 @@ def extract(safe: SafeNote, sex_code: str) -> tuple[Fact, ...]:
     """Only facts supported by complete recognized clauses. Missing != false."""
     found = {name: [] for name in FIELDS}
     uncertain = {name: [] for name in FIELDS}
+    historical = {name: [] for name in FIELDS}
 
     def add(name, value, ev, unit=None):
         found[name].append((value, unit, ev))
@@ -116,7 +117,9 @@ def extract(safe: SafeNote, sex_code: str) -> tuple[Fact, ...]:
             # The protocol explicitly permits a medication list as evidence.
             # Only the closed medication grammar reaches this branch.
             add("insulin_current", bool(re.search(r"\binsulina\b", s)), ev)
-        elif s in ("Uso previo de insulina.", "Uso de insulina no confirmado."):
+        elif s == "Uso previo de insulina.":
+            historical["insulin_current"].append(ev)
+        elif s == "Uso de insulina no confirmado.":
             uncertain["insulin_current"].append(ev)
         if s == "No participa en otros estudios clínicos.":
             add("other_study", {"status": "none_reported"}, ev)
@@ -139,7 +142,7 @@ def extract(safe: SafeNote, sex_code: str) -> tuple[Fact, ...]:
         elif len(values) > 1 or (values and uncertain[name]):
             facts.append(Fact(name, "conflicting", evidence=evidence, audit={"reason": "contradiction_or_uncertainty"}))
         elif not values:
-            facts.append(Fact(name, "missing", evidence=evidence, audit={"reason": "not_established"}))
+            facts.append(Fact(name, "missing", evidence=evidence + tuple(historical[name]), audit={"reason": "not_established"}))
         else:
             value, unit, _ = candidates[0]
             facts.append(Fact(name, "accepted", value, unit, evidence))

@@ -13,8 +13,8 @@ DECLARE a uuid := current_tenant();
 BEGIN
     SELECT run_id INTO STRICT rid FROM evaluations WHERE evaluation_id=ev;
     -- Every successful mutation in clinical.sql has its own automatic event.
-    IF (SELECT count(*) FROM execution_journal WHERE run_id=rid) <> 11
-        OR (SELECT count(*) FROM execution_journal WHERE run_id=rid AND entity_type IS NOT NULL) <> 10
+    IF (SELECT count(*) FROM execution_journal WHERE run_id=rid) <> 20
+        OR (SELECT count(*) FROM execution_journal WHERE run_id=rid AND entity_type IS NOT NULL) <> 19
         OR (SELECT count(DISTINCT entity_type) FROM execution_journal WHERE run_id=rid) <> 9
     THEN RAISE EXCEPTION 'incomplete or duplicated mutation coverage'; END IF;
     IF NOT EXISTS (SELECT 1 FROM execution_journal j JOIN clinical_notes n
@@ -24,7 +24,7 @@ BEGIN
     THEN RAISE EXCEPTION 'note origin trace missing'; END IF;
     IF NOT EXISTS (SELECT 1 FROM execution_journal WHERE run_id=rid AND entity_type='evaluations'
         AND operation='UPDATE' AND entity_state->>'result'='candidato'
-        AND entity_state->>'previous_status'='p1_en_curso')
+        AND entity_state->>'previous_status'='p1_validado')
     THEN RAISE EXCEPTION 'evaluation transition trace missing'; END IF;
     IF NOT EXISTS (SELECT 1 FROM execution_journal WHERE run_id=rid AND entity_type='alert_events'
         AND actor_id='20000000-0000-0000-0000-000000000003' AND event_type='visto')

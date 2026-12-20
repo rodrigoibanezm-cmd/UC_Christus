@@ -59,6 +59,8 @@ class P1Tests(unittest.TestCase):
             self.assertIs(facts(raw)["insulin_current"].value, expected)
         for raw in ("Uso previo de insulina.", "Uso de insulina no confirmado.", "Edad 55 años."):
             self.assertEqual(facts(raw)["insulin_current"].state,"missing")
+        self.assertIs(facts("Uso previo de insulina. No usa insulina.")["insulin_current"].value,False)
+        self.assertIs(facts("Uso previo de insulina. Usa insulina.")["insulin_current"].value,True)
         self.assertEqual(facts("No usa insulina. Usa insulina.")["insulin_current"].state,"conflicting")
         self.assertEqual(facts("No usa insulina. Uso de insulina no confirmado.")["insulin_current"].state,"conflicting")
         self.assertEqual(facts("HbA1c 7,5 %. HbA1c 9,0 %.")["hba1c"].state,"conflicting")

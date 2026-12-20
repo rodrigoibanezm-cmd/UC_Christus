@@ -1,0 +1,71 @@
+{
+  "study_code": "EST-01",
+  "version": 1,
+  "reference_date": "2026-12-16",
+  "criteria": [
+    {
+      "code": "edad",
+      "kind": "inclusion",
+      "rule": "range",
+      "parameters": {
+        "field": "age",
+        "min": 40,
+        "max": 75
+      }
+    },
+    {
+      "code": "diagnostico",
+      "kind": "inclusion",
+      "rule": "diagnosis_duration",
+      "parameters": {
+        "code": "E11",
+        "min_months": 12
+      }
+    },
+    {
+      "code": "hba1c",
+      "kind": "inclusion",
+      "rule": "range",
+      "parameters": {
+        "field": "hba1c",
+        "min": 7.5,
+        "max": 10
+      }
+    },
+    {
+      "code": "embarazo",
+      "kind": "exclusion",
+      "rule": "pregnancy",
+      "parameters": {
+        "male_code": "1",
+        "female_code": "2",
+        "age_above": 50
+      }
+    },
+    {
+      "code": "renal",
+      "kind": "exclusion",
+      "rule": "below",
+      "parameters": {
+        "field": "vfg",
+        "threshold": 30
+      }
+    },
+    {
+      "code": "insulina",
+      "kind": "exclusion",
+      "rule": "boolean",
+      "parameters": {
+        "field": "insulin_current"
+      }
+    },
+    {
+      "code": "otro_estudio",
+      "kind": "exclusion",
+      "rule": "recent_study",
+      "parameters": {
+        "months": 6
+      }
+    }
+  ]
+}

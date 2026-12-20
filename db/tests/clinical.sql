@@ -37,8 +37,8 @@ BEGIN
     EXCEPTION WHEN foreign_key_violation THEN NULL; END;
     INSERT INTO evaluations (tenant_id,evaluation_id,run_id,note_id,study_version_id,engine_versions,input_fingerprint)
     VALUES (a,ev,run,note,study,'{}',repeat('a',64));
-    INSERT INTO clinical_facts (tenant_id,evaluation_id,field_code,state,normalized_value,source)
-    VALUES (a,ev,'age','accepted','55','deterministic') RETURNING fact_id INTO fact;
+    INSERT INTO clinical_facts (tenant_id,evaluation_id,field_code,state,normalized_value,unit,source)
+    VALUES (a,ev,'age','accepted','55','years','deterministic') RETURNING fact_id INTO fact;
     BEGIN
         INSERT INTO evidence_fragments (tenant_id,evaluation_id,start_offset,end_offset,literal_text,origin_verified)
         VALUES (a,ev,5,7,'99',true);
@@ -47,6 +47,15 @@ BEGIN
     INSERT INTO evidence_fragments (tenant_id,evaluation_id,start_offset,end_offset,literal_text,origin_verified)
     VALUES (a,ev,5,7,'55',true) RETURNING evidence_id INTO evidence;
     INSERT INTO fact_evidence VALUES (a,ev,fact,evidence);
+    -- Certification must reject incomplete facts even with one valid citation.
+    BEGIN
+        UPDATE evaluations SET pipeline_status='p1_validado' WHERE evaluation_id=ev;
+        RAISE EXCEPTION 'incomplete P1 accepted';
+    EXCEPTION WHEN check_violation THEN NULL; END;
+    INSERT INTO clinical_facts (tenant_id,evaluation_id,field_code,state,source)
+    SELECT a,ev,field,'missing','deterministic' FROM unnest(ARRAY[
+        'sex','diagnosis_type','diagnosis_date','hba1c','vfg','pregnancy','insulin_current','other_study']) AS field;
+    UPDATE evaluations SET pipeline_status='p1_validado' WHERE evaluation_id=ev;
     INSERT INTO criterion_results VALUES (a,ev,study,criterion,'cumple','test_age');
     INSERT INTO criterion_facts VALUES (a,ev,criterion,fact);
     UPDATE evaluations SET pipeline_status='p2_evaluado',result='candidato',completed_at=clock_timestamp()
