@@ -1,5 +1,5 @@
 # Estado vigente — UC Christus
-Corte: 20-12-2026. Alcance: esquema SQL y pruebas de base de datos incorporados; CI PostgreSQL 16 verificada. Motor de privacidad local incorporado; CI de privacidad verificada. P1, P2, comunicación médica/P3 y MCP auditor local implementados y validados en CI con selector simulado. Sin infraestructura desplegada ni benchmark del asistente.
+Corte: 20-12-2026. Prototipo local completo, benchmark sintético y CA1–CA7 aprobados en CI. Sin despliegue ni proveedor LLM real. Auditoría independiente final pendiente.
 
 ## Objetivos
 | Orden | Objetivo | Estado | Evidencia / criterio de cierre |
@@ -12,13 +12,13 @@ Corte: 20-12-2026. Alcance: esquema SQL y pruebas de base de datos incorporados;
 | 5 | P2 | Aprobado por auditoría independiente | 60 notas, 420 criterios, 20 candidato/28 no_candidato/12 revisar; CA4/CA5, integridad P1, concurrencia y rollback P3; [CI 50652717945](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50652717945), SHA 0c289ba. docs/P2.md. |
 | 6 | Comunicación y P3 | Aprobado con observaciones | 20 avisos, 40 sin aviso, CA6, permisos, dedup, acciones humanas, recuperación y rollback P3; [CI 50655650152](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50655650152), SHA b304f44. docs/COMUNICACION_P3.md. |
 | 7 | MCP auditor | Aprobado con observaciones | Cuatro herramientas, 60 evaluaciones y 420 criterios contrastados, reconstrucción P3, accesos auditados, login dedicado y stdio real; [CI 50669519477](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50669519477), SHA f64efa2. docs/MCP_AUDITOR.md. |
-| 8 | Evaluación y entrega | En implementación | Baseline, CA1–CA7, métricas, costo, errores, README reproducible y auditoría independiente. |
+| 8 | Evaluación y entrega | Terminado en CI; auditoría independiente final pendiente | CA1–CA7, 30/30 clasificaciones, 210/210 criterios, baseline 16/30, 58 llamadas simuladas sin cambio, costo pagado USD 0; [CI 50672387678](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672387678), SHA f6acc8d. README, evaluation/results.json, docs/ENTREGA.md. |
 
 ## Decisiones y límites
-Multi-tenant desde el ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local con activación automática y panel autenticado como decisiones técnicas del prototipo, no requisitos del enunciado. Sin correo real ni EHR real. P3 permanente y transversal. MCP de lectura fuera del flujo crítico. P4 externo sin orquestador propio. Pendientes: autenticación real y autorización en transporte/API/panel, interfaz de privacidad, integración CSV automática y directorio MED, stack, proveedor IA y benchmark. MCP local stdio implementado; transporte remoto fuera de alcance actual. Servicios de comunicación y revisión con permisos por actor y P3 implementados. CI de esquema, privacidad sintética, P1, P2, comunicación y MCP aprobadas; no se certifican CA1–CA7 completos ni privacidad clínica real. No ampliar alcance sin autorización.
+Multi-tenant desde ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local automático y CLI autenticada (no panel web), seis médicos ficticios, P3 permanente, MCP stdio de lectura, P4 externo. Login PostgreSQL vinculado y HMAC de RAW inmutable, no equivalen a autenticación web ni custodia clínica real. El runtime sigue siendo credencial de backend confiable. No proveedor LLM real: simulación permitida por enunciado, sin aporte incremental medido. No despliegue, datos reales, correo, EHR ni costo pagado. Benchmark fijo conocido, no validación clínica real. CA1–CA7 aprobados. No ampliar alcance sin autorización.
 
 ## Siguiente objetivo
-Auditoría independiente de MCP y correcciones de auditoría 6; después evaluación y entrega. Mantener originales intactos y fuera de despliegue. Sin provisionar servicios ni publicar aplicaciones sin autorización específica.
+Auditoría independiente final sobre el repositorio y los resultados; corregir hallazgos críticos antes de entregar. Mantener originales intactos y fuera de despliegue. Sin provisionar servicios ni publicar aplicaciones sin autorización específica.
 
 ## Auditoría del objetivo 2 — seguimiento
 Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido del journal y rollback. Auditoría independiente posterior aprobó avance; observación adicional registrada abajo.
@@ -60,7 +60,10 @@ Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido de
 - Media: login PostgreSQL dedicado probado en CI; autenticación de usuario final y anclaje independiente de RAW pendientes de entrega; no desplegar ni afirmar resueltos.
 
 ## Auditoría del objetivo 7 — seguimiento
-- Media: orden de commit del stream de accesos bajo concurrencia.
-- Media: denegaciones no registradas.
-- Media: interoperabilidad con cliente MCP externo pendiente.
-- Media: autenticación de usuario final y anclaje independiente de RAW pendientes.
+- Media: orden de commit del stream de accesos bajo concurrencia. Migración 011 serializa antes de asignar ID; prueba concurrente aprobada.
+- Media: denegaciones atribuibles registradas en P3 sin referencias ajenas; identidad no resuelta o fallo del journal no se atribuye. CI aprobada.
+- Media: cliente externo oficial MCP Python SDK 1.30.0 probado con handshake, catálogo y llamada. CI 50672387678 aprobada. Dependencias exactas fijadas tras prueba.
+- Media: login PostgreSQL real vinculado y CLI local, prueba de identidad cruzada/revocación; HMAC remoto inmutable con prueba de modificación conjunta RAW/manifiesto. CI aprobada. Autenticación web y custodia clínica real no implementadas.
+
+## Evidencia final de objetivo 8
+CI 50672387678, SHA f6acc8d: 11 migraciones, 20 tablas, 20 unitarias, siete pruebas de integración en seis módulos, cuatro scripts SQL, benchmark CA1–CA7 y cliente SDK oficial aprobados. 60 notas, 6 médicos ficticios, 20 avisos y 40 sin aviso; 30/30 resultados y 210/210 criterios; baseline 16/30; cero descartes erróneos de candidatos. Originales intactos y GESTION_TEMPORAL.md retirado. El reporte JSON conserva una ejecución anterior cuyo paso benchmark fue verde aunque el SDK falló por dependencia; la ejecución completa posterior confirmó los mismos resultados. No se afirma auditoría independiente final ni desempeño de un LLM real. El lock del SDK reproduce las versiones resueltas en CI 50672346862.
