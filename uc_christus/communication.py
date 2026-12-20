@@ -136,16 +136,19 @@ def list_alerts(conn,ctx):
 
 
 def _criteria(conn,ctx,eid):
-    rows = conn.execute("""SELECT c.criterion_code,c.kind,r.status,r.reason_code,v.literal_text
+    rows = conn.execute("""SELECT c.criterion_code,c.kind,r.status,r.reason_code,v.literal_text,cf.source,cf.field_code,cf.normalized_value
         FROM uc.criterion_results r JOIN uc.study_criteria c USING(tenant_id,study_version_id,criterion_id)
         JOIN uc.criterion_facts x USING(tenant_id,evaluation_id,criterion_id)
+        JOIN uc.clinical_facts cf USING(tenant_id,evaluation_id,fact_id)
         LEFT JOIN uc.fact_evidence f USING(tenant_id,evaluation_id,fact_id)
         LEFT JOIN uc.evidence_fragments v USING(tenant_id,evaluation_id,evidence_id)
         WHERE r.tenant_id=%s AND r.evaluation_id=%s ORDER BY c.ordinal,v.start_offset""",
         (ctx.tenant_id,eid)).fetchall()
     criteria = {}
-    for code,kind,status,reason,literal in rows:
+    for code,kind,status,reason,literal,source,field,value in rows:
         d = criteria.setdefault(code,{"code":code,"kind":kind,"status":status,"reason":reason,"evidence":[]})
+        if source == "metadata" and field == "sex" and value in ("1","2"):
+            d["metadata_evidence"] = [{"field":"biological_sex_code","value":value,"source":"metadata"}]
         if literal is not None:
             if sanitize(literal).text != literal:
                 raise CommunicationError("unsafe_evidence")

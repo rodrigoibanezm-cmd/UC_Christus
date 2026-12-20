@@ -97,6 +97,8 @@ def _safe_choice(data):
     out={k:v for k,v in out.items() if k in ("request_id","selected_option_id")}
     if data.get("reason") in ("metadata_conflict","contradiction_or_uncertainty","not_established","model_abstention","semantic_mismatch"):
         out["reason"]=data["reason"]
+    if data == {"reason":"structured_sex_code","field":"biological_sex_code"}:
+        return dict(data)
     return out
 
 

@@ -1,62 +1,78 @@
-"""Fail-closed local privacy gate for the synthetic EST-01 note dialect.
-
-Only recognized clinical syntax can leave this module. No network, model,
-name dictionary, patient-specific exceptions or free-text pass-through.
+"""Experimental local lexical privacy gate for synthetic notes only.
+No clinical sentence grammar, no external model, no free-text pass-through.
+Unknown vocabulary remains fail-closed; this is not universal anonymization.
 """
 from dataclasses import dataclass, field
 import re
 
-VERSION = "privacy-est01-1.2.0"
+VERSION = "privacy-lexical-2.0.0"
 MAX_CHARS = 16000
 
-MONTH = r"(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)"
-YEAR = r"(?:19|20)[0-9]{2}"
-NUM = r"[0-9]{1,4}(?:[,.][0-9]{1,2})?"
-INT = r"[0-9]{1,4}"
-AGE = r"[0-9]{1,3}"
-# Grammar is a positive allowlist of clinical concepts, not note IDs or labels.
-# Unknown prose is blocked, never silently considered free of names.
-CLINICAL = re.compile(
-    r"(?:Paciente:[ \t]*)?(?:"
-    + "|".join([
-        rf"Control ambulatorio del [0-9]{{1,2}} de {MONTH} de {YEAR}",
-        rf"Paciente (?:hombre|mujer) de {AGE} años",
-        rf"Antecedentes: Diabetes mellitus tipo [12] (?:diagnosticada en {MONTH} de {YEAR}|desde {YEAR}|en control regular), hipertensión arterial",
-        rf"Exámenes recientes: HbA1c {NUM} %, colesterol LDL {NUM} mg/dL",
-        rf"Exámenes recientes: colesterol LDL {NUM} mg/dL, glicemia en ayunas {NUM} mg/dL",
-        rf"Función renal: creatinina {NUM} mg/dL, VFG estimada {NUM} mL/min",
-        rf"Medicamentos: metformina {INT} mg cada {INT} horas, (?:linagliptina {INT} mg diarios, losartán {INT} mg diarios|empagliflozina {INT} mg diarios, atorvastatina {INT} mg|insulina NPH {INT} UI en la mañana, losartán {INT} mg diarios|insulina glargina {INT} UI cada noche, losartán {INT} mg diarios)",
-        rf"Cursa embarazo de {AGE} semanas",
-        rf"Participó en un estudio que terminó en {MONTH} de {YEAR}",
-        r"Participa actualmente en el estudio ABC-[0-9]{1,4}",
-        r"Examen físico sin hallazgos relevantes",
-        r"No participa en otros estudios clínicos",
-        r"No usa insulina",
-        r"Paciente refiere buena adherencia al tratamiento",
-        r"Peso estable en los últimos controles",
-        r"Pies sin lesiones al examen físico",
-        r"Presión arterial controlada en la consulta",
-        r"Se conversa sobre la importancia de los controles periódicos",
-        r"Se refuerzan hábitos de alimentación y actividad física",
-        r"Se solicitan exámenes de rutina para el próximo control",
-        r"Sin insulina",
-        r"Sin síntomas nuevos desde el último control",
-        r"Test de embarazo negativo",
-        # Additional typed standalone statements; no free-text names.
-        rf"HbA1c {NUM} %",
-        rf"VFG {NUM} mL/min",
-        rf"Edad {AGE} años",
-        rf"Paciente de {AGE} años",
-        rf"Hemoglobina glicosilada {NUM}(?: %)?",
-        rf"Diabetes mellitus tipo [12](?: diagnosticada en {MONTH} de {YEAR}| desde {YEAR}| en control regular)?",
-        r"Usa insulina",
-        r"Insulina suspendida",
-        r"Uso previo de insulina",
-        r"Uso de insulina no confirmado",
-        r"Embarazo no confirmado",
-        r"Participación en estudio no confirmada",
-    ]) + r")\.(?=\s|$)"
-)
+# A conservative lexical policy, independent of clinical sentence grammar.
+# This is a synthetic-only experimental gate, not a general name classifier.
+# Unknown words, identifier-like tokens, ambiguous name fields and obfuscation
+# block the note. Clinical meaning is not evaluated here.
+WORDS = frozenset("""
+a al ante antecedentes actual actuales actualmente actividad adherencia agosto abril
+alimentación ambulatorio año años arterial atorvastatina ayunas baja basal buena
+cada caso clínico clínica clínicos clínicas colesterol con confirmado confirmada
+confirmados consulta control controlada controles conversa creatinina cursa
+dato datos de del desde diabetes diagnosticada diagnosticado diagnóstico diarios
+diciembre el ella él embarazo empagliflozina en enero ensayo ensayos estable
+estimada estimado estudio estudios examen exámenes febrero femenina femenino
+filtrado fin finalizado finalizada física físico función glargina glicemia
+glicosilada glomerular glucosilada hallazgos hábitos hace hasta hemoglobina
+hipertensión hombre horas historial histórico importancia insulina insulinas
+julio junio la las le lesiones linagliptina lista los losartán marzo masculina
+masculino mayo mañana medicamento medicamentos medicación mellitus metformina
+mes meses min mujer negativa negativo niega no noche noviembre nuevos octubre
+oral otros otra otro paciente para participa participado participación participó
+periódicos peso pies por positiva positivo presión previo previa próxima próximo
+que recibe refiere refuerzan regular relevantes renal reciente recientes rutina
+se semanas septiembre sin sobre solo sólo solicita solicitan suspendida
+suspendido síntomas término terminó test tipo toma tratamiento un una usa uso
+utiliza varón velocidad vigente y último última últimos últimas conocida conocido
+durante ausencia presente ausente desconocida desconocido habitual habituales
+consignados incompleta incompleto evaluación fecha edad actualizada documentada
+documentado antecedentes seguimiento crónica crónico leve moderada grave
+insuficiencia renal riesgo laboratorio resultado resultados no confirmada
+confirmado reportada reportado reporta informa informado informada
+""".split())
+ACRONYMS = frozenset(("HbA1c","A1c","DM2","DM1","E11","E10","VFG","eGFR","LDL","NPH","UI","mg","mL","mg/dL","mL/min","dL","ml","dl"))
+TOKEN = re.compile(r"ABC-[0-9]{1,4}(?![A-Za-z0-9-])|[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[0-9]+[A-Za-z]*)?|[0-9]{1,4}(?:[,.][0-9]{1,2})?(?![0-9])|[.,:;/%-]")
+SEGMENT = re.compile(r".+?(?:[.;](?=\s|$)|(?=\r?\n|$))")
+TITLE_PAIR = re.compile(r"\b[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+[ \t]+[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+\b")
+IDENTITY_LABEL = re.compile(r"\b(?:nombre|m[eé]dico|contacto|rut|run|tel[eé]fono|correo|email|fono|celular|direcci[oó]n)\s*:", re.I)
+AMBIGUOUS_PATIENT = re.compile(r"\bpaciente\s*:\s*(?!No\b|Sin\b|Test\b)", re.I)
+
+def _lexically_safe(text):
+    if TITLE_PAIR.search(text) or IDENTITY_LABEL.search(text) or AMBIGUOUS_PATIENT.search(text):
+        return False
+    pos = 0
+    previous_numeric = False
+    while pos < len(text):
+        ws = SPACE.match(text, pos)
+        if ws:
+            pos = ws.end()
+            continue
+        token = TOKEN.match(text, pos)
+        if token is None:
+            return False
+        word = token.group()
+        numeric = word[0].isdigit()
+        if numeric and previous_numeric:
+            return False
+        if word[0].isalpha():
+            if (word not in ACRONYMS and not word.startswith("ABC-")
+                    and (word.casefold() not in WORDS or word.isupper())):
+                return False
+        elif not numeric and word == "-":
+            # Hyphenated identity-like tokens are not admitted.
+            return False
+        previous_numeric = numeric
+        pos = token.end()
+    return True
+
 # Names are not recognizable from arbitrary prose by regex. Only the
 # explicitly delimited contact suffix of the source dialect is removable.
 # Unstructured name-like fields are blocked, not guessed.
@@ -145,11 +161,25 @@ def sanitize(raw: str) -> SafeNote:
             pos = ws.end()
             if pos == len(raw):
                 break
-        match = CLINICAL.match(raw, pos)
+        contact = CONTACT_SUFFIX.match(raw, pos)
+        if contact:
+            if not ranges or CLINICAL_WORD.search(contact.group("name")):
+                raise PrivacyBlocked("ambiguous_contact")
+            removed += 1
+            pos = contact.end()
+            continue
+        match = PRIVATE.match(raw, pos)
         if match:
-            end = match.end()
+            removed += 1
+            previous_end = None
+            pos = match.end()
+            continue
+        match = SEGMENT.match(raw, pos)
+        if match and _lexically_safe(match.group().rstrip()):
+            end = pos + len(match.group().rstrip())
+            if end <= pos:
+                raise PrivacyBlocked("unrecognized_content")
             if previous_end is not None:
-                # Consecutive safe clauses preserve the exact original spacing.
                 gap = raw[previous_end:pos]
                 chunks.append(gap + raw[pos:end])
                 old = ranges[-1]
@@ -165,19 +195,6 @@ def sanitize(raw: str) -> SafeNote:
                 ranges.append(LiteralRange(start, length, pos, end))
             previous_end = end
             pos = end
-            continue
-        contact = CONTACT_SUFFIX.match(raw, pos)
-        if contact:
-            if not ranges or CLINICAL_WORD.search(contact.group("name")):
-                raise PrivacyBlocked("ambiguous_contact")
-            removed += 1
-            pos = contact.end()
-            continue
-        match = PRIVATE.match(raw, pos)
-        if match:
-            removed += 1
-            previous_end = None
-            pos = match.end()
             continue
         raise PrivacyBlocked("unrecognized_content")
     if not ranges:

@@ -6,9 +6,10 @@ import re
 from typing import Protocol
 from uuid import uuid4
 
-from .privacy import CLINICAL, MONTH, NUM, YEAR, SafeNote, PrivacyBlocked, sanitize
+from .privacy import SEGMENT, SafeNote, PrivacyBlocked, sanitize
+from .clinical_syntax import CLINICAL, MONTH, NUM, YEAR
 
-VERSION = "p1-est01-1.1.0"
+VERSION = "p1-est01-2.0.0"
 PROMPT_VERSION = "selection-1.0.0"
 FIELDS = ("age", "sex", "diagnosis_type", "diagnosis_date", "hba1c", "vfg",
           "pregnancy", "insulin_current", "other_study")
@@ -61,13 +62,82 @@ def _number(value):
 
 def _clauses(safe):
     safe.external_payload()
-    for match in CLINICAL.finditer(safe.text):
-        start, end = match.span()
-        literal = safe.evidence(start, end)
-        # Recheck each independently transmitted fragment.
-        if sanitize(literal).text != literal:
-            raise PrivacyBlocked("unsafe_fragment")
-        yield Evidence(start, end, literal)
+    for span in safe.ranges:
+        for match in SEGMENT.finditer(safe.text, span.safe_start, span.safe_end):
+            literal = match.group().strip()
+            if not literal:
+                continue
+            start = match.start() + len(match.group()) - len(match.group().lstrip())
+            end = start + len(literal)
+            if safe.evidence(start, end) != literal or sanitize(literal).text != literal:
+                raise PrivacyBlocked("unsafe_fragment")
+            yield Evidence(start, end, literal)
+
+
+def _variable_clause(s, ev, add, uncertain, historical):
+    """Recognize bounded clinical statements; ambiguous mentions stay unknown.
+    No thresholds or eligibility decisions. Never infer from a substring alone.
+    """
+    t = s.rstrip(".").strip().casefold()
+    m = re.fullmatch(r"(?:paciente )?(hombre|mujer|varón|femenina|masculino)(?: de|,)?\s+(\d{1,3})\s*(?:años|a)", t)
+    if m:
+        add("age", int(m[2]), ev, "years")
+        add("sex", "1" if m[1] in ("hombre","varón","masculino") else "2", ev)
+        return
+    m = re.fullmatch(rf"(diabetes mellitus tipo [12]|dm[12]|e1[01])(?: (?:diagnosticad[ao] en|conocida desde|desde) (?:({MONTH}) de )?({YEAR}))?", t)
+    if m:
+        add("diagnosis_type", "E10" if m[1] in ("dm1","e10","diabetes mellitus tipo 1") else "E11", ev)
+        if m[3]:
+            add("diagnosis_date", _date(m[3],m[2]), ev)
+        else:
+            uncertain["diagnosis_date"].append(ev)
+        return
+    m = re.fullmatch(rf"(?:hba1c|a1c|hemoglobina glicosilada|hemoglobina glucosilada)(?: actual)?\s*[:=]?\s*({NUM})\s*%?",t)
+    if m:
+        add("hba1c",_number(m[1]),ev,"%")
+        return
+    m = re.fullmatch(rf"(?:vfg(?: estimada)?|egfr|filtrado glomerular)\s*[:=]?\s*({NUM})\s*ml/min",t)
+    if m:
+        add("vfg",_number(m[1]),ev,"mL/min")
+        return
+    if t in ("embarazo confirmado","test de embarazo positivo","embarazo positivo"):
+        add("pregnancy",True,ev)
+        return
+    if t in ("embarazo negativo","test de embarazo negativo"):
+        add("pregnancy",False,ev)
+        return
+    if t in ("no recibe insulina","no utiliza insulina","niega uso de insulina","niega uso actual de insulina","tratamiento oral, sin insulina","sólo metformina; no recibe insulina"):
+        add("insulin_current",False,ev)
+        return
+    if t in ("recibe insulina","utiliza insulina","uso actual de insulina"):
+        add("insulin_current",True,ev)
+        return
+    if re.fullmatch(r"medicamentos: (?:metformina|losartán|linagliptina|empagliflozina|atorvastatina)(?:, (?:metformina|losartán|linagliptina|empagliflozina|atorvastatina))*",t):
+        add("insulin_current",False,ev)
+        return
+    if t in ("no participa en ensayos clínicos","niega participación en ensayos clínicos","sin ensayos clínicos en los últimos 12 meses","niega participación en ensayos clínicos durante el último año"):
+        add("other_study",{"status":"none_reported"},ev)
+        return
+    m = re.fullmatch(rf"participó en un (?:estudio|ensayo) clínico que terminó en ({MONTH}) de ({YEAR})",t)
+    if m:
+        add("other_study",{"status":"ended","end":_date(m[2],m[1])},ev)
+        return
+    # A relevant but unsupported statement may contradict an accepted fact.
+    # Mark uncertainty rather than extracting a value from partial context.
+    markers = {
+        "age":r"\b(?:edad|años)\b",
+        "sex":r"\b(?:hombre|mujer|varón|femenina|masculino)\b",
+        "diagnosis_type":r"\b(?:diabetes|dm[12]|e1[01])\b",
+        "diagnosis_date":r"\b(?:diabetes|dm[12]|e1[01])\b",
+        "hba1c":r"\b(?:hba1c|a1c|hemoglobina)\b",
+        "vfg":r"\b(?:vfg|egfr|filtrado|renal)\b",
+        "pregnancy":r"\bembarazo\b",
+        "insulin_current":r"\b(?:insulina|medicamentos|medicación)\b",
+        "other_study":r"\b(?:estudio|estudios|ensayo|ensayos)\b",
+    }
+    for field, pattern in markers.items():
+        if re.search(pattern,t):
+            uncertain[field].append(ev)
 
 
 def extract(safe: SafeNote, sex_code: str) -> tuple[Fact, ...]:
@@ -80,7 +150,10 @@ def extract(safe: SafeNote, sex_code: str) -> tuple[Fact, ...]:
         found[name].append((value, unit, ev))
 
     for ev in _clauses(safe):
-        s = ev.text.removeprefix("Paciente:").strip()
+        s = ev.text.removeprefix("Paciente:").strip().rstrip(".;") + "."
+        if not CLINICAL.fullmatch(s):
+            _variable_clause(s, ev, add, uncertain, historical)
+            continue
         m = re.fullmatch(r"(?:Paciente (?:(hombre|mujer) )?de|Edad) (\d+) años\.", s)
         if m:
             add("age", int(m[2]), ev, "years")
@@ -141,6 +214,9 @@ def extract(safe: SafeNote, sex_code: str) -> tuple[Fact, ...]:
             facts.append(Fact(name, "conflicting", evidence=evidence, audit={"reason": "metadata_conflict"}))
         elif len(values) > 1 or (values and uncertain[name]):
             facts.append(Fact(name, "conflicting", evidence=evidence, audit={"reason": "contradiction_or_uncertainty"}))
+        elif name == "sex" and not values and not uncertain[name] and sex_code in ("1", "2"):
+            facts.append(Fact(name, "accepted", sex_code, source="metadata",
+                              audit={"reason":"structured_sex_code","field":"biological_sex_code"}))
         elif not values:
             facts.append(Fact(name, "missing", evidence=evidence + tuple(historical[name]), audit={"reason": "not_established"}))
         else:

@@ -46,6 +46,9 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                                                        (previous_run, reevaluation_key)))):
             raise P1Error("invalid_p1_context")
         if selector is not None:
+            from .selector import ChatSelector
+            if isinstance(selector, ChatSelector):
+                raise P1Error('external_selector_pending_privacy_audit')
             if not isinstance(selector.model, str) or not re.fullmatch(r"[A-Za-z0-9._:/-]{1,100}", selector.model):
                 raise P1Error("invalid_selector")
             versions["model"] = selector.model

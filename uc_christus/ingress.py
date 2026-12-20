@@ -140,6 +140,10 @@ def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path,
     twice; an explicit new request is required for reprocessing. No raw note
     or local offset map enters SQL, errors, logs or the external DTO.
     """
+    # Objective 10 candidate: expanded lexical policy is not approved for
+    # remote persistence. Only disposable local synthetic PG is permitted.
+    if conn.info.dbname != 'uc_test' or conn.info.host not in ('localhost','127.0.0.1','::1','/var/run/postgresql',''):
+        raise IngressUnavailable('objective10_local_test_only')
     run_id = None
     started = monotonic()
     try:
