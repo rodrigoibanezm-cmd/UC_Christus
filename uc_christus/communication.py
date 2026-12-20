@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import re
 from uuid import UUID, uuid5
 
-from .access import require_role
+from .access import record_denial, require_role
 from .ingress import _context, _fallback, _lock_run
 from .privacy import sanitize
 
@@ -131,6 +131,7 @@ def list_alerts(conn,ctx):
             conn.execute("SELECT uc.record_access('medical_list','physician')")
             return [{"alert_id":str(a),"message":m,"state":_state(conn,ctx.tenant_id,a)} for a,m in rows]
     except Exception:
+        record_denial(conn,ctx,"medical_list","physician")
         raise CommunicationError("alert_read_denied") from None
 
 
@@ -167,6 +168,7 @@ def detail(conn,ctx,alert_id):
             return {"alert_id":str(a),"patient_code":pac,"message":message,
                     "state":_state(conn,ctx.tenant_id,a),"criteria":list(criteria.values())}
     except Exception:
+        record_denial(conn,ctx,"medical_detail","physician")
         raise CommunicationError("alert_read_denied") from None
 
 
@@ -226,4 +228,5 @@ def review_evaluation(conn,ctx,evaluation_id):
             return {"evaluation_id":str(evaluation_id),"result":row[0],"patient_code":row[1],
                     "criteria":list(criteria.values())}
     except Exception:
+        record_denial(conn,ctx,"medical_review",getattr(ctx,"role",None))
         raise CommunicationError("review_denied") from None

@@ -9,6 +9,7 @@ from psycopg.rows import dict_row
 from .p2 import CertifiedFact, validate_facts, CATALOG
 from .p2_service import _protocol
 from .privacy import sanitize
+from .access import record_denial
 
 VERSION = "mcp-audit-1.0.0"
 RESULTS = ("candidato","no_candidato","revisar")
@@ -156,7 +157,7 @@ def _trace(conn,t,rid,after,access_after,access_through,limit):
         e["entity_state"]=_safe_state(e["entity_state"])
     if access_through is None:
         access_through=_one(conn,"SELECT coalesce(max(access_id),0) AS last FROM uc.access_journal WHERE tenant_id=%s AND run_id=%s",(t,rid))["last"]
-    accesses=_rows(conn,"""SELECT access_id,actor_id,role_code,operation,evaluation_id,occurred_at
+    accesses=_rows(conn,"""SELECT access_id,actor_id,role_code,operation,evaluation_id,occurred_at,outcome
         FROM uc.access_journal WHERE tenant_id=%s AND run_id=%s AND access_id>%s AND access_id<=%s
         ORDER BY access_id LIMIT %s""",(t,rid,access_after,access_through,limit+1))
     return {"run":run,"events":events[:limit],"next_sequence":events[limit-1]["sequence"] if len(events)>limit else None,
@@ -267,4 +268,6 @@ def query(conn,ctx,operation,args):
             conn.execute("SELECT uc.record_access(%s,'auditor',%s,%s)",(operation,rid,eid))
         return {"tenant_id":t,"contract_version":VERSION,"data":data}
     except Exception:
+        if isinstance(ctx,AuditContext) and operation in OPERATIONS:
+            record_denial(conn,ctx,operation,"auditor")
         raise AuditError("query_denied_or_failed") from None

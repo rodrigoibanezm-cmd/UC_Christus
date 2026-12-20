@@ -136,7 +136,6 @@ def main():
     try:
         # Operator config, never tool arguments. Dedicated DB login only;
         # no administrator or runtime role accepted by the launcher.
-        ctx=AuditContext(UUID(os.environ["UC_MCP_TENANT_ID"]),UUID(os.environ["UC_MCP_ACTOR_ID"]))
         with psycopg.connect(os.environ["UC_MCP_DSN"],autocommit=True,connect_timeout=5) as conn:
             row=conn.execute("""SELECT NOT rolsuper AND NOT rolbypassrls AND NOT rolcreaterole AND NOT rolcreatedb
                 AND NOT pg_has_role(session_user,'uc_runtime','MEMBER')
@@ -146,6 +145,10 @@ def main():
             if not row or not row[0]:
                 raise AuditError("dedicated_auditor_login_required")
             conn.execute("SET ROLE uc_auditor")
+            identity=conn.execute("SELECT * FROM uc.authenticated_identity()").fetchone()
+            if not identity or identity[2]!="auditor":
+                raise AuditError("login_not_bound")
+            ctx=AuditContext(identity[0],identity[1])
             serve(Session(lambda name,args:query(conn,ctx,name,args)),sys.stdin.buffer,sys.stdout.buffer)
     except Exception:
         # Never print DSN, payload, SQL error or clinical data.

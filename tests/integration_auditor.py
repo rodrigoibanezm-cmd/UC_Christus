@@ -127,8 +127,9 @@ class AuditorIntegration(unittest.TestCase):
                         with conn.transaction():
                             conn.execute(sql)
             conn.execute("RESET ROLE")
-            self.assertEqual(conn.execute("SELECT count(*) FROM uc.access_journal WHERE tenant_id=%s AND operation='get_evaluation'",(A,)).fetchone()[0],60)
+            self.assertEqual(conn.execute("SELECT count(*) FROM uc.access_journal WHERE tenant_id=%s AND operation='get_evaluation' AND outcome='allowed'",(A,)).fetchone()[0],60)
             self.assertGreaterEqual(conn.execute("SELECT count(*) FROM uc.access_journal WHERE operation='medical_review'").fetchone()[0],120)
+            self.assertGreater(conn.execute("SELECT count(*) FROM uc.access_journal WHERE outcome=\'denied\'").fetchone()[0],0)
             # If access audit fails, neither clinical nor MCP data is returned.
             conn.execute("ALTER TABLE uc.access_journal ADD CONSTRAINT test_access_failure CHECK(false) NOT VALID")
             try:
@@ -145,6 +146,7 @@ class AuditorIntegration(unittest.TestCase):
             # Actual subprocess using a non-admin login with only auditor membership.
             conn.execute("CREATE ROLE uc_mcp_ci LOGIN PASSWORD 'local_mcp_test_only' NOINHERIT NOBYPASSRLS")
             conn.execute("GRANT uc_auditor TO uc_mcp_ci")
+            conn.execute("INSERT INTO uc.login_bindings VALUES (%s,%s,%s,%s)",("uc_mcp_ci",A,AUDITOR,"auditor"))
             env={**os.environ,"UC_MCP_TENANT_ID":str(A),"UC_MCP_ACTOR_ID":str(AUDITOR),
                  "UC_MCP_DSN":"host=localhost dbname=uc_test user=uc_mcp_ci password=local_mcp_test_only"}
             requests=[{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}},

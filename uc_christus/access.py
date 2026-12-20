@@ -31,3 +31,23 @@ def require_role(conn, ctx, role):
           AND uc.allowed_tenant(m.tenant_id,false)""",
         (ctx.tenant_id,ctx.actor_id,role)).fetchone():
         raise AccessDenied("actor_role_denied")
+
+
+def authenticated_context(conn,request_id):
+    """Resolve identity from the actual DB login, not command arguments."""
+    with conn.transaction():
+        row=conn.execute("SELECT * FROM uc.authenticated_identity()").fetchone()
+        if row is None:
+            raise AccessDenied("login_not_bound")
+        return ActorContext(row[0],row[1],request_id,row[2])
+
+
+def record_denial(conn,ctx,operation,role):
+    # Unknown identities cannot be attributed to a tenant. Never log target IDs.
+    try:
+        if conn.info.transaction_status.name=="IDLE":
+            with conn.transaction():
+                _context(conn,ctx)
+                conn.execute("SELECT uc.record_denied_access(%s,%s)",(operation,role))
+    except Exception:
+        pass
