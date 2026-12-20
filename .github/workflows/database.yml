@@ -69,3 +69,5 @@ jobs:
         run: python -m tests.integration_p1
       - name: P2 deterministic eligibility and transactional integration
         run: python -m tests.integration_p2
+      - name: Medical communication and P3 review
+        run: python -m tests.integration_communication

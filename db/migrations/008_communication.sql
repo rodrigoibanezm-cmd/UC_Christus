@@ -78,7 +78,7 @@ BEGIN
  SELECT n.patient_code,e.study_version_id,e.pipeline_status,r.source_actor_id,r.source_role
  INTO p,s,phase,actor,role FROM uc.evaluations e
  JOIN uc.clinical_notes n USING(tenant_id,note_id)
- JOIN uc.execution_runs r USING(tenant_id,run_id)
+ JOIN uc.execution_runs r ON (r.tenant_id,r.run_id)=(e.tenant_id,e.run_id)
  WHERE e.tenant_id=NEW.tenant_id AND e.evaluation_id=NEW.evaluation_id;
  IF phase IS DISTINCT FROM 'p2_evaluado' OR actor IS DISTINCT FROM uc.current_actor()
  OR NOT EXISTS(SELECT 1 FROM uc.tenant_memberships m WHERE m.tenant_id=NEW.tenant_id

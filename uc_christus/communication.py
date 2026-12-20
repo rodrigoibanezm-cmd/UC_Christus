@@ -1,5 +1,5 @@
 """Deterministic communication from committed P2, no patient contact."""
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import re
 from uuid import UUID, uuid5
 
@@ -43,7 +43,7 @@ def deliver(conn,ctx,run_id,fallback_path):
                 n.patient_code,n.physician_actor_id
                 FROM uc.evaluations e JOIN uc.execution_runs r USING(tenant_id,run_id)
                 JOIN uc.clinical_notes n USING(tenant_id,note_id)
-                JOIN uc.studies s USING(tenant_id,study_version_id)
+                JOIN uc.studies s ON (s.tenant_id,s.study_version_id)=(e.tenant_id,e.study_version_id)
                 WHERE e.tenant_id=%s AND e.run_id=%s AND r.source_actor_id=%s
                 AND r.idempotency_key=%s AND r.source_role=%s AND s.study_code='EST-01'""",
                 (ctx.tenant_id,run_id,ctx.actor_id,ctx.request_id,ctx.source_role)).fetchone()
@@ -106,7 +106,7 @@ def _owned(conn,ctx,alert_id):
     require_role(conn,ctx,"physician")
     row = conn.execute("""SELECT a.alert_id,a.message,a.patient_code,e.evaluation_id,e.run_id
         FROM uc.medical_alerts a JOIN uc.evaluations e USING(tenant_id,evaluation_id)
-        JOIN uc.studies s USING(tenant_id,study_version_id)
+        JOIN uc.studies s ON (s.tenant_id,s.study_version_id)=(e.tenant_id,e.study_version_id)
         WHERE a.tenant_id=%s AND a.alert_id=%s AND a.physician_actor_id=%s
         AND e.pipeline_status='aviso_generado' AND s.study_code='EST-01'""",
         (ctx.tenant_id,alert_id,ctx.actor_id)).fetchone()
@@ -124,7 +124,7 @@ def list_alerts(conn,ctx):
             require_role(conn,ctx,"physician")
             rows = conn.execute("""SELECT a.alert_id,a.message FROM uc.medical_alerts a
                 JOIN uc.evaluations e USING(tenant_id,evaluation_id)
-                JOIN uc.studies s USING(tenant_id,study_version_id)
+                JOIN uc.studies s ON (s.tenant_id,s.study_version_id)=(e.tenant_id,e.study_version_id)
                 WHERE a.tenant_id=%s AND a.physician_actor_id=%s
                 AND e.pipeline_status='aviso_generado' AND s.study_code='EST-01'
                 ORDER BY a.created_at,a.alert_id""",(ctx.tenant_id,ctx.actor_id)).fetchall()
