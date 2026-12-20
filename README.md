@@ -1,0 +1,103 @@
+# UC Christus — asistente de preselección EST-01
+
+Prototipo reproducible para el problema 3 del desafío. Datos y estudio 100 % ficticios. No diagnostica, no confirma elegibilidad ni contacta pacientes. **El LLM interpreta. El software determina. El médico decide.**
+
+## Qué hace
+
+CSV local → privacidad fail-closed → P1 (hechos y citas literales, selector opcional) → P2 (siete criterios versionados) → aviso al médico asignado y decisión humana. P3 registra ingreso, mutaciones, fallos y accesos; MCP permite auditoría externa de sólo lectura. PostgreSQL 16 con RLS y referencias compuestas por tenant. No hay aplicación web desplegada; la interfaz local es CLI y MCP stdio.
+
+## Resultados del benchmark fijo
+
+Fuente: 30 etiquetas oficiales, 10 candidato / 14 no candidato / 6 revisar, y 60 notas sintéticas procesadas antes de abrir las etiquetas. [CI de benchmark 50671477505](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50671477505). No es un conjunto ciego: el corpus y las etiquetas ya habían sido auditados; no acredita generalización clínica.
+
+| Métrica | Determinista | Selector simulado | Baseline lexical |
+|---|---:|---:|---:|
+| Exactitud de clasificación | 30/30 (100%) | 30/30 (100%) | 16/30 (53,3%) |
+| Criterios correctos | 210/210 | 210/210 | No aplica |
+| Candidatos descartados erróneamente | 0/10 | 0/10 | 0/10 |
+| Recall de candidato | 10/10 | 10/10 | 10/10 |
+
+La exactitud mide las tres clases, no sólo detección de candidato. El control crítico CA1 mide falsos descartes por separado. El baseline usa palabras clave positivas de exclusión y presencia de DM2/HbA1c; reconoce negaciones explícitas de insulina, pero no interpreta umbrales, temporalidad ni todos los faltantes. No es un comparador optimizado ni un sistema clínico alternativo.
+
+Matriz del baseline (filas: esperado; columnas: candidato, no_candidato, revisar): candidato 10/0/0; no_candidato 8/5/1; revisar 5/0/1. La matriz del asistente es diagonal 10/14/6.
+
+### Tres errores observados (baseline)
+
+- NOTA-005: predijo candidato, esperado no candidato. Detectó HbA1c como palabra pero no su valor fuera del intervalo.
+- NOTA-044: predijo candidato, esperado no candidato. No evaluó VFG inferior a 30.
+- NOTA-015: predijo candidato, esperado revisar. No exigió información sobre otro estudio.
+
+No se observaron errores de clasificación ni de criterio del asistente en estas 30 etiquetas; no se inventan tres errores del asistente. Las pruebas adversariales muestran límites: prosa no reconocida se bloquea, hechos contradictorios quedan sin certificación y selección abstencionista produce incertidumbre. Un médico debe verificar la nota original y el protocolo antes de cualquier decisión.
+
+### Aporte del selector y costo
+
+58 llamadas simuladas en 60 notas; cero cambios de clasificación frente al modo determinista. El simulador no es un LLM real. No hay proveedor contratado ni llamadas externas; costo pagado US$0 total, US$0 por nota (no incluye cómputo local). P3 registra costo cero en modo sin llamadas y costo desconocido cuando no hay medición de proveedor. No se atribuye mejora al modelo. El contrato actual sólo confirma, contradice o se abstiene sobre una interpretación ya resuelta por el backend. Un LLM real podría aumentar revisiones, no mejorar una clasificación correcta en este corpus. El transporte opcional ChatSelector existe, pero su rendimiento, costo y aporte semántico real no están validados. El enunciado admite modelo simulado.
+
+## Reproducir desde clon limpio
+
+Requisitos: Linux/POSIX, Python 3.13, PostgreSQL 16 y cliente psql, Git. Usar exclusivamente una base desechable nueva llamada uc_test, con roles nuevos en un clúster aislado. Ejemplo local con Docker (puerto publicado sólo en localhost). No usar una base clínica o comercial.
+
+    python3.13 -m venv .venv
+    . .venv/bin/activate
+    python -m pip install --no-deps -r requirements.lock
+    docker run --rm -d --name uc-est01-test -p 127.0.0.1:5432:5432 \
+      -e POSTGRES_PASSWORD=local_test_only -e POSTGRES_DB=uc_test postgres:16
+    export PGHOST=localhost PGPORT=5432 PGUSER=postgres PGPASSWORD=local_test_only PGDATABASE=uc_test
+    export UC_RAW_ANCHOR_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+    until pg_isready -q; do sleep 1; done
+    for f in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$f" || exit 1; done
+    psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
+    python -m evaluation.benchmark --output benchmark-results.json
+
+El benchmark crea seis actores médicos ficticios a partir de MED, publica el protocolo, ejecuta las 60 notas en modo determinista con comunicación, repite en modo simulado, consulta P1/P2 por MCP contract y sólo entonces abre etiquetas. Genera matriz, errores, resultados por nota y aceptación sin texto clínico ni PII. Requiere base nueva para cada ejecución (revisiones 100/101 reservadas al benchmark); no borra registros. La clave HMAC debe conservarse fuera del directorio RAW para recuperar evidencia; el ejemplo la genera sólo para una base efímera.
+
+Para reproducir todas las pruebas en otra base nueva, aplicar migraciones/fixtures como arriba y ejecutar en este orden:
+
+    python -m unittest discover -s tests -p 'test_*.py'
+    for f in isolation clinical p3_atomic certification; do psql -X -v ON_ERROR_STOP=1 -f "db/tests/$f.sql" || exit 1; done
+    python -m tests.integration_privacy
+    python -m tests.integration_p1
+    python -m tests.integration_p2
+    python -m tests.integration_communication
+    python -m tests.integration_auditor
+    python -m tests.integration_delivery
+    python -m evaluation.benchmark --output benchmark-results.json
+    python -m pip install 'mcp==1.12.4'
+    python -m tests.mcp_external_client
+
+El SDK externo es sólo una dependencia de prueba; el runtime no depende de él. CI conserva versiones resueltas del cliente y resultados JSON. Los scripts de prueba usan credenciales efímeras de CI; no son configuración de producción.
+
+## Interfaz local y auditoría
+
+El administrador provisiona un login PostgreSQL dedicado sin bypass RLS, con membresía uc_runtime para un actor médico/científico o uc_auditor para auditor, y una fila en uc.login_bindings con tenant, actor y rol activos. El login debe ser exclusivo de ese actor; no se aceptan IDs de identidad como argumentos. Configurar la conexión por entorno o servicio libpq, fuera del repo.
+
+    export UC_CLINICAL_DSN='service=uc_physician'
+    python -m uc_christus.cli alerts
+    python -m uc_christus.cli detail UUID_DEL_AVISO
+    python -m uc_christus.cli review UUID_DE_EVALUACION
+    export UC_LOCAL_INCIDENTS=/ruta/privada/incidents.jsonl
+    python -m uc_christus.cli action UUID_DEL_AVISO visto
+    python -m uc_christus.cli action UUID_DEL_AVISO acepto_evaluar
+
+El médico también puede descartar. La decisión no altera P2. Para MCP:
+
+    export UC_MCP_DSN='service=uc_audit'
+    python -m uc_christus.mcp_server
+
+Ver [contratos MCP](docs/MCP_AUDITOR.md) y [controles de entrega](docs/ENTREGA.md). La CLI es para operador local confiable: no entregar credenciales SQL runtime a usuarios no confiables. La autenticación web y el aislamiento fino frente a SQL arbitrario dentro del tenant no están implementados.
+
+## Aceptación y límites
+
+| Criterio | Evidencia |
+|---|---|
+| CA1 | 0/10 candidatos descartados erróneamente. |
+| CA2 | Citas verificadas literalmente en las 60 notas, ambos modos. |
+| CA3 | 10/10 bloques de contacto eliminados, verificación de salidas y payloads simulados; RUT probado por regresiones sintéticas. |
+| CA4 | NOTA-025: HbA1c sin_info, revisar. |
+| CA5 | NOTA-028: insulina cumple con evidencia literal, no_candidato. |
+| CA6 | 20 avisos, todos <=60 palabras y sin datos de contacto. |
+| CA7 | Este README, métricas y tres errores del baseline; reporte JSON reproducible. |
+
+Privacidad por gramática positiva del dialecto sintético, no detector universal de PII. RAW y manifiestos permanecen locales; etiquetas no entran al runtime. El HMAC persistido de RAW detecta modificación conjunta de nota y manifiesto local si el registro remoto permanece íntegro. No es una firma de custodia clínica ni protege contra administrador de base de datos. Sin EHR, correo, datos reales, servicio pagado ni despliegue público.
+
+Documentación: [requisitos](docs/REQUISITOS.md), [metodología](docs/METODOLOGIA_DISENO.md), [arquitectura](docs/ARQUITECTURA.md), [modelo de datos](docs/MODELO_DATOS.md), [privacidad](docs/PRIVACIDAD.md), [P1](docs/P1.md), [P2](docs/P2.md), [comunicación/P3](docs/COMUNICACION_P3.md), [MCP](docs/MCP_AUDITOR.md), [estado](STATUS.md). Auditoría independiente final pendiente.
