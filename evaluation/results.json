@@ -1,0 +1,411 @@
+{
+  "source": {
+    "run_id": 50672081164,
+    "commit": "c10e75366329eec6bae171904d2a32cc9439a03f",
+    "step": "Offline benchmark and acceptance",
+    "step_conclusion": "success",
+    "workflow_conclusion": "failure (independent SDK dependency import; benchmark unaffected)"
+  },
+  "deterministic": {
+    "n": 30,
+    "correct": 30,
+    "accuracy": 1,
+    "confusion": {
+      "candidato": {
+        "candidato": 10,
+        "no_candidato": 0,
+        "revisar": 0
+      },
+      "no_candidato": {
+        "candidato": 0,
+        "no_candidato": 14,
+        "revisar": 0
+      },
+      "revisar": {
+        "candidato": 0,
+        "no_candidato": 0,
+        "revisar": 6
+      }
+    },
+    "candidate_recall": 1,
+    "candidate_false_discards": 0,
+    "errors": [],
+    "criteria_correct": 210,
+    "criteria_total": 210,
+    "criterion_errors": []
+  },
+  "simulated": {
+    "n": 30,
+    "correct": 30,
+    "accuracy": 1,
+    "confusion": {
+      "candidato": {
+        "candidato": 10,
+        "no_candidato": 0,
+        "revisar": 0
+      },
+      "no_candidato": {
+        "candidato": 0,
+        "no_candidato": 14,
+        "revisar": 0
+      },
+      "revisar": {
+        "candidato": 0,
+        "no_candidato": 0,
+        "revisar": 6
+      }
+    },
+    "candidate_recall": 1,
+    "candidate_false_discards": 0,
+    "errors": [],
+    "criteria_correct": 210,
+    "criteria_total": 210,
+    "criterion_errors": []
+  },
+  "baseline": {
+    "n": 30,
+    "correct": 16,
+    "accuracy": 0.5333333333333333,
+    "confusion": {
+      "candidato": {
+        "candidato": 10,
+        "no_candidato": 0,
+        "revisar": 0
+      },
+      "no_candidato": {
+        "candidato": 8,
+        "no_candidato": 5,
+        "revisar": 1
+      },
+      "revisar": {
+        "candidato": 5,
+        "no_candidato": 0,
+        "revisar": 1
+      }
+    },
+    "candidate_recall": 1,
+    "candidate_false_discards": 0,
+    "errors": [
+      {
+        "nota_id": "NOTA-005",
+        "expected": "no_candidato",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-009",
+        "expected": "no_candidato",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-014",
+        "expected": "no_candidato",
+        "predicted": "revisar"
+      },
+      {
+        "nota_id": "NOTA-015",
+        "expected": "revisar",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-017",
+        "expected": "revisar",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-019",
+        "expected": "revisar",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-020",
+        "expected": "no_candidato",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-021",
+        "expected": "no_candidato",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-024",
+        "expected": "revisar",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-044",
+        "expected": "no_candidato",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-045",
+        "expected": "revisar",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-047",
+        "expected": "no_candidato",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-059",
+        "expected": "no_candidato",
+        "predicted": "candidato"
+      },
+      {
+        "nota_id": "NOTA-060",
+        "expected": "no_candidato",
+        "predicted": "candidato"
+      }
+    ]
+  },
+  "selector": {
+    "type": "simulated_not_llm",
+    "calls": 58,
+    "changed_results": 0,
+    "paid_cost_usd": 0,
+    "real_llm_tested": false
+  },
+  "acceptance": {
+    "CA1": true,
+    "CA2": true,
+    "CA3": true,
+    "CA4": true,
+    "CA5": true,
+    "CA6": true,
+    "CA7": true
+  },
+  "coverage": {
+    "notes": 60,
+    "contact_notes": 10,
+    "alerts": 20,
+    "physicians": 6,
+    "persisted_cost_events": [
+      [
+        100,
+        60,
+        0,
+        60,
+        "0E-8"
+      ],
+      [
+        101,
+        60,
+        58,
+        2,
+        "0E-8"
+      ]
+    ]
+  },
+  "predictions": [
+    {
+      "nota_id": "NOTA-003",
+      "expected": "candidato",
+      "deterministic": "candidato",
+      "simulated": "candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-005",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-006",
+      "expected": "candidato",
+      "deterministic": "candidato",
+      "simulated": "candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-009",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-010",
+      "expected": "candidato",
+      "deterministic": "candidato",
+      "simulated": "candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-012",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "no_candidato"
+    },
+    {
+      "nota_id": "NOTA-014",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "revisar"
+    },
+    {
+      "nota_id": "NOTA-015",
+      "expected": "revisar",
+      "deterministic": "revisar",
+      "simulated": "revisar",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-017",
+      "expected": "revisar",
+      "deterministic": "revisar",
+      "simulated": "revisar",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-019",
+      "expected": "revisar",
+      "deterministic": "revisar",
+      "simulated": "revisar",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-020",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-021",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-022",
+      "expected": "candidato",
+      "deterministic": "candidato",
+      "simulated": "candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-024",
+      "expected": "revisar",
+      "deterministic": "revisar",
+      "simulated": "revisar",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-025",
+      "expected": "revisar",
+      "deterministic": "revisar",
+      "simulated": "revisar",
+      "baseline": "revisar"
+    },
+    {
+      "nota_id": "NOTA-026",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "no_candidato"
+    },
+    {
+      "nota_id": "NOTA-027",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "no_candidato"
+    },
+    {
+      "nota_id": "NOTA-028",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "no_candidato"
+    },
+    {
+      "nota_id": "NOTA-032",
+      "expected": "candidato",
+      "deterministic": "candidato",
+      "simulated": "candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-035",
+      "expected": "candidato",
+      "deterministic": "candidato",
+      "simulated": "candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-038",
+      "expected": "candidato",
+      "deterministic": "candidato",
+      "simulated": "candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-044",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-045",
+      "expected": "revisar",
+      "deterministic": "revisar",
+      "simulated": "revisar",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-047",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-049",
+      "expected": "candidato",
+      "deterministic": "candidato",
+      "simulated": "candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-051",
+      "expected": "candidato",
+      "deterministic": "candidato",
+      "simulated": "candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-052",
+      "expected": "candidato",
+      "deterministic": "candidato",
+      "simulated": "candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-055",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "no_candidato"
+    },
+    {
+      "nota_id": "NOTA-059",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "candidato"
+    },
+    {
+      "nota_id": "NOTA-060",
+      "expected": "no_candidato",
+      "deterministic": "no_candidato",
+      "simulated": "no_candidato",
+      "baseline": "candidato"
+    }
+  ]
+}

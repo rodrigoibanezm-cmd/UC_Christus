@@ -8,7 +8,7 @@ CSV local → privacidad fail-closed → P1 (hechos y citas literales, selector 
 
 ## Resultados del benchmark fijo
 
-Fuente: 30 etiquetas oficiales, 10 candidato / 14 no candidato / 6 revisar, y 60 notas sintéticas procesadas antes de abrir las etiquetas. [CI de benchmark 50671477505](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50671477505). No es un conjunto ciego: el corpus y las etiquetas ya habían sido auditados; no acredita generalización clínica.
+Fuente: 30 etiquetas oficiales, 10 candidato / 14 no candidato / 6 revisar, y 60 notas sintéticas procesadas antes de abrir las etiquetas. [CI de benchmark 50671566362](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50671566362) y [reporte JSON de CA1–CA7](evaluation/results.json). No es un conjunto ciego: el corpus y las etiquetas ya habían sido auditados; no acredita generalización clínica.
 
 | Métrica | Determinista | Selector simulado | Baseline lexical |
 |---|---:|---:|---:|
@@ -62,7 +62,8 @@ Para reproducir todas las pruebas en otra base nueva, aplicar migraciones/fixtur
     python -m tests.integration_auditor
     python -m tests.integration_delivery
     python -m evaluation.benchmark --output benchmark-results.json
-    python -m pip install 'mcp==1.12.4'
+    python -m pip install 'mcp>=1.26,<2'
+    python -m pip check
     python -m tests.mcp_external_client
 
 El SDK externo es sólo una dependencia de prueba; el runtime no depende de él. CI conserva versiones resueltas del cliente y resultados JSON. Los scripts de prueba usan credenciales efímeras de CI; no son configuración de producción.
