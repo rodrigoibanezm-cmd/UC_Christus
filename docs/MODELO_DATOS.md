@@ -43,3 +43,6 @@ Siete migraciones, 18 tablas. Se exige inicio en P1, nueve hechos conocidos con 
 
 ## Migraciones 008–009 — comunicación y permisos
 Nueve migraciones, 18 tablas. Se agregan PAC y versión de estudio derivados al aviso, clave única por tenant/PAC/versión, plantilla SQL exacta, inmutabilidad y transiciones médicas, guardas de campos pertinentes y estados terminales, y rol científico obligatorio para configuración. Migración 008 exige revisión previa si existen avisos históricos; no hay DB desplegada. CI [50655650152](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50655650152) aprobada. Ver [comunicación y recuperación P3](COMUNICACION_P3.md).
+
+## Migración 010 — integridad de aviso y P3 de acceso
+Diez migraciones, 19 tablas. Restricciones diferidas exigen al commit equivalencia entre aviso persistido y evaluación aviso_generado. Clave única por tenant/PAC/versión/médico. access_journal registra accesos por actor, rol, operación y referencias opcionales a run/evaluación, append-only y RLS auditor. record_access es la única función de inserción concedida, sin payload libre ni mutaciones clínicas. CI [50669519477](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50669519477) aprobada; ver [MCP auditor](MCP_AUDITOR.md). No desplegado.

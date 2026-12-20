@@ -1,6 +1,6 @@
 # Arquitectura funcional y contrato backend–LLM — EST-01
 
-Estado: arquitectura lógica consolidada, modelo físico, privacidad local sintética, P1, P2 y comunicación/P3 validados en CI. Fecha: 20-12-2026. MCP, benchmark y despliegue pendientes.
+Estado: arquitectura lógica consolidada, modelo físico, privacidad local sintética, P1, P2, comunicación/P3 y MCP auditor local validados en CI. Fecha: 20-12-2026. Benchmark y despliegue pendientes.
 Fuentes: [requisitos del desafío](REQUISITOS.md), protocolo original y [auditoría de datos](AUDITORIA_DATOS.md). La [metodología de diseño](METODOLOGIA_DISENO.md) define las responsabilidades canónicas; [STATUS.md](../STATUS.md) mantiene el estado vigente.
 
 ## 1. Principio rector
@@ -174,7 +174,7 @@ Ocho entidades funcionales originales, ampliadas con cuatro entidades de control
 | evaluations | evaluation_id (PK), run_id, note_id (FK), study_version_id (FK), reference_date, pipeline_status, result, engine_versions, input_fingerprint, created_at, completed_at | Ejecución correlacionada, histórica; re-procesar crea otra ejecución. Clave de idempotencia por revisión, versión y solicitud, para evitar avisos duplicados. |
 | clinical_facts | fact_id (PK), evaluation_id (FK), field_code, state, normalized_value, unit, safe_evidence, choice_audit, source | P1; estado extraído/ausente/conflictivo; evidencia estructurada con IDs, rangos depurados y literalidad verificada en origen; historial de elecciones sin PII. |
 | criterion_results | criterion_result_id (PK), evaluation_id (FK), criterion_id (FK), status, fact_refs, reason_code, applied_rule | P2; UNIQUE(evaluation_id, criterion_id); referencias a hechos de la misma evaluación, criterio de su misma versión. |
-| medical_alerts | alert_id (PK), evaluation_id (FK, UNIQUE), physician_code, source_tenant_id, destination_tenant_id, message, status, created_at | Comunicación; máximo un aviso por evaluación y por tenant/PAC/versión de estudio; paciente por código. |
+| medical_alerts | alert_id (PK), evaluation_id (FK, UNIQUE), physician_code, source_tenant_id, destination_tenant_id, message, status, created_at | Comunicación; máximo un aviso por evaluación y por tenant/PAC/versión de estudio/médico asignado; paciente por código. |
 | alert_events | event_id (PK), alert_id (FK), actor_code, event_type, occurred_at | Trazabilidad de acciones humanas, append-only. |
 
 ```mermaid
@@ -198,9 +198,9 @@ El esquema físico usa tablas puente para evidencia y hechos, execution_runs par
 
 ## 7. MCP de auditoría y P4
 
-MCP de solo lectura como objetivo del prototipo, fuera del flujo crítico. No ejecuta evaluación, modifica registros, contacta pacientes ni expone RAW, etiquetas operativas, secretos o datos personales. Usa servicios de consulta existentes y rol de lectura restringido, sin SQL arbitrario. Autenticación y autorización por tenant y herramienta; el tenant se deriva del contexto, no del parámetro del agente. Paginación y límites de consulta; errores explícitos y auditoría de accesos sin recursión.
+MCP de solo lectura implementado localmente (ver [contratos y ejecución](MCP_AUDITOR.md)), fuera del flujo crítico. No ejecuta evaluación, modifica registros, contacta pacientes ni expone RAW, etiquetas operativas, secretos o datos personales. Usa servicios de consulta existentes y rol de lectura restringido, sin SQL arbitrario. Autenticación y autorización por tenant y herramienta; el tenant se deriva del contexto, no del parámetro del agente. Paginación y límites de consulta; errores explícitos y auditoría de accesos sin recursión.
 
-Contratos lógicos iniciales (nombres propuestos; esquema físico y transporte pendientes):
+Contratos implementados (stdio local; esquema y parámetros exactos en MCP_AUDITOR.md):
 
 | Herramienta | Entrada | Salida |
 |---|---|---|
@@ -220,9 +220,9 @@ El agente externo puede investigar, contrastar y explicar usando esas herramient
 | Contrato de IDs/estados y validación de selección | Implementado; selector simulado en CI, proveedor real pendiente |
 | Evaluación automática por CSV y panel de avisos | Decisión técnica para prototipo; sin integración clínica ni correo real |
 | Responsabilidades/estados por actor | Documentados como modelo de trabajo |
-| Multi-tenant, P3 transversal, MCP de lectura y P4 externo | Diseño consolidado, sin implementación |
+| Multi-tenant, P3 transversal, MCP de lectura y P4 externo | Implementados y validados en CI; P4 agente externo, no desplegado |
 | Modelo físico PostgreSQL | DDL y pruebas aprobados en CI; sin despliegue |
 | Stack, modelo IA, alojamiento, baseline y pruebas | Pendientes |
 | Código de aplicación, infraestructura y resultados de evaluación | Privacidad, P1 y P2 implementados; infraestructura y benchmark clínico pendientes |
 
-Siguiente objetivo: auditoría independiente de comunicación/P3 y correcciones P2, después MCP auditor. Ver [privacidad](PRIVACIDAD.md), [P1](P1.md) y [P2](P2.md); CI aprobada con selector simulado, sin proveedor real ni benchmark clínico. Comunicación y recuperación P3 implementadas en [COMUNICACION_P3.md](COMUNICACION_P3.md). La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
+Siguiente objetivo: auditoría independiente de MCP y correcciones de comunicación, después evaluación y entrega. Ver [privacidad](PRIVACIDAD.md), [P1](P1.md) y [P2](P2.md); CI aprobada con selector simulado, sin proveedor real ni benchmark clínico. Comunicación y recuperación P3 implementadas en [COMUNICACION_P3.md](COMUNICACION_P3.md). La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. MCP local stdio implementado y probado con login dedicado; proveedor IA, autenticación de usuario final, stack de despliegue y benchmark pendientes.

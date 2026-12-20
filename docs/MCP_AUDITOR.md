@@ -1,0 +1,42 @@
+# MCP auditor — P4 externo
+
+## Alcance y frontera
+MCP es una interfaz de consulta de P1/P2/P3 persistidos, fuera del flujo crítico. No evalúa notas, no llama a modelos, no modifica resultados/avisos, no contacta pacientes, no lee RAW, texto completo depurado, etiquetas, manifiestos ni directorio de identidad. No hay SQL libre, recursos, prompts ni herramientas de escritura. La única escritura indirecta es el registro de acceso P3, mediante función de alcance fijo; si no se confirma, no se devuelve el resultado.
+
+Implementación: uc_christus/auditor.py (consultas parametrizadas y DTO explícitos) y uc_christus/mcp_server.py (transporte local stdio JSON-RPC 2.0, UTF-8, una línea por mensaje). Decisión técnica: transporte local y subconjunto MCP initialize/notifications/initialized, ping, tools/list, tools/call; negociación 2025-06-18, 2025-03-26 y 2024-11-05, sin dependencias adicionales. No se afirma conformidad completa de todas las capacidades del protocolo ni interoperabilidad con un cliente comercial: se probó proceso real y mensajes de protocolo en CI. No hay listener HTTP, despliegue ni agente P4 propio.
+
+Cada consulta usa rol PostgreSQL uc_auditor, RLS y membresía activa del actor/tenant. El tenant y actor se fijan al iniciar el proceso por operador local confiable; no se aceptan como argumentos de herramienta. El launcher exige login de DB miembro de uc_auditor, no superusuario, sin bypass RLS, sin permisos de creación de roles/DB ni membresía runtime/security. El login real de CI es separado del administrador. El contexto GUC sigue siendo responsabilidad del backend/launcher confiable; quien controla la credencial SQL o el entorno del proceso puede seleccionar contexto de auditor autorizado. No equivale a autenticación de usuario final ni a aislamiento contra administrador local. Antes de exponer remotamente se requiere identidad autenticada, vínculo de identidad con actor/tenant y autorización en transporte. No desplegar ni compartir credenciales con el agente.
+
+## Arranque local reproducible
+Aplicar migraciones a PostgreSQL 16 y cargar datos sintéticos mediante servicios existentes (ver workflow de CI). Instalar requirements.lock. Un administrador autorizado crea un login dedicado, sin privilegios adicionales, con membresía uc_auditor y contraseña configurada fuera del repositorio; provisiona actor y membresía auditor activos para el tenant. Ejemplo de arranque desde la raíz, con variables reales del entorno local:
+ 
+    export UC_MCP_DSN='service=uc_audit'
+    export UC_MCP_TENANT_ID='<uuid del tenant autorizado>'
+    export UC_MCP_ACTOR_ID='<uuid del actor auditor>'
+    python -m uc_christus.mcp_server
+
+Configurar servicio libpq y credenciales fuera del repositorio, con permisos locales restrictivos. El cliente MCP local lanza ese comando con entorno confiable. No pasar DSN ni IDs en los argumentos de herramientas. CI crea login ficticio de uso efímero, ejecuta el servidor en subproceso y verifica handshake, catálogo, consulta válida, denegación cruzada y rechazo de login administrador.
+
+## Contratos
+Todos devuelven tenant_id, contract_version y data. UUID como cadena, fechas ISO, costos decimales como cadena en JSON. Parámetros adicionales se rechazan. Consultas de máximo 100 filas por página (50 por defecto); get_evaluation limita hechos, criterios, fragmentos y vínculos; límite de línea 64 KiB, respuesta 1 MB, statement_timeout 5 s por sentencia y lock_timeout 2 s. No se promete deadline total de consulta. Error de herramienta genérico, sin payload ni error SQL. Sin reintentos automáticos.
+
+| Herramienta | Argumentos | Salida |
+|---|---|---|
+| get_evaluation | evaluation_id UUID obligatorio | Estado, resultado, versión y parámetros publicados, nueve hechos cuando certificados, valores tipados, evidencia literal revalidada, enlaces hecho/evidencia y criterio/hecho, criterios, avisos y acciones humanas. |
+| get_run_trace | run_id obligatorio; after_sequence, after_access_id, access_through_id, limit opcionales | Run y linaje, eventos P3 ordenados, metadatos seleccionados, accesos al run en stream separado. |
+| list_evaluations | study_version_id, result, cursor UUID, limit opcionales | Evaluaciones EST-01 con estados, versión y referencias, sin nota ni citas. Cursor por UUID ascendente. |
+| get_quality_summary | study_version_id, from_date, to_date opcionales | Conteos SQL de evaluaciones, clasificaciones, errores, avisos, hechos faltantes/conflictivos y costo conocido; conteo separado de ingresos de todo el tenant en período. |
+
+get_run_trace permite reconstruir también un ingreso bloqueado sin evaluación. Para continuar, usar next_sequence y next_access_id; conservar access_through_id de la primera página para que las consultas de auditoría no extiendan indefinidamente su propia paginación. El snapshot de accesos excluye la consulta actual. Los eventos operativos pueden seguir creciendo entre páginas. list_evaluations no es snapshot global entre páginas; en caso de cambios concurrentes repetir para obtener corte nuevo. Cada consulta usa transacción repeatable read.
+
+get_quality_summary define cohorte por fecha de creación de evaluación, UTC, from_date inclusiva y to_date exclusiva. El conteo de ingresos sin evaluación/bloqueos es de todo el tenant, no atribuible a versión de estudio cuando no existe evaluación. Costos de eventos p1_completed: total conocido, cantidad conocida y desconocida; no imputa cero a costo desconocido ni incluye costo de intentos fallidos sin evento de costo. No es contabilidad completa de proveedor. No hay etiquetas en runtime, por lo tanto accuracy=null. P4 interpreta estos datos, no recalcula ni certifica reglas.
+
+## P3 de accesos y correcciones de auditoría 6
+Migración 010: access_journal append-only, FK tenant/run/evaluación, RLS de auditor, sin INSERT directo. record_access SECURITY DEFINER valida rol, membresía, operación y pertenencia de evaluación para lectura clínica. Registra actor, operación, fecha y referencias; sin texto clínico, parámetros libres ni secretos. Consultas de detalle/revisión médica y científica, listado médico y las cuatro herramientas MCP registran acceso antes de devolver datos. Lecturas denegadas no exponen datos ni registran referencia ajena; no se implementó auditoría de intentos denegados en este stream. Accesos agregados sin run quedan en P3 a nivel tenant, consultables por rol auditor en SQL; no se inventa run ni se añade una quinta herramienta. La lectura directa por SQL de un operador confiable no se intercepta; no entregar credencial al cliente.
+
+La misma migración impone al commit que exista aviso si y sólo si la evaluación está en aviso_generado. Ambos sentidos se prueban, sin cambiar transacciones del servicio. Deduplicación pasa a tenant/PAC/versión de estudio/médico asignado; reevaluación para otro médico puede generar nuevo aviso, sin reaviso al mismo médico ni transferencia de avisos previos. No hay revocación automática del acceso histórico por cambio de tratante: no existe directorio clínico de asignaciones vigente, sólo asignación inmutable por nota. Requiere política de reasignación antes de uso real. Migración aborta si detecta inconsistencia histórica; no inventa correcciones ni borra historia.
+
+## Verificación
+CI [50669519477](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50669519477), SHA f64efa2ead7d3dc1322676e66763c3a58956440d, 20-12-2026: 10 migraciones, 19 tablas, 20 pruebas unitarias, cinco integraciones y cuatro scripts SQL aprobados. MCP consulta 60 evaluaciones y contrasta resultado, 420 estados de criterio y citas con fuente local; reconstruye candidato, descarte, revisar y bloqueo; paginación, conteos SQL, costos desconocidos, permisos, rechazo de mutación/RAW/tenant ajeno y fallo inducido del registro de acceso. Verifica proceso stdio con login dedicado y rechazo de administrador. Comunicación conserva 20 avisos y 40 sin aviso del corpus; pruebas adicionales de dedup concurrente, nuevo médico y ambas direcciones de integridad al commit. No se usaron etiquetas para cálculo ni se evaluó exactitud clínica. Originales intactos. No se añadió infraestructura, proveedor ni costo pagado. Auditoría independiente pendiente.
+
+Pendientes de entrega: benchmark y baseline, aporte semántico real si se habilita proveedor (enunciado permite simulado), automatización reproducible de flujo, autenticación de usuario final y anclaje independiente de RAW según auditoría; no se afirman resueltos. No se ha conectado a cliente MCP externo ni desplegado.
