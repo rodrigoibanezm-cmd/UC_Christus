@@ -18,6 +18,7 @@ INSERT INTO tenant_memberships (tenant_id,actor_id,role_code) VALUES
 ('10000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000004','physician'),
 ('10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000005','auditor'),
 ('10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000006','scientific'),
+('10000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000006','scientific'),
 ('10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000007','physician');
 -- Identical logical IDs across tenants intentionally exercise composite keys.
 -- Configuration writes also require a valid actor context.
@@ -30,7 +31,7 @@ DECLARE i integer;
 BEGIN
     FOR i IN 1..2 LOOP
         t := ('10000000-0000-0000-0000-00000000000' || i)::uuid;
-        a := ('20000000-0000-0000-0000-00000000000' || i)::uuid;
+        a := '20000000-0000-0000-0000-000000000006';
         PERFORM set_config('uc.tenant_id',t::text,true);
         PERFORM set_config('uc.actor_id',a::text,true);
         INSERT INTO studies (tenant_id,study_version_id,study_code,version,reference_date)

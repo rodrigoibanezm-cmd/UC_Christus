@@ -28,6 +28,10 @@ BEGIN
         UPDATE study_criteria SET parameters='{"changed":true}' WHERE tenant_id=a;
         RAISE EXCEPTION 'published criterion edit allowed';
     EXCEPTION WHEN check_violation THEN NULL; END;
+    BEGIN
+        INSERT INTO studies (tenant_id,study_code,version,reference_date) VALUES (a,'DENIED',1,current_date);
+        RAISE EXCEPTION 'integration published study';
+    EXCEPTION WHEN insufficient_privilege THEN NULL; END;
     run := start_run(a,k,'integration');
     IF run <> start_run(a,k,'integration') THEN RAISE EXCEPTION 'retry duplicated run'; END IF;
     IF (SELECT count(*) FROM execution_journal WHERE run_id=run) <> 1 THEN RAISE EXCEPTION 'retry duplicated journal'; END IF;

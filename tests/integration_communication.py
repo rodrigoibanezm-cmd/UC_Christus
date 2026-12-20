@@ -9,7 +9,7 @@ from uuid import UUID,uuid4
 import psycopg
 
 from uc_christus.access import ActorContext,AccessDenied
-from uc_christus.communication import CommunicationError,deliver,list_alerts,detail,act
+from uc_christus.communication import CommunicationError,deliver,list_alerts,detail,act,review_evaluation
 from uc_christus.ingress import Context,NoteInput,admit
 from uc_christus.recovery import reconcile,abandon_interrupted
 from uc_christus.local_evidence import LocalEvidenceStore
@@ -65,7 +65,13 @@ class CommunicationIntegration(unittest.TestCase):
                 self.assertRegex(dto["message"],r"^PAC-[0-9]{3}\.")
                 self.assertNotIn("@",str(dto))
                 self.assertNotIn("Datos de contacto",str(dto))
+            scientific=ActorContext(A,SCIENTIST,uuid4(),"scientific")
+            for _,_,result,eid in rows:
+                self.assertEqual(review_evaluation(conn,scientific,eid)["result"],result)
+                self.assertEqual(review_evaluation(conn,physician,eid)["result"],result)
             for denied in (other,cross,Context(A,ACTOR,uuid4())):
+                with self.assertRaises(CommunicationError):
+                    review_evaluation(conn,denied,rows[0][3])
                 with self.assertRaises(CommunicationError):
                     detail(conn,denied,alerts[0])
                 with self.assertRaises(CommunicationError):
@@ -81,6 +87,9 @@ class CommunicationIntegration(unittest.TestCase):
             with self.assertRaises(CommunicationError):
                 act(conn,ActorContext(A,PHYSICIAN,uuid4(),"physician"),alerts[0],"descartado",fallback)
             self.assertEqual(detail(conn,physician,alerts[0])["state"],"acepto_evaluar")
+            seen2=ActorContext(A,PHYSICIAN,uuid4(),"physician")
+            self.assertEqual(act(conn,seen2,alerts[1],"visto",fallback),"visto")
+            self.assertEqual(act(conn,ActorContext(A,PHYSICIAN,uuid4(),"physician"),alerts[1],"descartado",fallback),"descartado")
             # Two distinct runs for the same patient/study; one alert, not two.
             def new_run(code,pac,recipient=PHYSICIAN):
                 ctx=Context(A,ACTOR,uuid4())

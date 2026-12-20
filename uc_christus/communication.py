@@ -133,6 +133,25 @@ def list_alerts(conn,ctx):
         raise CommunicationError("alert_read_denied") from None
 
 
+def _criteria(conn,ctx,eid):
+    rows = conn.execute("""SELECT c.criterion_code,c.kind,r.status,r.reason_code,v.literal_text
+        FROM uc.criterion_results r JOIN uc.study_criteria c USING(tenant_id,study_version_id,criterion_id)
+        JOIN uc.criterion_facts x USING(tenant_id,evaluation_id,criterion_id)
+        LEFT JOIN uc.fact_evidence f USING(tenant_id,evaluation_id,fact_id)
+        LEFT JOIN uc.evidence_fragments v USING(tenant_id,evaluation_id,evidence_id)
+        WHERE r.tenant_id=%s AND r.evaluation_id=%s ORDER BY c.ordinal,v.start_offset""",
+        (ctx.tenant_id,eid)).fetchall()
+    criteria = {}
+    for code,kind,status,reason,literal in rows:
+        d = criteria.setdefault(code,{"code":code,"kind":kind,"status":status,"reason":reason,"evidence":[]})
+        if literal is not None:
+            if sanitize(literal).text != literal:
+                raise CommunicationError("unsafe_evidence")
+            if literal not in d["evidence"]:
+                d["evidence"].append(literal)
+    return criteria
+
+
 def detail(conn,ctx,alert_id):
     """Per-criterion status, reason and literal evidence; recheck privacy."""
     try:
@@ -140,21 +159,7 @@ def detail(conn,ctx,alert_id):
             raise CommunicationError("invalid_alert_request")
         with conn.transaction():
             a,message,pac,eid,rid = _owned(conn,ctx,alert_id)
-            rows = conn.execute("""SELECT c.criterion_code,c.kind,r.status,r.reason_code,v.literal_text
-                FROM uc.criterion_results r JOIN uc.study_criteria c USING(tenant_id,study_version_id,criterion_id)
-                JOIN uc.criterion_facts x USING(tenant_id,evaluation_id,criterion_id)
-                LEFT JOIN uc.fact_evidence f USING(tenant_id,evaluation_id,fact_id)
-                LEFT JOIN uc.evidence_fragments v USING(tenant_id,evaluation_id,evidence_id)
-                WHERE r.tenant_id=%s AND r.evaluation_id=%s ORDER BY c.ordinal,v.start_offset""",
-                (ctx.tenant_id,eid)).fetchall()
-            criteria = {}
-            for code,kind,status,reason,literal in rows:
-                d = criteria.setdefault(code,{"code":code,"kind":kind,"status":status,"reason":reason,"evidence":[]})
-                if literal is not None:
-                    if sanitize(literal).text != literal:
-                        raise CommunicationError("unsafe_evidence")
-                    if literal not in d["evidence"]:
-                        d["evidence"].append(literal)
+            criteria = _criteria(conn,ctx,eid)
             if len(criteria)!=7 or not re.fullmatch(r"PAC-[0-9]{3}",pac):
                 raise CommunicationError("invalid_alert_detail")
             return {"alert_id":str(a),"patient_code":pac,"message":message,
@@ -190,3 +195,32 @@ def act(conn,ctx,alert_id,event,fallback_path):
         except Exception:
             raise CommunicationError("medical_and_local_journal_failed") from None
         raise CommunicationError("medical_action_denied") from None
+
+
+def review_evaluation(conn,ctx,evaluation_id):
+    """Scientific review within tenant, or the assigned physician. Includes
+    non-candidates and review cases; no raw note or personal identifiers."""
+    try:
+        if not isinstance(evaluation_id,UUID) or conn.info.transaction_status.name!="IDLE":
+            raise CommunicationError("invalid_review_request")
+        role=getattr(ctx,"role",None)
+        if role not in ("physician","scientific"):
+            raise CommunicationError("review_denied")
+        with conn.transaction():
+            require_role(conn,ctx,role)
+            row=conn.execute("""SELECT e.result,n.patient_code FROM uc.evaluations e
+                JOIN uc.clinical_notes n USING(tenant_id,note_id)
+                JOIN uc.studies s USING(tenant_id,study_version_id)
+                WHERE e.tenant_id=%s AND e.evaluation_id=%s AND s.study_code='EST-01'
+                AND e.pipeline_status IN ('p2_evaluado','aviso_generado')
+                AND (%s='scientific' OR n.physician_actor_id=%s)""",
+                (ctx.tenant_id,evaluation_id,role,ctx.actor_id)).fetchone()
+            if row is None:
+                raise CommunicationError("review_denied")
+            criteria=_criteria(conn,ctx,evaluation_id)
+            if len(criteria)!=7 or not re.fullmatch(r"PAC-[0-9]{3}",row[1]):
+                raise CommunicationError("invalid_review")
+            return {"evaluation_id":str(evaluation_id),"result":row[0],"patient_code":row[1],
+                    "criteria":list(criteria.values())}
+    except Exception:
+        raise CommunicationError("review_denied") from None
