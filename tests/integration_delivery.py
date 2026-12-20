@@ -43,7 +43,13 @@ class DeliveryControls(unittest.TestCase):
             with self.assertRaises(PrivacyBlocked):
                 recover_evidence(conn,ctx,rid,altered,store)
             conn.execute("RESET ROLE")
-            alert=conn.execute("SELECT alert_id FROM uc.medical_alerts WHERE tenant_id=%s AND physician_actor_id=%s LIMIT 1",(A,PHYSICIAN)).fetchone()[0]
+            alert=conn.execute("""SELECT a.alert_id FROM uc.medical_alerts a
+                JOIN uc.evaluations e USING(tenant_id,evaluation_id)
+                JOIN uc.clinical_notes n USING(tenant_id,note_id)
+                JOIN uc.studies s USING(tenant_id,study_version_id)
+                WHERE a.tenant_id=%s AND a.physician_actor_id=%s
+                AND n.revision=2 AND s.study_code='EST-01' AND e.pipeline_status='aviso_generado'
+                LIMIT 1""",(A,PHYSICIAN)).fetchone()[0]
             conn.execute("CREATE ROLE uc_physician_ci LOGIN PASSWORD 'local_physician_test_only' NOINHERIT NOBYPASSRLS")
             conn.execute("GRANT uc_runtime TO uc_physician_ci")
             conn.execute("INSERT INTO uc.login_bindings VALUES (%s,%s,%s,'physician')",("uc_physician_ci",A,PHYSICIAN))
@@ -54,6 +60,11 @@ class DeliveryControls(unittest.TestCase):
                     physician.execute("SELECT set_config('uc.tenant_id',%s,true),set_config('uc.actor_id',%s,true)",(str(B),str(ACTOR)))
                     self.assertFalse(physician.execute("SELECT uc.allowed_tenant(%s,false)",(B,)).fetchone()[0])
                     self.assertEqual(physician.execute("SELECT count(*) FROM uc.evaluations").fetchone()[0],0)
+                from uc_christus.access import authenticated_context
+                from uc_christus.communication import detail
+                bound=authenticated_context(physician,uuid4())
+                self.assertEqual((bound.tenant_id,bound.actor_id,bound.role),(A,PHYSICIAN,"physician"))
+                self.assertEqual(detail(physician,bound,alert)["alert_id"],str(alert))
             env={**os.environ,"UC_CLINICAL_DSN":dsn}
             p=subprocess.run([sys.executable,"-m","uc_christus.cli","detail",str(alert)],env=env,capture_output=True,text=True,timeout=10)
             self.assertEqual(p.returncode,0,p.stderr)
