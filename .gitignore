@@ -6,3 +6,6 @@ __pycache__/
 *.jsonl
 
 .local-evidence/
+
+benchmark-results.json
+mcp-client-resolved.txt

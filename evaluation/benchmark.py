@@ -117,6 +117,7 @@ def run(output):
                 assert admission.status=="privacidad_validada"
                 safe=admission.external_payload()["text"]
                 assert safe==raw.partition("Datos de contacto:")[0].rstrip()
+                before_calls=selector.calls
                 p1=certify(conn,ctx,admission.run_id,raw,sid,store,fallback,selector=model)
                 assert p1.status=="p1_validado"
                 p2=calculate(conn,ctx,admission.run_id,fallback)
@@ -154,7 +155,7 @@ def run(output):
                     # Full name and all contact values, not just the delimiter.
                     suffix=contact.group(0)
                     private=[contact.group("name")]+re.findall(r"[\w.+-]+@[\w.-]+|\+?56[ \d-]{8,}|(?:\d[ .-]?){8,}[0-9Kk]",suffix)
-                    exposed=json.dumps([safe,dto,medical,selector.payloads[-1:] if model else []],ensure_ascii=False,default=str)
+                    exposed=json.dumps([safe,dto,medical,selector.payloads[before_calls:] if model else []],ensure_ascii=False,default=str)
                     assert all(v not in exposed for v in private)
         conn.execute("RESET ROLE")
         # Confirm the actual persisted cost records, not a price estimate.
@@ -182,6 +183,11 @@ def run(output):
         "CA2":True,"CA3":contacts==10,"CA4":details["deterministic"]["NOTA-025"]["hba1c"]=="sin_info" and results["deterministic"]["NOTA-025"]=="revisar",
         "CA5":details["deterministic"]["NOTA-028"]["insulina"]=="cumple" and results["deterministic"]["NOTA-028"]=="no_candidato",
         "CA6":alerts==list(results["deterministic"].values()).count("candidato")}
+    readme=(ROOT/"README.md").read_text(encoding="utf-8")
+    report["acceptance"]["CA7"]=all(
+        f"{report[mode]['correct']}/{report[mode]['n']}" in readme
+        for mode in ("deterministic","baseline")) and sum(
+        e["nota_id"] in readme for e in report["baseline"]["errors"])>=3
     report["coverage"]={"notes":60,"contact_notes":contacts,"alerts":alerts,"physicians":len(physicians),
         "persisted_cost_events":[list(r) for r in cost_rows]}
     report["predictions"]=[{"nota_id":l["nota_id"],"expected":l["resultado"],**{m:p[l["nota_id"]] for m,p in results.items()}} for l in labels]
