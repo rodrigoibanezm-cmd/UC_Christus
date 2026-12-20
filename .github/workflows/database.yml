@@ -47,6 +47,7 @@ jobs:
       PGUSER: postgres
       PGPASSWORD: local_test_only
       PGDATABASE: uc_test
+      UC_RAW_ANCHOR_KEY: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -2,6 +2,8 @@
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import json
+import hashlib
+import hmac
 import os
 from pathlib import Path
 import re
@@ -118,6 +120,18 @@ def _lock_run(conn, ctx, run_id):
                  (ctx.tenant_id, run_id))
 
 
+def _raw_anchor(ctx,run_id,raw):
+    """Key from separate operator configuration; only HMAC enters DB."""
+    try:
+        key=bytes.fromhex(os.environ["UC_RAW_ANCHOR_KEY"])
+        if len(key)!=32:
+            raise ValueError()
+        message=(str(ctx.tenant_id)+":"+str(run_id)+":"+raw).encode("utf-8")
+        return hmac.new(key,message,hashlib.sha256).hexdigest()
+    except (KeyError,ValueError,TypeError):
+        raise PrivacyBlocked("anchor_key_unavailable") from None
+
+
 def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path,
           *, evidence_store: LocalEvidenceStore) -> Admission:
     """Connection must be idle and use a trusted non-owner runtime login.
@@ -155,10 +169,10 @@ def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path,
             note_id = conn.execute(
                 """INSERT INTO uc.clinical_notes
                 (tenant_id,run_id,source_note_code,revision,patient_code,physician_actor_id,
-                 identifier_type,biological_sex_code,redacted_text,privacy_version)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING note_id""",
+                 identifier_type,biological_sex_code,redacted_text,privacy_version,raw_anchor)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING note_id""",
                 (ctx.tenant_id, run_id, note.note_code, note.revision, note.patient_code,
-                 note.physician_id, note.identifier_type, note.sex_code, safe.text, VERSION),
+                 note.physician_id, note.identifier_type, note.sex_code, safe.text, VERSION, _raw_anchor(ctx,run_id,note.raw)),
             ).fetchone()[0]
             # The local manifest must be durable before the DB can confirm privacy.
             # An orphan after rollback is not usable: recovery requires committed P3.
@@ -201,7 +215,7 @@ def recover_evidence(conn, ctx: Context, run_id: UUID, raw: str,
         with conn.transaction():
             _context(conn, ctx)
             row = conn.execute(
-                """SELECT n.note_id,n.redacted_text,n.privacy_version
+                """SELECT n.note_id,n.redacted_text,n.privacy_version,n.raw_anchor
                 FROM uc.clinical_notes n
                 JOIN uc.execution_runs r ON (r.tenant_id,r.run_id)=(n.tenant_id,n.run_id)
                 WHERE n.tenant_id=%s AND n.run_id=%s AND r.source_actor_id=%s
@@ -211,7 +225,7 @@ def recover_evidence(conn, ctx: Context, run_id: UUID, raw: str,
                     AND j.stage='privacy' AND j.event_type='privacidad_validada')""",
                 (ctx.tenant_id, run_id, ctx.actor_id, ctx.request_id, ctx.source_role),
             ).fetchone()
-            if row is None or row[2] != VERSION:
+            if row is None or row[2] != VERSION or not row[3] or not hmac.compare_digest(row[3],_raw_anchor(ctx,run_id,raw)):
                 raise PrivacyBlocked("evidence_recovery_denied")
             return evidence_store.verify(ctx.tenant_id, run_id, row[0], raw, row[1])
     except PrivacyBlocked:
