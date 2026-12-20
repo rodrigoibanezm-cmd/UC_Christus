@@ -1,6 +1,6 @@
 # Arquitectura funcional y contrato backend–LLM — EST-01
 
-Estado: arquitectura lógica consolidada, modelo físico, privacidad local sintética, P1 y P2 validados en CI. Fecha: 20-12-2026. Comunicación, MCP, benchmark y despliegue pendientes.
+Estado: arquitectura lógica consolidada, modelo físico, privacidad local sintética, P1, P2 y comunicación/P3 validados en CI. Fecha: 20-12-2026. MCP, benchmark y despliegue pendientes.
 Fuentes: [requisitos del desafío](REQUISITOS.md), protocolo original y [auditoría de datos](AUDITORIA_DATOS.md). La [metodología de diseño](METODOLOGIA_DISENO.md) define las responsabilidades canónicas; [STATUS.md](../STATUS.md) mantiene el estado vigente.
 
 ## 1. Principio rector
@@ -154,7 +154,7 @@ Eventos médicos se registran append-only con código de actor autorizado, fecha
 
 ### P3 — journal permanente
 
-P3 registra desde el primer ingreso admitido, antes de P1, y también los casos bloqueados, fallidos, descartados o sin aviso. Un run_id correlaciona eventos y referencias de evidencia, versiones de protocolo, privacidad, extractor, modelo/prompt, motor de reglas y plantilla; estados, motivos, intentos, duración y costo cuando esté disponible (desconocido no es cero). No guardar notas crudas, PII, prompts sensibles ni mapas de identidad. Los eventos de seguridad sin tenant verificable se registran en un ámbito restringido separado, sin inventar un tenant ni divulgar datos. Los fallos de persistencia conservan registro seguro local (implementado); reconciliación/sincronización autorizada pendiente. No se afirma persistencia remota sin confirmación.
+P3 registra desde el primer ingreso admitido, antes de P1, y también los casos bloqueados, fallidos, descartados o sin aviso. Un run_id correlaciona eventos y referencias de evidencia, versiones de protocolo, privacidad, extractor, modelo/prompt, motor de reglas y plantilla; estados, motivos, intentos, duración y costo cuando esté disponible (desconocido no es cero). No guardar notas crudas, PII, prompts sensibles ni mapas de identidad. Los eventos de seguridad sin tenant verificable se registran en un ámbito restringido separado, sin inventar un tenant ni divulgar datos. Los fallos de persistencia conservan registro seguro local (implementado); reconciliación atribuible e idempotente implementada; no resueltos quedan locales. Ver [comunicación y recuperación P3](COMUNICACION_P3.md). No se afirma persistencia remota sin confirmación.
 
 Journal append-only para runtime; correcciones y reejecuciones generan nuevos eventos y referencias a la ejecución previa. Estado de negocio y evento correspondiente se confirman en la misma transacción. La migración 005 automatiza el journal de mutaciones clínicas y configuración de estudios mediante triggers; los eventos sin mutación se registran explícitamente. Si no se puede persistir el evento crítico, no se confirma el avance ni se emite aviso. Reintentos con claves de idempotencia. La revisión humana no sobrescribe P1/P2. Persistencia durante el ciclo de vida del prototipo; retención clínica real fuera de alcance. La auditoría debe reconstruir cualquier resultado desde referencias y versiones sin depender de logs efímeros.
 
@@ -174,7 +174,7 @@ Ocho entidades funcionales originales, ampliadas con cuatro entidades de control
 | evaluations | evaluation_id (PK), run_id, note_id (FK), study_version_id (FK), reference_date, pipeline_status, result, engine_versions, input_fingerprint, created_at, completed_at | Ejecución correlacionada, histórica; re-procesar crea otra ejecución. Clave de idempotencia por revisión, versión y solicitud, para evitar avisos duplicados. |
 | clinical_facts | fact_id (PK), evaluation_id (FK), field_code, state, normalized_value, unit, safe_evidence, choice_audit, source | P1; estado extraído/ausente/conflictivo; evidencia estructurada con IDs, rangos depurados y literalidad verificada en origen; historial de elecciones sin PII. |
 | criterion_results | criterion_result_id (PK), evaluation_id (FK), criterion_id (FK), status, fact_refs, reason_code, applied_rule | P2; UNIQUE(evaluation_id, criterion_id); referencias a hechos de la misma evaluación, criterio de su misma versión. |
-| medical_alerts | alert_id (PK), evaluation_id (FK, UNIQUE), physician_code, source_tenant_id, destination_tenant_id, message, status, created_at | Comunicación; máximo un aviso por evaluación; paciente por código. |
+| medical_alerts | alert_id (PK), evaluation_id (FK, UNIQUE), physician_code, source_tenant_id, destination_tenant_id, message, status, created_at | Comunicación; máximo un aviso por evaluación y por tenant/PAC/versión de estudio; paciente por código. |
 | alert_events | event_id (PK), alert_id (FK), actor_code, event_type, occurred_at | Trazabilidad de acciones humanas, append-only. |
 
 ```mermaid
@@ -225,4 +225,4 @@ El agente externo puede investigar, contrastar y explicar usando esas herramient
 | Stack, modelo IA, alojamiento, baseline y pruebas | Pendientes |
 | Código de aplicación, infraestructura y resultados de evaluación | Privacidad, P1 y P2 implementados; infraestructura y benchmark clínico pendientes |
 
-Siguiente objetivo: auditoría independiente de P2 y correcciones P1, después comunicación y P3. Ver [privacidad](PRIVACIDAD.md), [P1](P1.md) y [P2](P2.md); CI aprobada con selector simulado, sin proveedor real ni benchmark clínico. La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
+Siguiente objetivo: auditoría independiente de comunicación/P3 y correcciones P2, después MCP auditor. Ver [privacidad](PRIVACIDAD.md), [P1](P1.md) y [P2](P2.md); CI aprobada con selector simulado, sin proveedor real ni benchmark clínico. Comunicación y recuperación P3 implementadas en [COMUNICACION_P3.md](COMUNICACION_P3.md). La arquitectura lógica queda consolidada; no afirmar controles implementados ni CA1–CA7 aprobados. Selección de proveedor IA, autenticación, stack y transporte MCP pendientes de decisión técnica antes de su implementación.
