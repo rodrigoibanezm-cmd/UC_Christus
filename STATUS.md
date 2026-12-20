@@ -10,7 +10,7 @@ Corte: 20-12-2026. Alcance: esquema SQL y pruebas de base de datos incorporados;
 | 3 | Privacidad local | Aprobado por auditoría independiente | 60/60 notas admitidas y recuperadas, 10/10 bloques de contacto retirados, regresión nominal y persistencia local verificadas; [CI 50538366508](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50538366508), SHA 867323d. |
 | 4 | P1 | Aprobado con observaciones; corrección alta y temporalidad verificadas en CI | 60 notas, 540 hechos persistidos (incluye faltantes), evidencia literal, selección simulada, linaje, concurrencia y rollback P3; [CI 50539085132](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50539085132), SHA 316945d. docs/P1.md. |
 | 5 | P2 | Aprobado por auditoría independiente | 60 notas, 420 criterios, 20 candidato/28 no_candidato/12 revisar; CA4/CA5, integridad P1, concurrencia y rollback P3; [CI 50652717945](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50652717945), SHA 0c289ba. docs/P2.md. |
-| 6 | Comunicación y P3 | Terminado en CI; auditoría independiente pendiente | 20 avisos, 40 sin aviso, CA6, permisos, dedup, acciones humanas, recuperación y rollback P3; [CI 50655650152](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50655650152), SHA b304f44. docs/COMUNICACION_P3.md. |
+| 6 | Comunicación y P3 | Aprobado con observaciones | 20 avisos, 40 sin aviso, CA6, permisos, dedup, acciones humanas, recuperación y rollback P3; [CI 50655650152](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50655650152), SHA b304f44. docs/COMUNICACION_P3.md. |
 | 7 | MCP auditor | Pendiente — siguiente tras auditoría | Consultas P1/P2/P3 de lectura, aislamiento y concordancia; P4 externo. |
 | 8 | Evaluación y entrega | Pendiente | Baseline, CA1–CA7, métricas, costo, errores, README reproducible y auditoría independiente. |
 
@@ -18,7 +18,7 @@ Corte: 20-12-2026. Alcance: esquema SQL y pruebas de base de datos incorporados;
 Multi-tenant desde el ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local con activación automática y panel autenticado como decisiones técnicas del prototipo, no requisitos del enunciado. Sin correo real ni EHR real. P3 permanente y transversal. MCP de lectura fuera del flujo crítico. P4 externo sin orquestador propio. Pendientes: autenticación real y autorización en transporte/API/panel, interfaz de privacidad, integración CSV automática y directorio MED, stack, proveedor IA, transporte MCP y benchmark. Servicios de comunicación y revisión con permisos por actor y P3 implementados. CI de esquema, privacidad sintética, P1, P2 y comunicación aprobadas; no se certifican CA1–CA7 completos ni privacidad clínica real. No ampliar alcance sin autorización.
 
 ## Siguiente objetivo
-Auditoría independiente de comunicación/P3 y correcciones P2; luego MCP auditor. Mantener originales intactos y fuera de despliegue. Sin provisionar servicios ni publicar aplicaciones sin autorización específica.
+Implementar MCP auditor y correcciones de auditoría 6; después evaluación y entrega. Mantener originales intactos y fuera de despliegue. Sin provisionar servicios ni publicar aplicaciones sin autorización específica.
 
 ## Auditoría del objetivo 2 — seguimiento
 Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido del journal y rollback. Auditoría independiente posterior aprobó avance; observación adicional registrada abajo.
@@ -52,3 +52,9 @@ Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido de
 - Media: transición terminal a error_tecnico. Migración 008 bloquea cambio de estados terminales, salvo candidato p2_evaluado a aviso_generado. Fallo de comunicación conserva resultado y registra P3. CI aprobada.
 - Media: aporte semántico LLM real pendiente, objetivo 8.
 - Baja: límite inclusivo de seis meses documentado; convención conservadora no explícita en protocolo original, sin cambio.
+
+## Auditoría del objetivo 6 — seguimiento
+- Media: aviso y estado podían confirmarse por separado. Migración 010 añade restricciones diferidas en ambas direcciones; pruebas pendientes de CI.
+- Media: cambio de médico. Deduplicación pasa a tenant/PAC/versión/médico asignado, sin reaviso al mismo médico; no transfiere ni revoca automáticamente avisos históricos. Pruebas pendientes de CI.
+- Media: accesos a evidencia sin P3. Nuevo stream access_journal append-only y registro de consultas médicas; MCP registrará consultas por contrato. Pruebas pendientes.
+- Media: autenticación real y anclaje independiente de RAW pendientes de entrega; no desplegar ni afirmar resueltos.

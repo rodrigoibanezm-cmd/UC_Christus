@@ -98,7 +98,7 @@ class CommunicationIntegration(unittest.TestCase):
                 self.assertEqual(calculate(conn,ctx,a.run_id,fallback).result,"candidato")
                 return ctx,a.run_id,p.evaluation_id
             first=new_run("NOTA-994","PAC-994")
-            second=new_run("NOTA-995","PAC-994",SAME_TENANT_OTHER)
+            second=new_run("NOTA-995","PAC-994")
             barrier=Barrier(2,timeout=10)
             def worker(row):
                 with psycopg.connect(autocommit=True) as fresh:
@@ -108,6 +108,9 @@ class CommunicationIntegration(unittest.TestCase):
             with ThreadPoolExecutor(max_workers=2) as pool:
                 d1,d2=list(pool.map(worker,(first,second)))
             self.assertEqual({d1.status,d2.status},{"aviso_generado","duplicado_suprimido"})
+            reassigned=new_run("NOTA-993","PAC-994",SAME_TENANT_OTHER)
+            self.assertEqual(deliver(conn,reassigned[0],reassigned[1],fallback).status,"aviso_generado")
+            self.assertEqual(len(list_alerts(conn,other)),1)
             # Recipient revoked after P2, no delivery and no result change.
             bad=new_run("NOTA-996","PAC-996",SAME_TENANT_OTHER)
             conn.execute("RESET ROLE")
@@ -123,6 +126,20 @@ class CommunicationIntegration(unittest.TestCase):
                 conn.execute("UPDATE uc.tenant_memberships SET active=true WHERE tenant_id=%s AND actor_id=%s",(A,SAME_TENANT_OTHER))
             self.assertEqual(conn.execute("SELECT pipeline_status,result FROM uc.evaluations WHERE evaluation_id=%s",(bad[2],)).fetchone(),
                              ("p2_evaluado","candidato"))
+            conn.execute("SET ROLE uc_runtime")
+            # Both incomplete commit directions must fail at transaction end.
+            from psycopg.errors import CheckViolation
+            for insert_only in (True,False):
+                with self.assertRaises(CheckViolation):
+                    with conn.transaction():
+                        conn.execute("SELECT set_config('uc.tenant_id',%s,true),set_config('uc.actor_id',%s,true)",(str(A),str(ACTOR)))
+                        if insert_only:
+                            conn.execute("""INSERT INTO uc.medical_alerts
+                                (tenant_id,evaluation_id,source_tenant_id,destination_tenant_id,physician_actor_id,message,template_version)
+                                VALUES (%s,%s,%s,%s,%s,uc.alert_message(%s,%s),'alert-est01-1.0.0')""",
+                                (A,bad[2],A,A,SAME_TENANT_OTHER,A,bad[2]))
+                        else:
+                            conn.execute("UPDATE uc.evaluations SET pipeline_status='aviso_generado' WHERE evaluation_id=%s",(bad[2],))
             # Fault on final communication journal rolls back alert and transition.
             conn.execute("SET ROLE uc_runtime")
             fault=new_run("NOTA-997","PAC-997")
@@ -184,7 +201,7 @@ class CommunicationIntegration(unittest.TestCase):
             self.assertEqual(conn.execute("SELECT count(*) FROM uc.alert_events WHERE alert_id=%s",(alerts[0],)).fetchone()[0],2)
             self.assertEqual(conn.execute("""SELECT count(*) FROM uc.execution_journal
                 WHERE entity_type='alert_events' AND entity_key->>'alert_id'=%s""",(str(alerts[0]),)).fetchone()[0],2)
-            self.assertEqual(conn.execute("SELECT count(*) FROM uc.medical_alerts WHERE tenant_id=%s AND patient_code='PAC-994' AND study_version_id=%s",(A,sid)).fetchone()[0],1)
+            self.assertEqual(conn.execute("SELECT count(*) FROM uc.medical_alerts WHERE tenant_id=%s AND patient_code='PAC-994' AND study_version_id=%s",(A,sid)).fetchone()[0],2)
             self.assertEqual(conn.execute("""SELECT count(*) FROM uc.execution_journal WHERE event_type='aviso_duplicado_suprimido'
                 AND run_id=ANY(%s)""",([first[1],second[1]],)).fetchone()[0],1)
             print("Communication corpus: 20 alerts, 40 no-alert decisions; CA6 template and physician review checked")

@@ -30,7 +30,7 @@ def _journal(conn,ctx,rid,eid,event,reason=None):
 
 def deliver(conn,ctx,run_id,fallback_path):
     """Original integration actor only; same tenant and assigned physician.
-    Candidate: one alert per tenant/PAC/study version. No automatic re-alert."""
+    Candidate: one alert per tenant/PAC/study version/assigned physician."""
     eid = None
     authorized = False
     try:
@@ -64,10 +64,10 @@ def deliver(conn,ctx,run_id,fallback_path):
                 return Delivery("aviso_generado",existing[0])
             # Serialize cross-run dedup before checking existing delivery.
             conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,2))",
-                         (str(ctx.tenant_id)+pac+str(sid),))
+                         (str(ctx.tenant_id)+pac+str(sid)+str(physician),))
             if conn.execute("""SELECT 1 FROM uc.medical_alerts WHERE tenant_id=%s
-                AND patient_code=%s AND study_version_id=%s""",(ctx.tenant_id,pac,sid)).fetchone():
-                _journal(conn,ctx,run_id,eid,"aviso_duplicado_suprimido","patient_study_version")
+                AND patient_code=%s AND study_version_id=%s AND physician_actor_id=%s""",(ctx.tenant_id,pac,sid,physician)).fetchone():
+                _journal(conn,ctx,run_id,eid,"aviso_duplicado_suprimido","patient_study_physician")
                 return Delivery("duplicado_suprimido")
             # The database constructs and verifies the exact fixed template.
             alert = conn.execute("""INSERT INTO uc.medical_alerts
@@ -128,6 +128,7 @@ def list_alerts(conn,ctx):
                 WHERE a.tenant_id=%s AND a.physician_actor_id=%s
                 AND e.pipeline_status='aviso_generado' AND s.study_code='EST-01'
                 ORDER BY a.created_at,a.alert_id""",(ctx.tenant_id,ctx.actor_id)).fetchall()
+            conn.execute("SELECT uc.record_access('medical_list','physician')")
             return [{"alert_id":str(a),"message":m,"state":_state(conn,ctx.tenant_id,a)} for a,m in rows]
     except Exception:
         raise CommunicationError("alert_read_denied") from None
@@ -162,6 +163,7 @@ def detail(conn,ctx,alert_id):
             criteria = _criteria(conn,ctx,eid)
             if len(criteria)!=7 or not re.fullmatch(r"PAC-[0-9]{3}",pac):
                 raise CommunicationError("invalid_alert_detail")
+            conn.execute("SELECT uc.record_access('medical_detail','physician',%s,%s)",(rid,eid))
             return {"alert_id":str(a),"patient_code":pac,"message":message,
                     "state":_state(conn,ctx.tenant_id,a),"criteria":list(criteria.values())}
     except Exception:
@@ -208,7 +210,7 @@ def review_evaluation(conn,ctx,evaluation_id):
             raise CommunicationError("review_denied")
         with conn.transaction():
             require_role(conn,ctx,role)
-            row=conn.execute("""SELECT e.result,n.patient_code FROM uc.evaluations e
+            row=conn.execute("""SELECT e.result,n.patient_code,e.run_id FROM uc.evaluations e
                 JOIN uc.clinical_notes n USING(tenant_id,note_id)
                 JOIN uc.studies s USING(tenant_id,study_version_id)
                 WHERE e.tenant_id=%s AND e.evaluation_id=%s AND s.study_code='EST-01'
@@ -220,6 +222,7 @@ def review_evaluation(conn,ctx,evaluation_id):
             criteria=_criteria(conn,ctx,evaluation_id)
             if len(criteria)!=7 or not re.fullmatch(r"PAC-[0-9]{3}",row[1]):
                 raise CommunicationError("invalid_review")
+            conn.execute("SELECT uc.record_access('medical_review',%s,%s,%s)",(role,row[2],evaluation_id))
             return {"evaluation_id":str(evaluation_id),"result":row[0],"patient_code":row[1],
                     "criteria":list(criteria.values())}
     except Exception:
