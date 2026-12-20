@@ -40,6 +40,11 @@ class AuditorIntegration(unittest.TestCase):
                 count(*) FILTER(WHERE result='no_candidato'),count(*) FILTER(WHERE result='revisar')
                 FROM uc.evaluations e JOIN uc.studies s USING(tenant_id,study_version_id)
                 WHERE e.tenant_id=%s AND s.study_code='EST-01'""",(A,)).fetchone()
+            expected_criteria={}
+            for eid,code,status in conn.execute("""SELECT r.evaluation_id,c.criterion_code,r.status
+                FROM uc.criterion_results r JOIN uc.study_criteria c USING(tenant_id,study_version_id,criterion_id)
+                WHERE r.tenant_id=%s AND r.evaluation_id=ANY(%s)""",(A,[r[0] for r in rows])).fetchall():
+                expected_criteria.setdefault(eid,{})[code]=status
             conn.execute("SET ROLE uc_auditor")
             ctx=AuditContext(A,AUDITOR)
             for eid,rid,result,code in rows:
@@ -47,6 +52,8 @@ class AuditorIntegration(unittest.TestCase):
                 self.assertEqual(dto["result"],result)
                 self.assertEqual(len(dto["facts"]),9)
                 self.assertEqual(len(dto["criteria"]),7)
+                self.assertEqual(len(dto["protocol_rules"]),7)
+                self.assertEqual({c["criterion_code"]:c["status"] for c in dto["criteria"]},expected_criteria[eid])
                 self.assertEqual(dto["run_id"],rid)
                 self.assertNotIn("redacted_text",dto)
                 for e in dto["evidence"]:
@@ -64,6 +71,22 @@ class AuditorIntegration(unittest.TestCase):
                     cursor=page["next_sequence"]
                 self.assertEqual([e["sequence"] for e in events],list(range(1,len(events)+1)))
                 self.assertIn("p2_completed",[e["event_type"] for e in events])
+            # The access stream must stop at the first page watermark,
+            # even though each subsequent page itself creates an access.
+            rid=rows[0][1]
+            page=query(conn,ctx,"get_run_trace",{"run_id":str(rid),"limit":1})["data"]
+            watermark=page["access_through_id"]
+            seen=[a["access_id"] for a in page["accesses"]]
+            cursor=page["next_access_id"]
+            for _ in range(100):
+                if cursor is None:
+                    break
+                page=query(conn,ctx,"get_run_trace",{"run_id":str(rid),"limit":1,
+                    "after_access_id":cursor,"access_through_id":watermark})["data"]
+                seen.extend(a["access_id"] for a in page["accesses"])
+                cursor=page["next_access_id"]
+            self.assertIsNone(cursor)
+            self.assertTrue(seen and max(seen)<=watermark and len(seen)==len(set(seen)))
             trace=query(conn,ctx,"get_run_trace",{"run_id":str(blocked)})["data"]
             self.assertIn("bloqueado_privacidad",[e["event_type"] for e in trace["events"]])
             self.assertTrue(all(e["evaluation_id"] is None for e in trace["events"]))
@@ -132,6 +155,10 @@ class AuditorIntegration(unittest.TestCase):
             proc=subprocess.run([sys.executable,"-m","uc_christus.mcp_server"],env=env,
                 input="".join(json.dumps(r)+"\n" for r in requests),capture_output=True,text=True,timeout=20)
             self.assertEqual(proc.returncode,0,proc.stderr)
+            admin_env={**env,"UC_MCP_DSN":"host=localhost dbname=uc_test user=postgres password=local_test_only"}
+            denied=subprocess.run([sys.executable,"-m","uc_christus.mcp_server"],env=admin_env,input="",capture_output=True,text=True,timeout=10)
+            self.assertEqual(denied.returncode,1)
+            self.assertEqual(denied.stdout,"")
             responses=[json.loads(x) for x in proc.stdout.splitlines()]
             self.assertEqual(len(responses),4)
             self.assertEqual(len(responses[1]["result"]["tools"]),4)

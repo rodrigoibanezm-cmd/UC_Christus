@@ -7,6 +7,7 @@ from uuid import UUID
 from psycopg.rows import dict_row
 
 from .p2 import CertifiedFact, validate_facts, CATALOG
+from .p2_service import _protocol
 from .privacy import sanitize
 
 VERSION = "mcp-audit-1.0.0"
@@ -110,6 +111,9 @@ def _evaluation(conn,t,eid):
         FROM uc.evaluations e JOIN uc.studies s USING(tenant_id,study_version_id)
         WHERE e.tenant_id=%s AND e.evaluation_id=%s AND s.study_code='EST-01'""",(t,eid))
     row["engine_versions"]=_safe_versions(row["engine_versions"])
+    protocol=_protocol(conn,t,row["study_version_id"])
+    row["protocol_rules"]=[{"criterion_id":c.criterion_id,"code":c.code,"kind":c.kind,
+                            "rule":c.rule,"parameters":c.parameters} for c in protocol.criteria]
     facts=_bounded(_rows(conn,"""SELECT fact_id,field_code,state,normalized_value,unit,source,choice_audit
         FROM uc.clinical_facts WHERE tenant_id=%s AND evaluation_id=%s ORDER BY field_code LIMIT 10""",(t,eid)),9)
     if facts:
