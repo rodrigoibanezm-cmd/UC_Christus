@@ -39,7 +39,7 @@ Requisitos: Linux/POSIX, Python 3.13, PostgreSQL 16 y cliente psql, Git. Usar ex
 
     python3.13 -m venv .venv
     . .venv/bin/activate
-    python -m pip install --no-deps -r requirements.lock
+    python -m pip install --no-deps -r requirements.lock -r requirements-privacy.lock
     docker run --rm -d --name uc-est01-test -p 127.0.0.1:5432:5432 \
       -e POSTGRES_PASSWORD=local_test_only -e POSTGRES_DB=uc_test postgres:16
     export PGHOST=localhost PGPORT=5432 PGUSER=postgres PGPASSWORD=local_test_only PGDATABASE=uc_test
@@ -110,3 +110,6 @@ Documentación: [requisitos](docs/REQUISITOS.md), [metodología](docs/METODOLOGI
 [Diseño y límites](docs/OBJETIVO10.md), [resultados](evaluation/objective10/REPORT.md). La privacidad lexical se desacopla de la gramática de P1 y el metadato N231 se certifica con procedencia separada. Regresión original 30/30; generalización 23/30, diagnóstico 12/12, adicional 11/12. No es anonimización universal ni validación clínica. Ingreso limitado a PostgreSQL local uc_test, transporte LLM externo deshabilitado y sin despliegue hasta auditoría independiente.
 
 Reproducción adicional, tras migraciones y fixtures en base local desechable: `python -m tests.integration_objective10` y `python -m evaluation.objective10.run --output objective10-results.json`. No modificar etiquetas. Los resultados del objetivo 9 permanecen históricos.
+
+## Objetivo 11 — reemplazo de la política lexical (candidato experimental)
+[Diseño y límites](docs/OBJETIVO11.md), [protocolo de evaluación](evaluation/objective11/PROTOCOL.md). Reconocimiento local de entidades en español, diccionarios independientes de nombres y apellidos y verificaciones de identificadores; campos ambiguos bloqueados. Preserva rangos literales y HMAC. P1/P2/P3 y etiquetas congeladas. Instalar requirements-privacy.lock y ejecutar `python -m evaluation.objective11.run --output objective11-results.json`. El control no prueba anonimización universal. CI y validación independiente pendientes; no se habilita LLM externo ni despliegue.

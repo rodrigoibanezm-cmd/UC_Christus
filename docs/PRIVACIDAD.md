@@ -35,3 +35,6 @@ Gramática positiva ampliada con variantes tipadas del protocolo y casos de ince
 
 ## Actualización de entrega (objetivo 8)
 Migración 011 agrega tag HMAC de RAW persistido e inmutable, clave UC_RAW_ANCHOR_KEY de 32 bytes fuera del directorio RAW. Recuperación exige tag y manifiesto coincidentes; filas anteriores sin tag requieren reingreso. No se exportan hash sin clave, RAW ni mapa. Prueba de modificación conjunta y benchmark CA2/CA3 incorporados. La reconciliación P3 ya está implementada (objetivo 6); los huérfanos requieren revisión manual. Ver [controles de entrega](ENTREGA.md) y [README](../README.md). No es privacidad clínica universal.
+
+## Objetivo 11 — política vigente experimental
+Ver [OBJETIVO11.md](OBJETIVO11.md). Se sustituye la lista léxica por desidentificación local con detección de identificadores, diccionarios de nombres/apellidos, NER y bloqueo ante señales ambiguas. Las secciones previas son históricas. El alcance sigue limitado a datos ficticios y base local desechable; LLM externo y despliegue bloqueados. No se acredita anonimización universal ni se cierra el hallazgo sin evaluación externa.

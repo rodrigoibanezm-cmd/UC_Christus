@@ -93,7 +93,11 @@ class PrivacyTests(unittest.TestCase):
         ):
             with self.assertRaises(PrivacyBlocked):
                 sanitize("Edad 55 años. " + ambiguous)
-        safe = sanitize("Edad 55 años. Datos de contacto: Persona Ficticia, teléfono +56912345678, RUT 12345678-0.")
+        # Unverified name-field boundaries are now blocked even if the previous
+        # lexical policy treated the field as safe to remove.
+        with self.assertRaises(PrivacyBlocked):
+            sanitize("Edad 55 años. Datos de contacto: Persona Ficticia, teléfono +56912345678, RUT 12345678-0.")
+        safe = sanitize("Edad 55 años. Datos de contacto: Clara Pérez, teléfono +56912345678, RUT 12345678-0.")
         self.assertEqual(safe.text, "Edad 55 años.")
         self.assertEqual(safe.removed_fields, 1)
 
@@ -110,3 +114,4 @@ class PrivacyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

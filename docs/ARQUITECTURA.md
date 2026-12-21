@@ -229,3 +229,6 @@ Evaluación y entrega: ver [README](../README.md) y [controles de entrega](ENTRE
 
 ## Actualización experimental — objetivo 10
 Consultar [OBJETIVO10.md](OBJETIVO10.md) y [reporte de evaluación](../evaluation/objective10/REPORT.md) para el estado vigente. La descripción anterior conserva la arquitectura y evidencia histórica de objetivos 1–9. El candidato local usa política lexical de privacidad independiente de la gramática de P1, interpretación variable y certificación estructurada del sexo N231 mediante migración 012. P2/P3 mantienen responsabilidad. Sin ingreso remoto ni transporte LLM externo hasta auditoría independiente; no es una política aprobada para datos reales.
+
+## Actualización experimental — objetivo 11
+Ver [OBJETIVO11.md](OBJETIVO11.md). Sólo cambia la frontera local de privacidad previa a P1; P1, P2, P3 y modelo de datos congelados. La política ya no usa una lista de vocabulario clínico. Los resultados de los objetivos anteriores son históricos y no acreditan el control de privacidad nuevo. Sin LLM externo ni despliegue; auditoría independiente pendiente.

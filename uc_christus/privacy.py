@@ -1,79 +1,150 @@
-"""Experimental local lexical privacy gate for synthetic notes only.
-No clinical sentence grammar, no external model, no free-text pass-through.
-Unknown vocabulary remains fail-closed; this is not universal anonymization.
+"""Local, experimental de-identification; no clinical vocabulary allowlist.
+Only explicit bounded identity fields are deleted. Ambiguous prose is blocked.
+Statistical entity recognition is not proof of universal anonymity.
 """
 from dataclasses import dataclass, field
+from functools import lru_cache
 import re
+import unicodedata
 
-VERSION = "privacy-lexical-2.0.0"
+VERSION = "privacy-local-ner-3.0.0"
 MAX_CHARS = 16000
 
-# A conservative lexical policy, independent of clinical sentence grammar.
-# This is a synthetic-only experimental gate, not a general name classifier.
-# Unknown words, identifier-like tokens, ambiguous name fields and obfuscation
-# block the note. Clinical meaning is not evaluated here.
-WORDS = frozenset("""
-a al ante antecedentes actual actuales actualmente actividad adherencia agosto abril
-alimentación ambulatorio año años arterial atorvastatina ayunas baja basal buena
-cada caso clínico clínica clínicos clínicas colesterol con confirmado confirmada
-confirmados consulta control controlada controles conversa creatinina cursa
-dato datos de del desde diabetes diagnosticada diagnosticado diagnóstico diarios
-diciembre el ella él embarazo empagliflozina en enero ensayo ensayos estable
-estimada estimado estudio estudios examen exámenes febrero femenina femenino
-filtrado fin finalizado finalizada física físico función glargina glicemia
-glicosilada glomerular glucosilada hallazgos hábitos hace hasta hemoglobina
-hipertensión hombre horas historial histórico importancia insulina insulinas
-julio junio la las le lesiones linagliptina lista los losartán marzo masculina
-masculino mayo mañana medicamento medicamentos medicación mellitus metformina
-mes meses min mujer negativa negativo niega no noche noviembre nuevos octubre
-oral otros otra otro paciente para participa participado participación participó
-periódicos peso pies por positiva positivo presión previo previa próxima próximo
-que recibe refiere refuerzan regular relevantes renal reciente recientes rutina
-se semanas septiembre sin sobre solo sólo solicita solicitan suspendida
-suspendido síntomas término terminó test tipo toma tratamiento un una usa uso
-utiliza varón velocidad vigente y último última últimos últimas conocida conocido
-durante ausencia presente ausente desconocida desconocido habitual habituales
-consignados incompleta incompleto evaluación fecha edad actualizada documentada
-documentado antecedentes seguimiento crónica crónico leve moderada grave
-insuficiencia renal riesgo laboratorio resultado resultados no confirmada
-confirmado reportada reportado reporta informa informado informada
-""".split())
-ACRONYMS = frozenset(("HbA1c","A1c","DM2","DM1","E11","E10","VFG","eGFR","LDL","NPH","UI","mg","mL","mg/dL","mL/min","dL","ml","dl"))
-TOKEN = re.compile(r"ABC-[0-9]{1,4}(?![A-Za-z0-9-])|[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[0-9]+[A-Za-z]*)?|[0-9]{1,4}(?:[,.][0-9]{1,2})?(?![0-9])|[.,:;/%-]")
 SEGMENT = re.compile(r".+?(?:[.;](?=\s|$)|(?=\r?\n|$))")
 TITLE_PAIR = re.compile(r"\b[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+[ \t]+[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+\b")
-IDENTITY_LABEL = re.compile(r"\b(?:nombre|m[eé]dico|contacto|rut|run|tel[eé]fono|correo|email|fono|celular|direcci[oó]n)\s*:", re.I)
-AMBIGUOUS_PATIENT = re.compile(r"\bpaciente\s*:(?!\s*(?:No|Sin|Test)\b)", re.I)
+IDENTITY_LABEL = re.compile(r"\b(?:nombre(?:s)?|apellido(?:s)?|m[eé]dico|contacto|rut|run|tel[eé]fono|correo|email|fono|celular|direcci[oó]n)\s*:", re.I)
+IDENTITY_SIGNAL = re.compile(r"\b(?:rut|run|tel[eé]fono|celular|fono|email|correo|arroba|apellido(?:s)?|nombre(?:s)?|se llama|dr|dra)\b", re.I)
+LONG_NUMBER = re.compile(r"(?:[0-9][ .,/\t()-]*){7,}")
+UPPER_PAIR = re.compile(r"\b[A-ZÁÉÍÓÚÜÑ]{3,}[ \t]+[A-ZÁÉÍÓÚÜÑ]{3,}\b")
+PERSONAL_MARKER = re.compile(r"[@＠]|(?:\(\s*(?:at|arroba|dot|punto)\s*\))", re.I)
 
-def _lexically_safe(text):
-    if (TITLE_PAIR.search(text) or IDENTITY_LABEL.search(text) or AMBIGUOUS_PATIENT.search(text)
-            or re.search(r"(?:[0-9][ .-]*){7,}", text)
-            or re.search(r"\b(?:paciente|hombre|mujer|varón)\s+(?:abril|mayo|junio|julio)\b",text,re.I)):
-        return False
-    pos = 0
-    previous_numeric = False
-    while pos < len(text):
-        ws = SPACE.match(text, pos)
-        if ws:
-            pos = ws.end()
-            continue
-        token = TOKEN.match(text, pos)
-        if token is None:
-            return False
-        word = token.group()
-        numeric = word[0].isdigit()
-        if numeric and previous_numeric:
-            return False
-        if word[0].isalpha():
-            if (word not in ACRONYMS and not word.startswith("ABC-")
-                    and (word.casefold() not in WORDS or word.isupper())):
-                return False
-        elif not numeric and word == "-":
-            # Hyphenated identity-like tokens are not admitted.
-            return False
-        previous_numeric = numeric
-        pos = token.end()
-    return True
+@lru_cache(maxsize=1)
+def _model():
+    """Load pinned model locally. Never download models or send data at runtime."""
+    try:
+        import spacy
+        import es_core_news_sm
+        if spacy.__version__ != "3.8.21" or es_core_news_sm.__version__ != "3.8.0":
+            raise ValueError()
+        model = es_core_news_sm.load()
+        if not {"ner", "morphologizer", "parser"}.issubset(model.pipe_names):
+            raise ValueError()
+        return model
+    except Exception:
+        raise PrivacyBlocked("local_detector_unavailable") from None
+
+
+def _fold(value):
+    return "".join(ch for ch in unicodedata.normalize("NFD", value.casefold())
+                   if unicodedata.category(ch) != "Mn")
+
+
+@lru_cache(maxsize=1)
+def _given_names():
+    # A public, independently authored name dictionary; use only membership,
+    # never infer/retain gender. Spanish entries provide a second signal
+    # for lowercase and homonymous given names missed by the entity model.
+    try:
+        from importlib.metadata import version
+        from gender_guesser.detector import Detector
+        if version("gender-guesser") != "0.4.0":
+            raise ValueError()
+        dictionary = Detector(case_sensitive=False)
+        index = dictionary.COUNTRIES.index("spain")
+        return frozenset(_fold(name) for name, values in dictionary.names.items()
+                         if any(country[index] != " " for country in values.values()))
+    except Exception:
+        raise PrivacyBlocked("local_detector_unavailable") from None
+
+
+# Calendar syntax, not a clinical vocabulary or whitelist of safe words.
+MONTHS = ("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre").split()
+DATED_MONTH = re.compile(r"\b(?:" + "|".join(MONTHS) + r")\s+(?:de\s+)?[0-9]{4}\b", re.I)
+
+
+def _analyses(text):
+    try:
+        return tuple(_model().pipe((text, text.lower())))
+    except Exception:
+        raise PrivacyBlocked("local_detector_unavailable") from None
+
+
+@lru_cache(maxsize=1)
+def _surnames():
+    # Independent aggregate surname dictionary bundled with names 0.3.0.
+    # An unfamiliar surname makes the explicit contact field unverifiable,
+    # rather than risking deletion of clinical text disguised as a name.
+    try:
+        from importlib.metadata import version
+        from importlib.resources import files
+        if version("names") != "0.3.0":
+            raise ValueError()
+        source = files("names").joinpath("dist.all.last").read_text(encoding="ascii")
+        return frozenset(_fold(line.split()[0]) for line in source.splitlines() if line.strip())
+    except Exception:
+        raise PrivacyBlocked("local_detector_unavailable") from None
+
+
+def _ambiguous_contact(name):
+    words = name.split()
+    return (len(words) < 2 or _fold(words[0]) not in _given_names()
+            or any(_fold(word) not in _surnames() for word in words[1:]))
+
+
+def _verify_text(text):
+    # Independent typed-identifier and character checks on retained prose.
+    if (IDENTITY_LABEL.search(text) or IDENTITY_SIGNAL.search(text)
+            or PERSONAL_MARKER.search(text) or LONG_NUMBER.search(text)
+            or TITLE_PAIR.search(text) or UPPER_PAIR.search(text)):
+        raise PrivacyBlocked("identity_or_ambiguous_text")
+    original, lower = _analyses(text)
+    dated_months = [(m.start(), m.end()) for m in DATED_MONTH.finditer(text)]
+    names = _given_names()
+    for t in original:
+        if t.is_alpha and (_fold(t.text) in names or t.text.casefold() in MONTHS):
+            if t.text.casefold() in MONTHS and any(a <= t.idx < b for a, b in dated_months):
+                continue
+            raise PrivacyBlocked("possible_given_name")
+    lower_by_offset = {t.idx: t for t in lower}
+    # A single capitalized common noun or verb at a clause boundary is not
+    # sufficient evidence of a name. A multiword person or a proper noun
+    # in context is reason to abstain rather than guess deletion boundaries.
+    for doc in (original, lower):
+        for ent in doc.ents:
+            if ent.label_ != "PER":
+                continue
+            t = ent[0]
+            # Alphanumeric measurement labels are not personal names when
+            # followed by a numeric measurement; raw identifier patterns
+            # have already been checked independently.
+            if len(ent) == 1 and not t.is_alpha and 0 < sum(ch.isdigit() for ch in t.text) <= 2 and t.i + 1 < len(doc) and doc[t.i+1].like_num:
+                continue
+            low = lower_by_offset.get(t.idx)
+            if len(ent) != 1 or low is None or low.pos_ == "PROPN":
+                raise PrivacyBlocked("possible_person")
+            if t.pos_ == "PROPN" and low.pos_ not in ("NOUN", "ADJ", "VERB", "AUX"):
+                raise PrivacyBlocked("possible_person")
+            if t.pos_ == "PROPN" and low.pos_ in ("VERB", "AUX") and (t.is_sent_start or low.morph.get("Mood") in (["Sub"], ["Imp"])):
+                raise PrivacyBlocked("ambiguous_statement")
+    # Homonymous lowercase names can escape NER. Adjacent bare nominal
+    # tokens without a separator are ambiguous independently of vocabulary.
+    for left, right in zip(lower, lower[1:]):
+        if (left.is_alpha and right.is_alpha
+                and left.pos_ in ("NOUN", "PROPN") and right.pos_ in ("NOUN", "PROPN")
+                and not text[left.idx:left.idx+len(left)].isupper()
+                and not text[right.idx:right.idx+len(right)].isupper()):
+            raise PrivacyBlocked("ambiguous_nominal_sequence")
+    for sent in original.sents:
+        # An unlabelled sequence of proper names is unsafe even if NER
+        # assigned an organization or location instead of person.
+        toks = [t for t in sent if not t.is_punct and not t.is_space]
+        if len(toks) >= 2 and all(t.is_alpha and t.pos_ == "PROPN" for t in toks):
+            raise PrivacyBlocked("ambiguous_proper_names")
+    # Instructions embedded in data are never executed; reject explicit
+    # imperative forms rather than passing them downstream.
+    for t in lower:
+        if t.dep_ == "ROOT" and t.morph.get("Mood") == ["Imp"] and t.morph.get("Person") == ["2"]:
+            raise PrivacyBlocked("ambiguous_statement")
 
 # Names are not recognizable from arbitrary prose by regex. Only the
 # explicitly delimited contact suffix of the source dialect is removable.
@@ -87,22 +158,13 @@ CONTACT_VALUE = rf"(?:(?:teléfono|telefono|celular|fono)[ \t]*:?[ \t]*{PHONE}|(
 CONTACT_SUFFIX = re.compile(
     rf"Datos de contacto:[ \t]*(?P<name>{NAME}),[ \t]*(?i:{CONTACT_VALUE}(?:,[ \t]*{CONTACT_VALUE})*)\.[ \t\r\n]*\Z"
 )
-# Conservative ambiguity guard for the structured field. This is not a name
-# classifier; it rejects protocol vocabulary and clinical modifiers even in
-# title case. Other source dialects require a separately validated contract.
-CLINICAL_WORD = re.compile(
-    r"\b(?:no|sin|con|usa|uso|utiliza|recibe|toma|tratamiento|insulina|diabetes|diab[eé]tic\w*|"
-    r"embaraz\w*|gestaci[oó]n|renal|insuficiencia|enfermedad|estudio|particip\w*|"
-    r"diagn[oó]stic\w*|edad|paciente|medicaci[oó]n|medicamento\w*|metformina|"
-    r"glargina|nph|hba1c|vfg|glicemia|creatinina|negativ\w*|positiv\w*|"
-    r"actual\w*|previo\w*|suspend\w*|antecedente\w*|refiere|presenta|niega|"
-    r"hipertensi[oó]n|arterial|control|regular|examen\w*|f[ií]sico|hallazgo\w*|"
-    r"colesterol|peso|estable|lesi[oó]n\w*|s[ií]ntoma\w*|presi[oó]n|adherencia|"
-    r"tratad\w*|medic\w*|dosis|alerg\w*|dolor|fiebre|cr[oó]nic\w*|grave)\b",
-    re.IGNORECASE,
-)
+# A bare compact number could be a clinical date or value, not a
+# contact. Only an explicit label or a distinctive identifier format
+# is sufficient to remove it; other long numbers are blocked.
+BARE_RUT = r"(?:[0-9]{1,2}\.[0-9]{3}\.[0-9]{3}|[0-9]{7,8})[ \t]*-[ \t]*[0-9Kk]"
+BARE_PHONE = rf"\+56[ \t.-]*{PHONE}"
 PRIVATE = re.compile(
-    rf"(?:{CONTACT_VALUE}|{EMAIL}|{RUT}|{PHONE})\.(?=\s|$)",
+    rf"(?:{CONTACT_VALUE}|{EMAIL}|{BARE_RUT}|{BARE_PHONE})\.(?=\s|$)",
     re.IGNORECASE,
 )
 SPACE = re.compile(r"[ \t\r\n]+")
@@ -151,6 +213,13 @@ def sanitize(raw: str) -> SafeNote:
     # Reject invisible/control characters except ordinary line/word spacing.
     if any(not (ch.isprintable() or ch in "\t\r\n") for ch in raw):
         raise PrivacyBlocked("unsupported_character")
+    if unicodedata.normalize("NFC", raw) != raw or unicodedata.normalize("NFKC", raw) != raw or any(
+        (ch.isalpha() and "LATIN" not in unicodedata.name(ch, ""))
+        or (ch.isdigit() and ch not in "0123456789")
+        or unicodedata.category(ch) in ("Cf", "Co", "Cs", "Mn", "Me")
+        for ch in raw
+    ):
+        raise PrivacyBlocked("unsupported_character")
     pos = 0
     removed = 0
     chunks: list[str] = []
@@ -165,7 +234,7 @@ def sanitize(raw: str) -> SafeNote:
                 break
         contact = CONTACT_SUFFIX.match(raw, pos)
         if contact:
-            if not ranges or CLINICAL_WORD.search(contact.group("name")):
+            if not ranges or _ambiguous_contact(contact.group("name")):
                 raise PrivacyBlocked("ambiguous_contact")
             removed += 1
             pos = contact.end()
@@ -177,7 +246,7 @@ def sanitize(raw: str) -> SafeNote:
             pos = match.end()
             continue
         match = SEGMENT.match(raw, pos)
-        if match and _lexically_safe(match.group().rstrip()):
+        if match:
             end = pos + len(match.group().rstrip())
             if end <= pos:
                 raise PrivacyBlocked("unrecognized_content")
@@ -201,4 +270,7 @@ def sanitize(raw: str) -> SafeNote:
         raise PrivacyBlocked("unrecognized_content")
     if not ranges:
         raise PrivacyBlocked("no_safe_clinical_content")
-    return SafeNote("".join(chunks), tuple(ranges), removed)
+    safe = SafeNote("".join(chunks), tuple(ranges), removed)
+    _verify_text(safe.text)
+    return safe
+

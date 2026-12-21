@@ -1,0 +1,22 @@
+# Objetivo 11 — desidentificación local verificable
+
+## Decisión y frontera
+Objetivo 10 aprobado parcialmente; hallazgo crítico: admitir palabras de una lista clínica permite nombres homónimos. Se elimina por completo la política lexical WORDS/ACRONYMS y el filtro clínico de nombres. No se modifica P1, P2, P3, migraciones, originales, etiquetas, reglas ni benchmarks históricos. No se habilita red de inferencia ni ingreso remoto; siguen vigentes los guardas de objetivo 10. Sólo notas ficticias en uc_test local. La ausencia de detección estadística no prueba ausencia de PII. Se requiere revisión independiente antes de considerar un cambio de alcance.
+
+## Implementación
+1. Antes de P1: límites, caracteres invisibles, normalización Unicode sin modificar RAW, dígitos no ASCII y caracteres incompatibles. Las formas sospechosas se bloquean, no se normalizan las citas.
+2. Eliminar sólo campos inequívocamente delimitados de contacto, RUT, teléfono o correo. Una cadena larga ambigua sin formato distintivo se bloquea, no se borra como si fuera un teléfono. En el dialecto de origen se valida el nombre de pila y apellidos del bloque de contacto contra diccionarios externos de nombres; nombres no verificables se bloquean. Se evita borrar párrafos completos por una entidad dudosa. No se usan etiquetas, IDs de notas ni listas de vocabulario clínico.
+3. Analizar texto restante localmente con spaCy 3.8.21 y es_core_news_sm 3.8.0, en original y minúsculas. Detectar entidades/personas, secuencias nominales ambiguas, identificadores y nombres de pila (incluidos homónimos; la sintaxis calendárica explícita distingue meses de nombres). Las señales de identidad o incertidumbre bloquean la nota íntegra. Un fallo de modelos/diccionarios/versión bloquea; nunca descarga recursos durante inferencia.
+4. Conservar los rangos literales originales, verificar de nuevo el texto retenido al formar el DTO y mantener manifiesto local y HMAC de ingreso; los motivos del journal son códigos cerrados. Las citas no pueden cruzar una discontinuidad. No introducir textos sensibles en métricas/logs. P3 existente registra bloqueos y admisiones con la nueva versión.
+
+## Dependencias y límites
+requirements-privacy.lock separa dependencias de privacidad de los lockfiles históricos. spaCy MIT, modelo español es_core_news_sm GPL-3.0 (artefacto oficial con SHA256 fijado), gender-guesser 0.4.0 GPLv3 (sólo membresía de nombres registrados para España; no se obtiene ni comunica género), names 0.3.0 MIT (diccionario agregado de apellidos, no padrón de personas ni datos de pacientes). Se instalan como dependencias locales; el modelo y diccionarios no se redistribuyen desde esta repo. Los diccionarios no representan todas las culturas ni todos los nombres chilenos. Errores de NER y polisemia pueden causar fugas o bloqueos; el código no promete anonimización universal. No es autorización para usar datos reales.
+La prueba sintética previa que aceptaba borrar un bloque con «Persona Ficticia» se endurece: si el nombre no es verificable se bloquea, y se conserva el control de eliminación de un campo explícito con nombre verificable. La cohorte oficial y sus etiquetas no cambian. Es preferible perder cobertura a borrar información clínica dudosa.
+
+## Medición y reproducción
+Tras instalar requirements.lock y requirements-privacy.lock con --no-deps y verificar pip check:
+`python -m evaluation.objective11.run --output objective11-results.json`
+Mide intersección de rangos con fragmentos sensibles, pérdida de fragmentos clínicos en notas admitidas y bloqueos innecesarios respecto de anotaciones pre-registradas. Separa explícitamente los identificadores bloqueados de los eliminados. El corpus original fue escrito por los organizadores; un fragmento adversarial proviene del auditor; el resto fue creado por desarrollo y congelado antes del cambio. NO constituye cohorte ciega externa. El auditor puede aportar un JSON con el mismo esquema, IDs únicos y origin external_declared vía --external; el reporte no certifica por sí mismo procedencia.
+Regresión completa: workflow Database checks (CA1–CA7 y pruebas SQL/P1/P2/P3/MCP) y Objective 10 synthetic evaluation (30+12+12 congeladas, controles de privacidad previos y objetivo 11). Se verifica que el diff de runtime sólo incluya privacy.py. Resultados históricos permanecen inmutables.
+
+**Cierre pendiente**: cero fugas detectadas en pruebas independientes, análisis de falsos bloqueos y auditoría independiente sin críticos. No desplegar ni conectar un LLM externo.

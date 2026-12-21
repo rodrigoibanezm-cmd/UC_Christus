@@ -1,5 +1,5 @@
 # Estado vigente — UC Christus
-Corte: 20-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría independiente comunicada por el usuario; objetivo 9 aprobado como evaluación por auditoría independiente; objetivo 10 implementado experimentalmente y evaluado en CI; auditoría independiente pendiente. Sin despliegue ni LLM real.
+Corte: 20-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría independiente comunicada por el usuario; objetivo 9 aprobado como evaluación por auditoría independiente; objetivo 10 aprobado parcialmente para experimentación, con hallazgo crítico en privacidad; objetivo 11 autorizado e implementado como candidato local; CI y auditoría independiente pendientes. Sin despliegue ni LLM real.
 
 ## Objetivos
 | Orden | Objetivo | Estado | Evidencia / criterio de cierre |
@@ -15,13 +15,15 @@ Corte: 20-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría in
 | 8 | Evaluación y entrega | Aprobado con observaciones por auditoría independiente | CA1–CA7, 30/30 clasificaciones, 210/210 criterios, baseline 16/30, 58 llamadas simuladas sin cambio, costo pagado USD 0; [CI 50672387678](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672387678), SHA f6acc8d. README, evaluation/results.json, docs/ENTREGA.md. |
 | 9 | Generalización independiente del corpus original | Aprobado como evaluación; no validación clínica | 30 notas nuevas, 30 bloqueos de privacidad; 12 controles adicionales, 11/12 correctos, un candidato enviado a revisar. Motor congelado 1bc7531. [CI 50674317330](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50674317330), [reporte](evaluation/generalization/REPORT.md). |
 
-| 10 | Privacidad desacoplada y P1 variable | Candidato experimental local; auditoría pendiente | 23/30 principal, 12/12 diagnóstico, 11/12 adicional; 10/10 controles nuevos de privacidad, sin demostrar seguridad universal. [CI 50686035779](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50686035779), [reporte](evaluation/objective10/REPORT.md). |
+| 10 | Privacidad desacoplada y P1 variable | Aprobado parcialmente, no habilitado para LLM ni despliegue | 23/30 principal, 12/12 diagnóstico, 11/12 adicional; 10/10 controles nuevos de privacidad, sin demostrar seguridad universal. [CI 50686035779](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50686035779), [reporte](evaluation/objective10/REPORT.md). |
+
+| 11 | Desidentificación local verificable | En desarrollo; candidato experimental | [Diseño](docs/OBJETIVO11.md), [pre-registro](evaluation/objective11/PROTOCOL.md). Sin cierre hasta auditoría independiente sin críticos. |
 
 ## Decisiones y límites
 Multi-tenant desde ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local automático y CLI autenticada (no panel web), seis médicos ficticios, P3 permanente, MCP stdio de lectura, P4 externo. Login PostgreSQL vinculado y HMAC de RAW inmutable, no equivalen a autenticación web ni custodia clínica real. El runtime sigue siendo credencial de backend confiable. No proveedor LLM real: simulación permitida por enunciado, sin aporte incremental medido. No despliegue, datos reales, correo, EHR ni costo pagado. Benchmark fijo conocido, no validación clínica real. CA1–CA7 aprobados. No ampliar alcance sin autorización.
 
 ## Siguiente objetivo
-Auditoría independiente del objetivo 10, en especial privacidad, metadatos y nuevos casos ciegos. No habilitar LLM real ni desplegar hasta aprobación.
+Objetivo 11: verificar detección y eliminación local independiente de vocabulario clínico, bloqueo conservador, preservación de evidencia, evaluación adversarial independiente y regresión de todas las cohortes congeladas. No habilitar LLM real ni desplegar. El auditor señaló homónimos de vocabulario («abril mayo»); se requiere una cohorte externa adicional y un dictamen independiente.
 
 ## Auditoría del objetivo 2 — seguimiento
 Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido del journal y rollback. Auditoría independiente posterior aprobó avance; observación adicional registrada abajo.

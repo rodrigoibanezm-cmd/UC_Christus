@@ -5,6 +5,8 @@ on:
       - 'uc_christus/**'
       - 'db/**'
       - 'evaluation/objective10/run.py'
+      - 'evaluation/objective11/**'
+      - 'requirements-privacy.lock'
       - '.github/workflows/objective10.yml'
   workflow_dispatch:
 permissions:
@@ -12,7 +14,7 @@ permissions:
 jobs:
   evaluate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     services:
       postgres:
         image: postgres:16
@@ -44,12 +46,17 @@ jobs:
           git diff --exit-code f19167802ec3d9d09c104c5c57907910d683b22a HEAD -- evaluation/generalization/notes.json evaluation/generalization/expected.json evaluation/generalization/PROTOCOL.md
           git diff --exit-code acaeb02a09e64213023f29507e991a0c277e3739 HEAD -- evaluation/generalization/diagnostic_notes.json evaluation/generalization/diagnostic_expected.json evaluation/generalization/DIAGNOSTIC_PROTOCOL.md
           git diff --exit-code 06ec888b353f1ecf856cb3468d6fe1a9afff2eb3 HEAD -- evaluation/objective10/notes.json evaluation/objective10/expected.json evaluation/objective10/privacy_cases.json evaluation/objective10/PROTOCOL.md
+      - name: Verify frozen objective 11 inputs and runtime responsibilities
+        run: |
+          git diff --exit-code 2bf12239a0932581ce5677413f12f8d821d95270 HEAD -- uc_christus ':(exclude)uc_christus/privacy.py' db evaluation/benchmark.py evaluation/generalization/run.py evaluation/objective10/run.py
+          git diff --exit-code 2327fddd9cdea135de12ffcd0cb45987efb5cb4c HEAD -- evaluation/objective11/cases.json evaluation/objective11/PROTOCOL.md
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
       - name: Prepare isolated synthetic database
         run: |
-          python -m pip install --no-deps -r requirements.lock
+          python -m pip install --no-deps -r requirements.lock -r requirements-privacy.lock
+          python -m pip check
           for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration" || exit 1; done
           psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
       - name: Metadata provenance and network restriction
@@ -60,3 +67,9 @@ jobs:
         with:
           name: objective10-results
           path: objective10-results.json
+      - name: Evaluate privacy spans and conservative blocks
+        run: python -m evaluation.objective11.run --output objective11-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objective11-results
+          path: objective11-results.json
