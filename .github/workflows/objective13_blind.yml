@@ -1,0 +1,66 @@
+name: Objective 13 independent blind evaluation
+on:
+  push:
+    paths:
+      - 'evaluation/objective13_blind/run.py'
+      - '.github/workflows/objective13_blind.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: uc_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d uc_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: local_test_only
+      PGDATABASE: uc_test
+      UC_RAW_ANCHOR_KEY: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify frozen cohort, protocol, runtime and historical tests
+        run: |
+          git diff --exit-code 029d03ebb23c959a6d5c30a1ec7f1a18080e891e HEAD -- evaluation/objective13_blind/cases.json evaluation/objective13_blind/PROTOCOL.md
+          printf '%s  %s\n' '975f37e46adb20a708be84762e648cf3ce0c5b7fa417a26e54efeb7c8beb7f19' evaluation/objective13_blind/cases.json | sha256sum -c -
+          git diff --exit-code 61a426d9d34c2ecad90b9583b2e3fd31b85212e6 HEAD -- uc_christus db data/original tests evaluation/benchmark.py evaluation/generalization evaluation/objective10 evaluation/objective11 evaluation/objective12 evaluation/objective13 requirements.lock requirements-privacy.lock requirements-mcp-test.lock
+          git worktree add --detach "$RUNNER_TEMP/est01-frozen" 61a426d9d34c2ecad90b9583b2e3fd31b85212e6
+          test "$(git -C "$RUNNER_TEMP/est01-frozen" rev-parse HEAD)" = 61a426d9d34c2ecad90b9583b2e3fd31b85212e6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Prepare isolated database from frozen commit
+        run: |
+          cd "$RUNNER_TEMP/est01-frozen"
+          python -m pip install --no-deps -r requirements.lock
+          python -m pip check
+          for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration" || exit 1; done
+          psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
+      - name: Run frozen engine on the new independent cohort
+        run: |
+          cd "$RUNNER_TEMP/est01-frozen"
+          PYTHONPATH="$PWD" python "$GITHUB_WORKSPACE/evaluation/objective13_blind/run.py" --cases "$GITHUB_WORKSPACE/evaluation/objective13_blind/cases.json" --output "$GITHUB_WORKSPACE/independent-blind-results.json"
+      - name: Preserve results including failed gates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective13-independent-blind-results
+          path: independent-blind-results.json
+          if-no-files-found: error
