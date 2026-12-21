@@ -19,7 +19,15 @@ def original():
 
 def run(mode, shard, shards, enable_sos=False):
     blind=json.loads((ROOT/"evaluation/objective13_blind/cases.json").read_text())
-    cases=blind[::10] if mode=="smoke" else blind if mode=="blind" else original()
+    version,engine=VERSION,interpret
+    if mode=="focus":
+        from .semantic_v4 import VERSION as focused_version, interpret as focused_engine
+        version,engine=focused_version,focused_engine
+        targets={"EST01-IB-007":"otro_estudio","EST01-IB-032":"renal"}
+        cases=[dict(c,focus=targets[c["id"]]) for c in blind if c["id"] in targets]
+        cases+=json.loads((ROOT/"evaluation/objective14/focus_cases.json").read_text())
+    else:
+        cases=blind[::10] if mode=="smoke" else blind if mode=="blind" else original()
     cases=cases[shard::shards]
     rows=[]
     all_start=monotonic()
@@ -29,7 +37,7 @@ def run(mode, shard, shards, enable_sos=False):
         secrets=case.get("secrets",[])
         row={"id":case["id"],"expected":case["expected_result"],"annotated_secrets":len(secrets)}
         try:
-            result=interpret(note,enable_sos=enable_sos)
+            result=engine(note,enable_sos=enable_sos)
             statuses={d.code:d.status for d in result.outcome.criteria}
             decision_reasons={d.code:d.reason for d in result.outcome.criteria}
             ranges=[(a,b) for f in result.facts.values() for a,b in f.ranges]
@@ -48,7 +56,7 @@ def run(mode, shard, shards, enable_sos=False):
             row.update(result=result.outcome.result,
                 criteria={k:{"expected":case["criteria"][k]["status"],"actual":statuses[k],"reason":decision_reasons[k]}
                           for k in CRITERIA},
-                model_version=VERSION, field_stages=result.reasons, sos=result.sos,
+                model_version=version, field_stages=result.reasons, sos=result.sos,
                 proposed_fields=len(result.proposed),authorized_fields=len(result.authorized),
                 certified_fields=sum(f.fact.state=="accepted" for f in result.facts.values()),
                 proposed_secret_overlaps=overlaps(secret_ranges,proposed_ranges),
@@ -62,11 +70,14 @@ def run(mode, shard, shards, enable_sos=False):
             row.update(result="technical_failure",reason=str(error))
             if hasattr(error,"sos"):
                 row["sos"]=error.sos
+        if "focus" in case:
+            row["focus"]=case["focus"]
+            row["focus_correct"]=row.get("criteria",{}).get(case["focus"],{}).get("actual")==case["criteria"][case["focus"]]["status"]
         row["seconds"]=round(monotonic()-start,1)
         rows.append(row)
         print(json.dumps(row,ensure_ascii=True),flush=True)
     counts=Counter((r["expected"],r["result"]) for r in rows)
-    summary={"model_version":VERSION,"sos_enabled":enable_sos,"mode":mode,"shard":shard,"shards":shards,"n":len(rows),
+    summary={"model_version":version,"sos_enabled":enable_sos,"mode":mode,"shard":shard,"shards":shards,"n":len(rows),
         "correct":sum(r["expected"]==r["result"] for r in rows),
         "criteria_correct":sum(c["expected"]==c["actual"] for r in rows for c in r.get("criteria",{}).values()),
         "criteria_n":7*len(rows),"technical_failures":sum(r["result"]=="technical_failure" for r in rows),
@@ -92,12 +103,15 @@ def run(mode, shard, shards, enable_sos=False):
         "sos_seconds":round(sum(r.get("sos",{}).get("seconds",0) for r in rows),1),
         "seconds":round(monotonic()-all_start,1),"paid_model_api_usd":0,
         "confusion":[{"expected":e,"actual":a,"n":n} for (e,a),n in sorted(counts.items())]}
+    if mode=="focus":
+        summary["focus_n"]=len(rows)
+        summary["focus_correct"]=sum(r["focus_correct"] for r in rows)
     print("SUMMARY "+json.dumps(summary),flush=True)
     return summary,rows
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("--mode",choices=("smoke","blind","original"),default="smoke")
+    p.add_argument("--mode",choices=("smoke","blind","original","focus"),default="smoke")
     p.add_argument("--shard",type=int,default=0)
     p.add_argument("--shards",type=int,default=1)
     p.add_argument("--output",type=Path,required=True)
@@ -109,6 +123,9 @@ if __name__=="__main__":
     a.output.write_text(json.dumps({"summary":summary,"rows":rows},indent=2)+"\n")
     # Any unknown privacy result or false clinical discard prevents a green gate.
     if any(summary[k] for k in ("technical_failures","p1_input_secret_overlaps","projection_leaks","projection_secret_overlaps","false_discards","false_candidates","nonliteral")):
+        raise SystemExit(1)
+    if a.mode=="focus" and (summary["focus_correct"]!=summary["focus_n"] or summary["focus_n"]!=6):
+        print("focused_semantic_gate_failed")
         raise SystemExit(1)
     if a.mode=="smoke" and a.shards==1 and (summary["correct"]<2 or summary["criteria_correct"]<=7 or summary["certified_fields"]==0):
         print("clinical_coverage_gate_failed")

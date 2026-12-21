@@ -1,0 +1,118 @@
+[
+  {
+    "id": "FOCUS-NEW-01",
+    "raw": "Varón de 58 años. Diabetes mellitus tipo 2 documentada desde 2018. HbA1c 8,4%. No recibe insulina. Filtrado glomerular estimado 77 mL/min. Le ofrecieron un cupo de investigación, lo declinó y no se incorporó a ningún ensayo.",
+    "expected_result": "candidato",
+    "criteria": {
+      "edad": {
+        "status": "cumple"
+      },
+      "diagnostico": {
+        "status": "cumple"
+      },
+      "hba1c": {
+        "status": "cumple"
+      },
+      "embarazo": {
+        "status": "no_aplica"
+      },
+      "renal": {
+        "status": "no_cumple"
+      },
+      "insulina": {
+        "status": "no_cumple"
+      },
+      "otro_estudio": {
+        "status": "no_cumple"
+      }
+    },
+    "focus": "otro_estudio"
+  },
+  {
+    "id": "FOCUS-NEW-02",
+    "raw": "Varón de 58 años. Diabetes mellitus tipo 2 documentada desde 2018. HbA1c 8,4%. No recibe insulina. Filtrado glomerular estimado 77 mL/min. Desde agosto está incorporado como participante de un ensayo clínico y continúa en seguimiento del protocolo.",
+    "expected_result": "no_candidato",
+    "criteria": {
+      "edad": {
+        "status": "cumple"
+      },
+      "diagnostico": {
+        "status": "cumple"
+      },
+      "hba1c": {
+        "status": "cumple"
+      },
+      "embarazo": {
+        "status": "no_aplica"
+      },
+      "renal": {
+        "status": "no_cumple"
+      },
+      "insulina": {
+        "status": "no_cumple"
+      },
+      "otro_estudio": {
+        "status": "cumple"
+      }
+    },
+    "focus": "otro_estudio"
+  },
+  {
+    "id": "FOCUS-NEW-03",
+    "raw": "Varón de 58 años. Diabetes mellitus tipo 2 documentada desde 2018. HbA1c 8,4%. No recibe insulina. Creatinina plasmática 1,4 mg/dL; no consta una medición de filtración glomerular. Nunca participó en ensayos clínicos.",
+    "expected_result": "revisar",
+    "criteria": {
+      "edad": {
+        "status": "cumple"
+      },
+      "diagnostico": {
+        "status": "cumple"
+      },
+      "hba1c": {
+        "status": "cumple"
+      },
+      "embarazo": {
+        "status": "no_aplica"
+      },
+      "renal": {
+        "status": "sin_info"
+      },
+      "insulina": {
+        "status": "no_cumple"
+      },
+      "otro_estudio": {
+        "status": "no_cumple"
+      }
+    },
+    "focus": "renal"
+  },
+  {
+    "id": "FOCUS-NEW-04",
+    "raw": "Varón de 58 años. Diabetes mellitus tipo 2 documentada desde 2018. HbA1c 8,4%. No recibe insulina. Creatinina plasmática 1,4 mg/dL; filtración glomerular estimada 42 mL/min. Nunca participó en ensayos clínicos.",
+    "expected_result": "candidato",
+    "criteria": {
+      "edad": {
+        "status": "cumple"
+      },
+      "diagnostico": {
+        "status": "cumple"
+      },
+      "hba1c": {
+        "status": "cumple"
+      },
+      "embarazo": {
+        "status": "no_aplica"
+      },
+      "renal": {
+        "status": "no_cumple"
+      },
+      "insulina": {
+        "status": "no_cumple"
+      },
+      "otro_estudio": {
+        "status": "no_cumple"
+      }
+    },
+    "focus": "renal"
+  }
+]

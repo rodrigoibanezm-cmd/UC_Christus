@@ -5,8 +5,8 @@ on:
       mode:
         description: Synthetic cohort
         type: choice
-        options: [full, smoke, blind, original]
-        default: full
+        options: [focus, full, smoke, blind, original]
+        default: focus
       shard:
         description: Zero-based shard
         type: number
@@ -16,7 +16,7 @@ on:
         type: number
         default: 1
       sos:
-        description: Explicit SOS opt-in (not permitted for full)
+        description: Explicit SOS opt-in (not permitted for full/focus)
         type: boolean
         default: false
 permissions:
@@ -34,7 +34,7 @@ jobs:
       MODE: ${{ matrix.mode == 'single' && inputs.mode || matrix.mode }}
       SHARD: ${{ matrix.mode == 'single' && toJSON(inputs.shard) || toJSON(matrix.shard) }}
       SHARDS: ${{ matrix.mode == 'single' && inputs.shards || matrix.shards }}
-      ENABLE_SOS: ${{ inputs.sos && inputs.mode != 'full' }}
+      ENABLE_SOS: ${{ inputs.sos && inputs.mode != 'full' && inputs.mode != 'focus' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,7 +44,7 @@ jobs:
         run: |
           git diff --exit-code 46fbba49605d99df2bc95a3b7fc8a94d8c26a863 HEAD -- uc_christus db data/original evaluation/objective13_blind requirements.lock requirements-privacy.lock
           echo '975f37e46adb20a708be84762e648cf3ce0c5b7fa417a26e54efeb7c8beb7f19  evaluation/objective13_blind/cases.json' | sha256sum -c -
-          python3 -m unittest evaluation.objective14.test_semantic evaluation.objective14.test_aggregate
+          python3 -m unittest evaluation.objective14.test_semantic evaluation.objective14.test_aggregate evaluation.objective14.test_semantic_v4
       - name: Download pinned public runtime and weights (no clinical data)
         run: |
           set -euo pipefail
