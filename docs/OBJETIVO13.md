@@ -1,6 +1,6 @@
 # Objetivo 13 — privacidad por contrato positivo de extracción
 
-Fecha: 21-12-2026. Estado: **enfoque arquitectónico acordado; checklist aprobado como base; contrato pendiente de validación final de tres controles, implementación no autorizada todavía.** La política experimental del objetivo 11 permanece en el código, con cierre rechazado por el objetivo 12. No habilita LLM externo ni despliegue.
+Fecha: 21-12-2026. Estado: **enfoque arquitectónico acordado; checklist y tres controles aprobados como base; selector opcional sin texto de origen aprobado; dos decisiones finales pendientes, implementación no autorizada todavía.** La política experimental del objetivo 11 permanece en el código, con cierre rechazado por el objetivo 12. No habilita LLM externo ni despliegue.
 
 ## 1. Motivo del cambio
 
@@ -126,4 +126,57 @@ Los tests deberán capturar todas las salidas reales de la aplicación, no sólo
 
 ### 6.4 Decisión pendiente
 
-Las tres reglas anteriores son propuestas verificables para revisión, **no cierre de la auditoría ni contrato congelado**. Antes de autorizar implementación, validar explícitamente el tratamiento de listas completas de medicación, evidencia contextual mínima, estados en conflictos no proyectables, adaptación de P1 y el contrato separado del selector sin texto de origen. Congelar tipos, formas autorizadas, casos de aceptación y denominadores después de esa revisión. No modificar código ni ejecutar inferencia externa durante esta etapa.
+Las tres reglas anteriores fueron propuestas para revisión y posteriormente aprobadas como base (ver sección 7), **no cierre de la auditoría ni contrato congelado**. Antes de autorizar implementación, validar explícitamente el tratamiento de listas completas de medicación, evidencia contextual mínima, estados en conflictos no proyectables, adaptación de P1 y el contrato separado del selector sin texto de origen. Congelar tipos, formas autorizadas, casos de aceptación y denominadores después de esa revisión. No modificar código ni ejecutar inferencia externa durante esta etapa.
+
+## 7. Segunda revisión de diseño comunicada por el usuario — 21-12-2026
+
+Sobre [fb1cc78](https://github.com/rodrigoibanezm-cmd/UC_Christus/commit/fb1cc786f3da0fd816ec10f9478c090b08ad0788): aprobadas las tres reglas de literalidad segura, contexto y frontera técnica como base del contrato. Aprobado el selector opcional sin citas ni texto clínico libre: no llamar si el backend resuelve el hecho o si las opciones no contienen contexto estructurado discriminante. No se atribuye interpretación clínica a una selección entre opciones ya resueltas. La llamada no puede fabricar un hecho, levantar un veto de privacidad, decidir elegibilidad ni resolver una contradicción que el backend no puede verificar. El modo determinista es el predeterminado; el transporte externo continúa bloqueado.
+
+Quedan dos decisiones concretas de diseño. Las siguientes son **propuestas para su aprobación final**, no nuevas funcionalidades ni un contrato implementado.
+
+### 7.1 Evidencia clínica contextual mínima: hecho + prueba literal + contexto tipado
+
+Se conserva la estructura de nueve hechos P1. No se añade una segunda nota, un resumen clínico libre ni un nuevo motor. La evidencia de cada hecho se representa mediante:
+
+| Componente | Contenido autorizado |
+|---|---|
+| Hecho | Campo enumerado, estado existente, valor tipado sólo si accepted, unidad/precisión aplicable. |
+| Prueba literal | Cero o más fragmentos autorizados según el estado. Para un hecho textual accepted, al menos uno que lo sustente. Cada fragmento se conserva exacto, continuo, con referencia estable vinculada al hecho/run/tenant y a su versión. Offsets RAW sólo en el manifiesto local. |
+| Contexto | Sólo calificadores tipados necesarios para certificar: atribución al paciente, polaridad cuando proceda, vigencia actual/histórica o fecha documentada y procedencia texto/metadato. Fecha, polaridad y unidad que ya forman parte del valor no se duplican como campos libres. No se transmite texto contextual adicional. |
+| Motivo | Código de falta de información, conflicto o verificación, de catálogo cerrado; nunca una descripción extraída de RAW. |
+
+El constructor local verifica todos los calificadores contra el RAW completo **antes** de omitir texto. Sólo persiste la evidencia de hechos pertinentes y el significado que puede sostenerse con ella. Los calificadores son resultados del validador, no sustitutos de una cita: si son necesarios para el sentido pero no pueden fundamentarse en los fragmentos seguros y su relación inequívoca, se abstiene. Si se requieren dos fragmentos, se enlazan como citas independientes, no como una frase creada artificialmente. La procedencia de un metadato N231 se identifica como tal y no se inventa una cita.
+
+| Ejemplo sintético | Proyección propuesta |
+|---|---|
+| «Paciente de 58 años; contacto: [identificador ficticio]» | age=58; cita «Paciente de 58 años»; nada del contacto. |
+| «Usaba insulina; actualmente no usa insulina» | insulin_current=false; cita «actualmente no usa insulina» si el sujeto paciente es inequívoco en RAW. No se proyecta uso histórico innecesario para la decisión actual. |
+| «Su madre no usa insulina» | No certificar un hecho del paciente ni proyectar una mención de tercero. |
+| Lista completa de medicamentos del dialecto original, sin insulina | Admitirla como evidencia de no uso sólo si su completitud (en ese dialecto) y la totalidad de sus entradas son verificables localmente; sólo vocabulario y formatos farmacológicos cerrados. Los detalles posológicos inevitables en la cita literal se admiten exclusivamente como soporte, no como hechos nuevos. Si no puede proyectarse la prueba completa y segura, missing; no recortar una lista para aparentar completitud. |
+| Participación en otro estudio | Se puede emitir una cita literal segura que sustente inequívocamente participación y distinción del estudio de EST-01, sin copiar su nombre/ID. Distinción verificada localmente, sin divulgar identificador. Si el fragmento autorizado no permite sustentar ese contexto relevante, missing; un código de contexto no sustituye evidencia indispensable. |
+
+La representación es lógica: reutilizar evidence_fragments, fact_evidence y los motivos/procedencias existentes cuando permitan expresarla; no presuponer una migración, ni copiar el mapa RAW a la DB. El texto proyectado de compatibilidad, si se necesita, se compone únicamente de citas autorizadas con separadores no citables, sin párrafos residuales. P1 certifica el conjunto; P2 consume los mismos nueve hechos. Médico y MCP reciben sólo evidencia autorizada según permisos; journal y logs reciben referencias/códigos, no citas de origen; el selector no recibe ninguna cita.
+
+Pruebas de aceptación a fijar: literalidad y pertenencia de cada cita al hecho/contexto; pares de negación, tercero, temporalidad y lista parcial/completa; rechazo de recortes engañosos y de cualquier fragmento no autorizado; relación exacta entre hecho certificado y cita, incluido metadato sin cita inventada. Si un calificador no puede verificarse, no hay accepted.
+
+### 7.2 Contradicciones cuya evidencia no puede proyectarse: veto del campo
+
+**Se propone conservar los estados P1 existentes y no añadir un estado de elegibilidad ni cambiar P2/P3.** La identificación del conflicto ocurre localmente, sobre RAW completo. Cualquier mención relevante no proyectable que pueda invalidar un hecho se considera antes de autorizar el campo. No se reconstruye el estado a partir únicamente de lo que atravesó el filtro.
+
+| Estado local de evidencia | Estado P1 proyectado | Valor | Evidencia visible |
+|---|---|---|---|
+| Un hecho inequívoco, seguro y sustentado | accepted | Valor tipado | Citas suficientes y seguras (o procedencia estructurada autorizada) |
+| Dos afirmaciones realmente contradictorias, ambas seguras y proyectables | conflicting | null | Citas de ambos lados; nunca sólo la más conveniente |
+| Contradicción detectada o potencialmente relevante, al menos un lado no proyectable con seguridad | missing | null | Sin citas para ese hecho; motivo fijo propuesto `context_conflict_unprojectable` |
+| Dato ausente o no verificable sin conflicto detectado | missing | null | Cita de falta explícita sólo si es literal y segura; en otro caso ninguna; motivo fijo distinto |
+| Fallo de integridad de RAW, manifiesto, frontera o DTO | Bloqueo/error técnico | No emitir hecho clínico basado en el fallo | Evento P3 con código fijo |
+
+La opción missing en el tercer caso preserva la compatibilidad con la restricción vigente de evidencia para conflicting ([P1](P1.md), migración 007), y el motivo diferenciado evita confundir un dato ausente con incertidumbre por contradicción no proyectable. Una plantilla al médico puede indicar «Información contradictoria o no verificable con evidencia segura» y solicitar revisión en la fuente, sin copiar la afirmación insegura ni crear una cita. El motivo es técnico/controlado, no una explicación generada de la nota. Se conservarán referencias de linaje locales para trazabilidad sin exponer valores ni fragmentos vetados. No se pasa este caso al selector.
+
+P2 aplicará su contrato actual: sin_info para el criterio afectado cuando corresponda; revisar si faltan datos y no hay otra causa de descarte independiente, válida y verificada. La contradicción no permite por sí misma un descarte ni una candidatura. Un criterio inaplicable por regla de P2 conserva su semántica. La revisión del médico no altera el resultado computado.
+
+Pruebas: (1) conflicto seguro → conflicting con las dos citas; (2) conflicto parcialmente no proyectable (incluida la afirmación segura de mayor conveniencia) → missing, null, sin citas, motivo fijo, sin fuga y sin llamada al selector; (3) misma nota sin el conflicto → accepted si la prueba sigue siendo suficiente; (4) conflicto con una exclusión independiente válida → P2 respeta R4; (5) fallo de referencia, vínculo o integridad → bloqueo técnico con P3. Medir separadamente falta clínica, conflicto visible, conflicto no proyectable y bloqueos completos, sin cambiar etiquetas.
+
+### 7.3 Cierre propuesto del diseño
+
+Si estas dos decisiones son aprobadas, el alcance del objetivo queda acotado a la proyección local positiva, la interfaz de certificación P1 y el selector opcional sin texto de origen. Congelar conjuntamente los siete criterios/nueve hechos, reglas de secciones 6–7 y casos de aceptación antes de programar. La implementación deberá especificar las formas clínicas autorizadas por campo de acuerdo con estas reglas sin hardcode de notas, reutilizando los módulos existentes y sin cambiar P2/P3, originales ni etiquetas. Cero fugas detectadas, preservación de evidencia, regresión completa, nueva cohorte ciega tras congelar motor y dictamen independiente sin hallazgos críticos continúan como condiciones de cierre. No se afirma anonimización universal. Sin autorización de implementación, LLM externo o despliegue en esta revisión.
