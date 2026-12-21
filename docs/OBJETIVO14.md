@@ -5,7 +5,7 @@ La cohorte declarada independiente del objetivo 13 mostró 15/40 aciertos y 0/10
 
 El usuario autorizó inferencia real en un runner aislado de GitHub Actions, con pesos descargados y notas ficticias. No se autorizaron proveedor externo, datos reales ni despliegue. Este experimento no sustituye el flujo de persistencia ni certifica P1 operativo.
 
-## Diseño experimental
+## Diseño experimental v1 (histórico, sustituido por v2)
 1. Privacidad local: el modelo identifica semánticamente fragmentos identificatorios en RAW dentro de la frontera aislada. El software exige literalidad, enmascara todas las ocurrencias conservando posiciones; incertidumbre o respuesta inválida bloquean.
 2. P1 semántico: el modelo recibe la nota enmascarada y nueve definiciones conceptuales (edad, sexo, tipo y fecha del diagnóstico, HbA1c, VFG, embarazo, uso actual de insulina, participación en otro estudio). Propone hechos tipados y citas exactas o se abstiene. No conoce etiquetas, pacientes, resultados esperados ni reglas de decisión.
 3. Certificación experimental: el software valida tipos mediante el contrato P2 existente, reconstruye citas en RAW, exige correspondencia literal única y ausencia de caracteres enmascarados. Una segunda consulta local comprueba contexto, sustento y seguridad de las propuestas; devuelve sólo booleanos. Un rechazo deja el hecho indeterminado; una respuesta inválida del verificador bloquea. No es una prueba independiente de seguridad: es el mismo modelo en otra consulta.
@@ -19,3 +19,24 @@ Protocolo y comandos: [evaluation/objective14/PROTOCOL.md](../evaluation/objecti
 
 ### Primer intento de ejecución
 [CI 50865988329](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50865988329): congelamiento y cinco pruebas de contrato correctos; descarga del release b10345 terminó HTTP 404. No se ejecutó inferencia. Se corrige únicamente la instalación de llama.cpp mediante compilación de fuente release b6500, sin tocar prompts, datos, evaluación ni P2.
+
+## Auditoría de la primera inferencia real (v1)
+
+[CI 50866182628](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50866182628): entorno, pesos y aislamiento confirmados. 5/5 pruebas de contrato; 1/4 clasificaciones, 7/28 criterios; 2 fallos técnicos; 2 fragmentos sensibles completos residuales de 6 evaluables (12 anotados); 0 fugas finales detectadas y 0 citas no literales entre los dos casos que llegaron a P2; 349 s de evaluación. No infiere seguridad sobre los bloqueados. Dictamen comunicado por el usuario: dirección aceptada, motor no aprobado.
+
+| Caso | Observación comprobada | Consecuencia |
+|---|---|---|
+| EST01-IB-001 | Candidato enviado a revisar; diagnóstico y otro estudio sin información. La fecha exacta está en el límite anual y el contrato P2 sólo representa año/mes. | No atribuir todo el error a interpretación ni falsear precisión de fechas. |
+| EST01-IB-011 | privacy_uncertain pese a que la edad tiene evidencia separable. | El fallo global impide verificar incluso la exclusión independiente. |
+| EST01-IB-021 | privacy_uncertain pese a evidencia clínica separable. | Se pierde evaluación de exclusiones; no tratar fallo como no candidato. |
+| EST01-IB-031 | Revisar correcto, sólo 2/7 criterios; una cita. | Acierto de clasificación no demuestra cobertura; v1 no registra si falló extracción, guardia o tipado. |
+
+### Corrección v2: proyección positiva por concepto
+
+- Dentro de la frontera aislada, el modelo propone fragmentos literales clínicos por concepto, no una lista de todos los identificadores a eliminar. El software sólo admite rangos literales únicos de campos autorizados.
+- Una segunda consulta local coteja esos fragmentos con RAW, por concepto: seguridad, atribución, contexto suficiente y contradicciones. Un rechazo o veredicto ausente elimina ese concepto; no bloquea los demás. Un fallo de transporte o raíz inválida permanece técnico.
+- P1 interpretación sólo recibe los fragmentos autorizados, nunca prosa residual ni los rechazados. Produce estados y valores tipados, sin reescribir citas; el backend reconstruye evidencia desde rangos y valida con el contrato P2. Se registra faltante si un valor no es válido. P2, P3, etiquetas y runtime operativo permanecen congelados.
+- La comprobación semántica la efectúa el mismo modelo en llamadas distintas: no es una garantía independiente de privacidad ni de corrección clínica. La privacidad local necesita leer RAW para seleccionar y revisar; interpretación posterior sólo recibe la proyección. No se usa ningún patrón de vocabulario ni se corrige por caso.
+- Telemetría por concepto: no propuesto, literal inválido, rechazo/ausencia del guardia, interpretación faltante, valor inválido, aceptado o conflictivo. Medición de solapamiento con secretos anotados antes y después del guardia y en evidencia final, cobertura de fragmentos clínicos y razones P2. No persistir notas, valores, citas ni salidas de modelo.
+
+Repetir exclusivamente los mismos cuatro casos con pesos, semilla y P2 congelados; esta es regresión de desarrollo, no prueba ciega. El caso de frontera temporal no se resuelve cambiando artificialmente un hecho; P2 queda fuera de alcance. Cierre pendiente de resultados y auditoría, sin ampliar la cohorte, conectar un proveedor ni integrar el motor.
