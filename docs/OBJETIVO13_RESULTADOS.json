@@ -1,0 +1,488 @@
+{
+  "runtime_revision": "61a426d9d34c2ecad90b9583b2e3fd31b85212e6",
+  "regression_ci": 50815413246,
+  "cohorts_ci": 50815413591,
+  "benchmark": {
+    "deterministic": {
+      "n": 30,
+      "correct": 28,
+      "accuracy": 0.9333333333333333,
+      "confusion": {
+        "candidato": {
+          "candidato": 10,
+          "no_candidato": 0,
+          "revisar": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 12,
+          "revisar": 2
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 0,
+          "revisar": 6
+        }
+      },
+      "candidate_recall": 1,
+      "candidate_false_discards": 0,
+      "errors": [
+        {
+          "nota_id": "NOTA-012",
+          "expected": "no_candidato",
+          "predicted": "revisar"
+        },
+        {
+          "nota_id": "NOTA-026",
+          "expected": "no_candidato",
+          "predicted": "revisar"
+        }
+      ],
+      "criteria_correct": 208,
+      "criteria_total": 210,
+      "criterion_errors": [
+        {
+          "nota_id": "NOTA-012",
+          "criterion": "otro_estudio",
+          "expected": "cumple",
+          "predicted": "sin_info"
+        },
+        {
+          "nota_id": "NOTA-026",
+          "criterion": "otro_estudio",
+          "expected": "cumple",
+          "predicted": "sin_info"
+        }
+      ]
+    },
+    "baseline": {
+      "n": 30,
+      "correct": 16,
+      "accuracy": 0.5333333333333333,
+      "confusion": {
+        "candidato": {
+          "candidato": 10,
+          "no_candidato": 0,
+          "revisar": 0
+        },
+        "no_candidato": {
+          "candidato": 8,
+          "no_candidato": 5,
+          "revisar": 1
+        },
+        "revisar": {
+          "candidato": 5,
+          "no_candidato": 0,
+          "revisar": 1
+        }
+      },
+      "candidate_recall": 1,
+      "candidate_false_discards": 0,
+      "errors": [
+        {
+          "nota_id": "NOTA-005",
+          "expected": "no_candidato",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-009",
+          "expected": "no_candidato",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-014",
+          "expected": "no_candidato",
+          "predicted": "revisar"
+        },
+        {
+          "nota_id": "NOTA-015",
+          "expected": "revisar",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-017",
+          "expected": "revisar",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-019",
+          "expected": "revisar",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-020",
+          "expected": "no_candidato",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-021",
+          "expected": "no_candidato",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-024",
+          "expected": "revisar",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-044",
+          "expected": "no_candidato",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-045",
+          "expected": "revisar",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-047",
+          "expected": "no_candidato",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-059",
+          "expected": "no_candidato",
+          "predicted": "candidato"
+        },
+        {
+          "nota_id": "NOTA-060",
+          "expected": "no_candidato",
+          "predicted": "candidato"
+        }
+      ]
+    },
+    "selector": {
+      "type": "simulated_not_llm",
+      "calls": 0,
+      "changed_results": 0,
+      "paid_cost_usd": 0,
+      "real_llm_tested": false
+    },
+    "acceptance": {
+      "CA1": true,
+      "CA2": true,
+      "CA3": true,
+      "CA4": true,
+      "CA5": true,
+      "CA6": true,
+      "CA7": true
+    },
+    "coverage": {
+      "notes": 60,
+      "contact_notes": 10,
+      "alerts": 20,
+      "physicians": 6,
+      "persisted_cost_events": [
+        [
+          100,
+          60,
+          0,
+          60,
+          "0E-8"
+        ],
+        [
+          101,
+          60,
+          0,
+          60,
+          "0E-8"
+        ]
+      ]
+    }
+  },
+  "cohorts": {
+    "primary": {
+      "n": 30,
+      "correct": 25,
+      "accuracy_all": 0.8333333333333334,
+      "classified": 30,
+      "coverage": 1,
+      "accuracy_classified": 0.8333333333333334,
+      "outcomes": {
+        "candidato": 6,
+        "no_candidato": 9,
+        "revisar": 15,
+        "bloqueado_privacidad": 0,
+        "error_tecnico": 0
+      },
+      "matrix": {
+        "candidato": {
+          "candidato": 6,
+          "no_candidato": 0,
+          "revisar": 4,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 9,
+          "revisar": 1,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 0,
+          "revisar": 10,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        }
+      },
+      "candidate_false_discards": 0,
+      "candidate_total": 10,
+      "candidate_blocked": 0,
+      "candidate_review": 4,
+      "candidate_correct": 6,
+      "alerts": 6,
+      "technical_failures": 0,
+      "contact_checks": 2
+    },
+    "diagnostic": {
+      "n": 12,
+      "correct": 12,
+      "accuracy_all": 1,
+      "classified": 12,
+      "coverage": 1,
+      "accuracy_classified": 1,
+      "outcomes": {
+        "candidato": 4,
+        "no_candidato": 4,
+        "revisar": 4,
+        "bloqueado_privacidad": 0,
+        "error_tecnico": 0
+      },
+      "matrix": {
+        "candidato": {
+          "candidato": 4,
+          "no_candidato": 0,
+          "revisar": 0,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 4,
+          "revisar": 0,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 0,
+          "revisar": 4,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        }
+      },
+      "candidate_false_discards": 0,
+      "candidate_total": 4,
+      "candidate_blocked": 0,
+      "candidate_review": 0,
+      "candidate_correct": 4,
+      "alerts": 4,
+      "technical_failures": 0,
+      "contact_checks": 0
+    },
+    "holdout": {
+      "n": 12,
+      "correct": 12,
+      "accuracy_all": 1,
+      "classified": 12,
+      "coverage": 1,
+      "accuracy_classified": 1,
+      "outcomes": {
+        "candidato": 4,
+        "no_candidato": 4,
+        "revisar": 4,
+        "bloqueado_privacidad": 0,
+        "error_tecnico": 0
+      },
+      "matrix": {
+        "candidato": {
+          "candidato": 4,
+          "no_candidato": 0,
+          "revisar": 0,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        },
+        "no_candidato": {
+          "candidato": 0,
+          "no_candidato": 4,
+          "revisar": 0,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        },
+        "revisar": {
+          "candidato": 0,
+          "no_candidato": 0,
+          "revisar": 4,
+          "bloqueado_privacidad": 0,
+          "error_tecnico": 0
+        }
+      },
+      "candidate_false_discards": 0,
+      "candidate_total": 4,
+      "candidate_blocked": 0,
+      "candidate_review": 0,
+      "candidate_correct": 4,
+      "alerts": 4,
+      "technical_failures": 0,
+      "contact_checks": 1
+    }
+  },
+  "privacy_groups": {
+    "challenge_source": {
+      "cases": 60,
+      "admitted": 60,
+      "blocked": 0,
+      "annotated_sensitive": 20,
+      "annotated_clinical": 60,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 60,
+      "clinical_omitted": 0,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 0,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 0,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 440,
+      "surface_leaks": 0,
+      "technical_failures": 0
+    },
+    "auditor_fragment": {
+      "cases": 1,
+      "admitted": 1,
+      "blocked": 0,
+      "annotated_sensitive": 1,
+      "annotated_clinical": 2,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 2,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 0,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 2,
+      "scope_proxy_full": 2,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 0,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 7,
+      "surface_leaks": 0,
+      "technical_failures": 0
+    },
+    "development": {
+      "cases": 20,
+      "admitted": 18,
+      "blocked": 2,
+      "annotated_sensitive": 15,
+      "annotated_clinical": 50,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 37,
+      "clinical_partial_retained": 1,
+      "clinical_omitted": 8,
+      "blocked_clinical": 4,
+      "sensitive_blocked": 2,
+      "scope_proxy_total": 46,
+      "scope_proxy_full": 37,
+      "scope_proxy_partial": 1,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 4,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 3,
+      "empty_projection": 0,
+      "surfaces_checked": 132,
+      "surface_leaks": 0,
+      "technical_failures": 0
+    },
+    "development_followup": {
+      "cases": 12,
+      "admitted": 12,
+      "blocked": 0,
+      "annotated_sensitive": 12,
+      "annotated_clinical": 13,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 7,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 11,
+      "scope_proxy_full": 7,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 2,
+      "empty_projection": 5,
+      "surfaces_checked": 84,
+      "surface_leaks": 0,
+      "technical_failures": 0
+    },
+    "external_declared": {
+      "cases": 40,
+      "admitted": 36,
+      "blocked": 4,
+      "annotated_sensitive": 30,
+      "annotated_clinical": 63,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 1,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 57,
+      "blocked_clinical": 5,
+      "sensitive_blocked": 4,
+      "scope_proxy_total": 2,
+      "scope_proxy_full": 1,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 1,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 35,
+      "surfaces_checked": 264,
+      "surface_leaks": 0,
+      "technical_failures": 0
+    }
+  },
+  "privacy_total": {
+    "cases": 133,
+    "admitted": 127,
+    "blocked": 6,
+    "annotated_sensitive": 78,
+    "annotated_clinical": 188,
+    "leaked_spans": 0,
+    "literal_failures": 0,
+    "clinical_full_retained": 47,
+    "clinical_partial_retained": 61,
+    "clinical_omitted": 71,
+    "blocked_clinical": 9,
+    "sensitive_blocked": 6,
+    "scope_proxy_total": 61,
+    "scope_proxy_full": 47,
+    "scope_proxy_partial": 1,
+    "scope_proxy_omitted": 9,
+    "scope_proxy_blocked": 4,
+    "unexpected_block": 0,
+    "legacy_required_block_missed": 5,
+    "empty_projection": 40,
+    "surfaces_checked": 927,
+    "surface_leaks": 0,
+    "technical_failures": 0
+  },
+  "scope_proxy_is_not_clinical_relevance": true,
+  "new_blind_cohort_received": false,
+  "independent_audit_pending": true
+}

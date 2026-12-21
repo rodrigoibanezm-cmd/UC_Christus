@@ -4,9 +4,9 @@ Prototipo reproducible para el problema 3 del desafío. Datos y estudio 100 % fi
 
 ## Qué hace
 
-CSV local → privacidad fail-closed → P1 (hechos y citas literales, selector opcional) → P2 (siete criterios versionados) → aviso al médico asignado y decisión humana. P3 registra ingreso, mutaciones, fallos y accesos; MCP permite auditoría externa de sólo lectura. PostgreSQL 16 con RLS y referencias compuestas por tenant. No hay aplicación web desplegada; la interfaz local es CLI y MCP stdio.
+CSV local → proyección positiva local fail-closed → P1 (hechos y citas literales seguros, selector opcional sin texto) → P2 (siete criterios versionados) → aviso al médico asignado y decisión humana. P3 registra ingreso, mutaciones, fallos y accesos; MCP permite auditoría externa de sólo lectura. PostgreSQL 16 con RLS y referencias compuestas por tenant. No hay aplicación web desplegada; la interfaz local es CLI y MCP stdio.
 
-## Resultados del benchmark fijo
+## Resultados históricos del benchmark fijo (objetivo 8)
 
 Fuente: 30 etiquetas oficiales, 10 candidato / 14 no candidato / 6 revisar, y 60 notas sintéticas procesadas antes de abrir las etiquetas. [CI de benchmark 50671566362](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50671566362) y [reporte JSON de CA1–CA7](evaluation/results.json). No es un conjunto ciego: el corpus y las etiquetas ya habían sido auditados; no acredita generalización clínica.
 
@@ -19,7 +19,7 @@ Fuente: 30 etiquetas oficiales, 10 candidato / 14 no candidato / 6 revisar, y 60
 
 La exactitud mide las tres clases, no sólo detección de candidato. El control crítico CA1 mide falsos descartes por separado. El baseline usa palabras clave positivas de exclusión y presencia de DM2/HbA1c; reconoce negaciones explícitas de insulina, pero no interpreta umbrales, temporalidad ni todos los faltantes. No es un comparador optimizado ni un sistema clínico alternativo.
 
-Matriz del baseline (filas: esperado; columnas: candidato, no_candidato, revisar): candidato 10/0/0; no_candidato 8/5/1; revisar 5/0/1. La matriz del asistente es diagonal 10/14/6.
+Matriz del baseline (filas: esperado; columnas: candidato, no_candidato, revisar): candidato 10/0/0; no_candidato 8/5/1; revisar 5/0/1. La matriz histórica del asistente era diagonal 10/14/6.
 
 ### Tres errores observados (baseline)
 
@@ -29,9 +29,9 @@ Matriz del baseline (filas: esperado; columnas: candidato, no_candidato, revisar
 
 No se observaron errores de clasificación ni de criterio del asistente en estas 30 etiquetas; no se inventan tres errores del asistente. Las pruebas adversariales muestran límites: prosa no reconocida se bloquea, hechos contradictorios quedan sin certificación y selección abstencionista produce incertidumbre. Un médico debe verificar la nota original y el protocolo antes de cualquier decisión.
 
-### Aporte del selector y costo
+### Aporte histórico del selector y costo
 
-58 llamadas simuladas en 60 notas; cero cambios de clasificación frente al modo determinista. El simulador no es un LLM real. No hay proveedor contratado ni llamadas externas; costo pagado US$0 total, US$0 por nota (no incluye cómputo local). P3 registra costo cero en modo sin llamadas y costo desconocido cuando no hay medición de proveedor. No se atribuye mejora al modelo. El contrato actual sólo confirma, contradice o se abstiene sobre una interpretación ya resuelta por el backend. Un LLM real podría aumentar revisiones, no mejorar una clasificación correcta en este corpus. El transporte opcional ChatSelector existe, pero su rendimiento, costo y aporte semántico real no están validados. El enunciado admite modelo simulado.
+58 llamadas simuladas en 60 notas; cero cambios de clasificación frente al modo determinista. El simulador no es un LLM real. No hay proveedor contratado ni llamadas externas; costo pagado US$0 total, US$0 por nota (no incluye cómputo local). P3 registra costo cero en modo sin llamadas y costo desconocido cuando no hay medición de proveedor. No se atribuye mejora al modelo. El contrato actual sólo confirma, contradice o se abstiene sobre una interpretación ya resuelta por el backend. Un LLM real podría aumentar revisiones, no mejorar una clasificación correcta en este corpus. El transporte opcional ChatSelector existe en el histórico, pero su rendimiento, costo y aporte semántico real no fueron validados. No está autorizado en el candidato vigente. El enunciado admite modelo simulado.
 
 ## Reproducir desde clon limpio
 
@@ -87,21 +87,21 @@ El médico también puede descartar. La decisión no altera P2. Para MCP:
 
 Ver [contratos MCP](docs/MCP_AUDITOR.md) y [controles de entrega](docs/ENTREGA.md). La CLI es para operador local confiable: no entregar credenciales SQL runtime a usuarios no confiables. La autenticación web y el aislamiento fino frente a SQL arbitrario dentro del tenant no están implementados.
 
-## Aceptación y límites
+## Aceptación y límites (candidato vigente; 61a426d)
 
 | Criterio | Evidencia |
 |---|---|
 | CA1 | 0/10 candidatos descartados erróneamente. |
 | CA2 | Citas verificadas literalmente en las 60 notas, ambos modos. |
-| CA3 | 10/10 bloques de contacto eliminados, verificación de salidas y payloads simulados; RUT probado por regresiones sintéticas. |
+| CA3 | 10/10 notas sensibles del corpus sin datos personales anotados en salidas; cero llamadas al selector; regresiones adversariales conocidas, no garantía universal. |
 | CA4 | NOTA-025: HbA1c sin_info, revisar. |
 | CA5 | NOTA-028: insulina cumple con evidencia literal, no_candidato. |
 | CA6 | 20 avisos, todos <=60 palabras y sin datos de contacto. |
 | CA7 | Este README, métricas y tres errores del baseline; reporte JSON reproducible. |
 
-Privacidad: el control histórico del objetivo 8 usaba gramática positiva; la política experimental vigente del objetivo 11 emplea detección local de entidades e identificadores y bloqueo conservador. No es un detector universal de PII. RAW y manifiestos permanecen locales; etiquetas no entran al runtime. El HMAC persistido de RAW detecta modificación conjunta de nota y manifiesto local si el registro remoto permanece íntegro. No es una firma de custodia clínica ni protege contra administrador de base de datos. Sin EHR, correo, datos reales, servicio pagado ni despliegue público.
+Privacidad: el candidato objetivo 13 implementa proyección positiva tipada y citas estrictamente autorizadas; el detector de entidades del objetivo 11 queda histórico tras las fugas del objetivo 12. No es un detector universal de PII. RAW y manifiestos permanecen locales; etiquetas no entran al runtime. El HMAC persistido de RAW detecta modificación conjunta de nota y manifiesto local si el registro remoto permanece íntegro. No es una firma de custodia clínica ni protege contra administrador de base de datos. Sin EHR, correo, datos reales, servicio pagado ni despliegue público.
 
-Documentación: [requisitos](docs/REQUISITOS.md), [metodología](docs/METODOLOGIA_DISENO.md), [arquitectura](docs/ARQUITECTURA.md), [modelo de datos](docs/MODELO_DATOS.md), [privacidad](docs/PRIVACIDAD.md), [P1](docs/P1.md), [P2](docs/P2.md), [comunicación/P3](docs/COMUNICACION_P3.md), [MCP](docs/MCP_AUDITOR.md), [estado](STATUS.md). [CI integral verde 50672387678](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672387678): CA1–CA7, 20 unitarias, siete pruebas de integración, cuatro scripts SQL y cliente oficial MCP 1.30.0. Auditoría independiente final pendiente.
+Documentación: [requisitos](docs/REQUISITOS.md), [metodología](docs/METODOLOGIA_DISENO.md), [arquitectura](docs/ARQUITECTURA.md), [modelo de datos](docs/MODELO_DATOS.md), [privacidad](docs/PRIVACIDAD.md), [P1](docs/P1.md), [P2](docs/P2.md), [comunicación/P3](docs/COMUNICACION_P3.md), [MCP](docs/MCP_AUDITOR.md), [estado](STATUS.md). [CI integral verde 50815413246](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50815413246): CA1–CA7, 27 unitarias, integración SQL/P1/P2/P3/MCP/entrega. Auditoría independiente y nueva cohorte ciega pendientes.
 
 ## Evaluación adicional de generalización (objetivo 9)
 [Reporte separado](evaluation/generalization/REPORT.md) y [resultados por caso](evaluation/generalization/results.json). Motor congelado: 30 notas nuevas, todas bloqueadas por la gramática de privacidad; 12 controles diagnósticos compatibles, 11/12 correctos. El 100% del benchmark original no demuestra generalización. No se mezclan cohortes ni se modificó el motor. [CI de ejecución](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50674317330).
@@ -129,10 +129,27 @@ La reducción de 11/12 a 10/12 adicional es consecuencia del bloqueo de un nombr
 ## Objetivo 12 — evaluación adversarial ciega declarada: control de privacidad no aprobado
 El detector congelado bdb6e93 fue probado con 40 notas sintéticas entregadas por el usuario, de autoría independiente declarada. [Cohorte y protocolo](evaluation/objective12/PROTOCOL.md), [reporte](docs/OBJETIVO12.md) y [resultados por caso](docs/OBJETIVO12_RESULTADOS.json). La prueba local y el [CI 50723027638](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50723027638) coinciden: **6/30 notas sensibles con fuga íntegra (20%)**, 24/30 contenidas por bloqueo, 0/30 desidentificadas; 8/10 limpias admitidas, 2/10 bloqueos innecesarios; 0/27 fragmentos clínicos anotados perdidos entre admitidos. El CI se mantiene rojo por `privacy_leak`. Los resultados previos son históricos y no compensan este fallo crítico. No se modificaron detector, P1/P2/P3 ni etiquetas. No se autoriza LLM externo, datos reales o despliegue. Reproducir con `python -m evaluation.objective11.run --external evaluation/objective12/cases.json --output objective12-results.json`; el exit code 1 es la reproducción del hallazgo, no un fallo de infraestructura.
 
-## Objetivo 13 — cambio de arquitectura de privacidad acordado (pendiente)
-Ante las seis fugas de la cohorte del objetivo 12, se acuerda pasar de detectar datos prohibidos a extraer localmente sólo la información autorizada por EST-01. [Decisión, checklist de siete criterios/nueve hechos P1 y aceptación propuesta](docs/OBJETIVO13.md). No se ha implementado ni evaluado el cambio; P1/P2/P3 y etiquetas intactos. El cierre requiere regresión completa, cero fugas detectadas en una nueva cohorte independiente y auditoría sin hallazgos críticos. Sin LLM externo ni despliegue.
+## Objetivo 13 — decisión arquitectónica y candidato experimental
+Ante las seis fugas de la cohorte del objetivo 12, se acuerda pasar de detectar datos prohibidos a extraer localmente sólo la información autorizada por EST-01. [Decisión, checklist de siete criterios/nueve hechos P1 y aceptación propuesta](docs/OBJETIVO13.md). Diseño congelado en d76ca62; candidato implementado y evaluado en 61a426d; P2/P3 y etiquetas intactos. El cierre requiere regresión completa, cero fugas detectadas en una nueva cohorte independiente y auditoría sin hallazgos críticos. Sin LLM externo ni despliegue.
 
-## Objetivo 13 — candidato experimental de contrato positivo
-El diseño aprobado y congelado reduce el texto a evidencia pertinente autorizada, con incertidumbre por campo y selector opcional sin citas, sin llamadas en el motor actual. Ver [contrato](docs/OBJETIVO13.md) y [protocolo](evaluation/objective13/PROTOCOL.md). Evaluación local del motor puro sobre el corpus oficial: **28/30**, 208/210 criterios, frente a 30/30 histórico y baseline 16/30. NOTA-012 y NOTA-026: participación en estudio identificado por código no proyectable; otro_estudio sin_info y revisión en lugar de descarte. No se fuerza una cita que pierda sentido ni se ajustan las etiquetas. CA1–CA7 se verifican de extremo a extremo en CI; no se habilita servicio externo ni despliegue. Los resultados históricos no representan esta versión.
+### Resultados vigentes del contrato positivo
+El diseño aprobado y congelado reduce el texto a evidencia pertinente autorizada, con incertidumbre por campo y selector opcional sin citas, sin llamadas en el motor actual. Ver [contrato](docs/OBJETIVO13.md) y [protocolo](evaluation/objective13/PROTOCOL.md). Evaluación CI PostgreSQL 16 sobre el corpus oficial: **28/30**, 208/210 criterios, frente a 30/30 histórico y baseline 16/30. NOTA-012 y NOTA-026: participación en estudio identificado por código no proyectable; otro_estudio sin_info y revisión en lugar de descarte. No se fuerza una cita que pierda sentido ni se ajustan las etiquetas. CA1–CA7 (7/7) verificados de extremo a extremo en CI; no se habilita servicio externo ni despliegue. Los resultados históricos no representan esta versión.
 
 Para regresiones de la versión experimental actual, sobre otra base local `uc_test` después de migraciones y fixtures: `python -m evaluation.objective10.run --output objective10-results.json` y `python -m evaluation.objective13.run --database --output objective13-results.json`. El workflow histórico del objetivo 9 fija 4922f72; las cohortes 9–12 se vuelven a ejecutar con el motor actual en el CI de objetivo 13. No confundir el evaluador de nota completa del objetivo 11 con esta proyección.
+
+
+| Control en candidato 61a426d | Resultado medido |
+|---|---:|
+| Original / criterios / baseline | 28/30 (93,3%) / 208/210 / 16/30 (53,3%) |
+| Candidatos originales descartados | 0/10 |
+| Generalización / diagnóstico / adicional conocidos | 25/30 / 12/12 / 12/12 |
+| Candidatos descartados en cohortes adicionales | 0/18 (4 candidatos enviados a revisar) |
+| Privacidad en casos conocidos | 133 casos; 0/78 fragmentos sensibles con fuga detectada |
+| Citas alteradas / superficies locales con fuga detectada | 0 / 0 de 927 comprobaciones |
+| Bloqueos / proyecciones vacías | 6 / 40 |
+| Indicador léxico de pertinencia auxiliar | 47/61 completos, 1 parcial, 9 omitidos, 4 bloqueados |
+| Llamadas al selector o proveedor / costo pagado | 0 / US$0 por nota |
+
+Tres errores del asistente: NOTA-012 y NOTA-026 (original): exclusión por otro estudio no certificada al omitir su código, ambos enviados a revisar; NOTA-903 (generalización): evidencia renal abreviada no certificada, candidato enviado a revisión. El proxy léxico de pertinencia no equivale a exactitud clínica; las anotaciones de privacidad anteriores no se diseñaron para medir extracción EST-01. En la cohorte objetivo 12 ya conocida, 0/30 fragmentos sensibles con fuga detectada, 35/40 proyecciones vacías; no constituye una nueva evaluación ciega. El usuario médico conserva la decisión y debe revisar la fuente original ante faltantes.
+
+Fuentes: [CI integral](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50815413246), [CI de cohortes](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50815413591), [registro de implementación y límites](docs/OBJETIVO13_IMPLEMENTACION.md), [resultados extraídos de logs](docs/OBJETIVO13_RESULTADOS.json). La seguridad no está validada; cierre pendiente de cohorte nueva ciega y auditoría independiente.
