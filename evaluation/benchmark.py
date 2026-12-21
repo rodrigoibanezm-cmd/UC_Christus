@@ -18,7 +18,7 @@ from uc_christus.p2_service import calculate,publish_est01
 from uc_christus.access import ActorContext
 from uc_christus.communication import deliver,detail,act
 from uc_christus.auditor import AuditContext,query
-from uc_christus.privacy import sanitize,CONTACT_SUFFIX
+from uc_christus.privacy import sanitize
 
 ROOT=Path(__file__).resolve().parents[1]
 CLASSES=("candidato","no_candidato","revisar")
@@ -49,20 +49,15 @@ def baseline(text):
 
 
 class SimulatedSelector:
-    """Independent lexical double, not a real LLM and not ground truth."""
-    model="simulated-lexical-v1"
+    """No-call sentinel: all current options are resolved or indeterminate locally."""
+    model="simulated-no-call-v2"
     def __init__(self):
         self.calls=0
         self.payloads=[]
     def select(self,request):
         self.calls+=1
         self.payloads.append(json.dumps(request,ensure_ascii=False))
-        texts=[e["text"].casefold() for e in request["evidence"]]
-        pos=any("insulina" in t and ("medicamentos:" in t or t=="usa insulina.") for t in texts)
-        neg=any(t in ("no usa insulina.","sin insulina.","insulina suspendida.") or
-                ("medicamentos:" in t and "insulina" not in t) for t in texts)
-        option="O1" if pos and not neg else "O2" if neg and not pos else "O3"
-        return json.dumps({"request_id":request["request_id"],"selected_option_id":option})
+        raise AssertionError("resolved_fact_should_not_request_selector")
 
 
 def metrics(labels,pred):
@@ -115,8 +110,9 @@ def run(output):
                 admission=admit(conn,ctx,NoteInput(n["nota_id"],n["paciente_id"],physician,
                     n["tipo_identificador"],n["sexo_biologico_codigo"],raw,revision),fallback,evidence_store=store)
                 assert admission.status=="privacidad_validada"
-                safe=admission.external_payload()["text"]
-                assert safe==raw.partition("Datos de contacto:")[0].rstrip()
+                safe=admission.safe.text
+                projection=admission.projection_payload()
+                assert all(raw[r.original_start:r.original_end]==safe[r.safe_start:r.safe_end] for r in admission.safe.ranges)
                 before_calls=selector.calls
                 p1=certify(conn,ctx,admission.run_id,raw,sid,store,fallback,selector=model)
                 assert p1.status=="p1_validado"
@@ -146,16 +142,16 @@ def run(output):
                 assert len(dto["criteria"])==7
                 for e in dto["evidence"]:
                     assert e["literal_text"] in raw
-                    assert sanitize(e["literal_text"]).text==e["literal_text"]
+                    assert any(e["literal_text"]==safe[r.safe_start:r.safe_end] for r in admission.safe.ranges)
                 details[mode][n["nota_id"]]={c["criterion_code"]:c["status"] for c in dto["criteria"]}
-                contact=CONTACT_SUFFIX.search(raw)
-                if contact:
+                _, marker, suffix=raw.partition("Datos de contacto:")
+                if marker:
                     if mode=="deterministic":
                         contacts+=1
                     # Full name and all contact values, not just the delimiter.
-                    suffix=contact.group(0)
-                    private=[contact.group("name")]+re.findall(r"[\w.+-]+@[\w.-]+|\+?56[ \d-]{8,}|(?:\d[ .-]?){8,}[0-9Kk]",suffix)
-                    exposed=json.dumps([safe,dto,medical,selector.payloads[before_calls:] if model else []],ensure_ascii=False,default=str)
+                    name,_,identifier=suffix.strip().partition(",")
+                    private=[name,identifier.strip().split(" ",1)[1].rstrip(".")]
+                    exposed=json.dumps([safe,projection,dto,medical,selector.payloads[before_calls:] if model else []],ensure_ascii=False,default=str)
                     assert all(v not in exposed for v in private)
         conn.execute("RESET ROLE")
         # Confirm the actual persisted cost records, not a price estimate.
@@ -165,10 +161,11 @@ def run(output):
             JOIN uc.clinical_notes n USING(tenant_id,note_id)
             WHERE j.event_type='p1_completed' AND n.revision IN (100,101)
             GROUP BY n.revision ORDER BY n.revision""").fetchall()
-    # Only now read ground truth. Baseline uses the same local privacy gate.
+    # Only now read ground truth. Keep historical lexical baseline input for this
+    # fixed synthetic corpus: independent clinical prefix, no contact suffix.
     labels=load("etiquetas.csv")
     assert len(labels)==30 and Counter(l["resultado"] for l in labels)=={"candidato":10,"no_candidato":14,"revisar":6}
-    results["baseline"]={n["nota_id"]:baseline(sanitize(n["texto"]).text) for n in notes}
+    results["baseline"]={n["nota_id"]:baseline(n["texto"].partition("Datos de contacto:")[0].rstrip()) for n in notes}
     report={mode:metrics(labels,pred) for mode,pred in results.items()}
     for mode in details:
         errors=[{"nota_id":l["nota_id"],"criterion":k,"expected":l[k],"predicted":details[mode][l["nota_id"]][k]}

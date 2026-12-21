@@ -24,7 +24,8 @@ def _record(tenant_id, run_id, note_id, raw, safe):
     return {
         "tenant_id": str(tenant_id), "run_id": str(run_id), "note_id": str(note_id),
         "version": VERSION, "original_sha256": _digest(raw),
-        "safe_sha256": _digest(safe.text), "removed_fields": safe.removed_fields,
+        "safe_sha256": _digest(safe.text),
+        "projection_sha256": _digest(json.dumps(safe.projection_payload(),sort_keys=True,separators=(",",":"))),
         "ranges": [asdict(span) for span in safe.ranges],
     }
 

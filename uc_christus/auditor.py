@@ -95,7 +95,8 @@ def _safe_state(data):
 def _safe_choice(data):
     out=_safe_versions(data)
     out={k:v for k,v in out.items() if k in ("request_id","selected_option_id")}
-    if data.get("reason") in ("metadata_conflict","contradiction_or_uncertainty","not_established","model_abstention","semantic_mismatch"):
+    if data.get("reason") in ("metadata_conflict","contradiction_or_uncertainty","not_established","model_abstention","semantic_mismatch",
+                              "context_conflict_unprojectable","context_not_established"):
         out["reason"]=data["reason"]
     if data == {"reason":"structured_sex_code","field":"biological_sex_code"}:
         return dict(data)

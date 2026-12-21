@@ -59,7 +59,7 @@ jobs:
           python-version: '3.13'
       - name: Install pinned PostgreSQL driver
         run: |
-          python -m pip install --no-deps -r requirements.lock -r requirements-privacy.lock
+          python -m pip install --no-deps -r requirements.lock
           python -m pip check
       - name: Unit checks
         run: python -m unittest discover -s tests -p 'test_*.py'
@@ -91,6 +91,7 @@ jobs:
       - name: Offline benchmark and acceptance
         run: python -m evaluation.benchmark --output benchmark-results.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: benchmark-results
           path: benchmark-results.json

@@ -1,6 +1,5 @@
 """Trusted origin orchestration. P1 facts and P3 commit together."""
 from dataclasses import dataclass
-from copy import deepcopy
 import hashlib
 import re
 from time import monotonic
@@ -10,7 +9,7 @@ from psycopg.types.json import Jsonb
 
 from .ingress import Context, _context, _fallback, _lock_run, recover_evidence
 from .privacy import VERSION as PRIVACY_VERSION
-from .p1 import VERSION, PROMPT_VERSION, P1Error, extract, selection_request, validate_selection
+from .p1 import VERSION, PROMPT_VERSION, P1Error, extract
 
 
 @dataclass(frozen=True)
@@ -82,30 +81,8 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
         owned = True
         facts = list(extract(safe, sex))
         model_calls = 0
-        for idx, fact in enumerate(facts):
-            if selector is None or fact.field_code != "insulin_current" or fact.state != "accepted":
-                continue
-            request = selection_request(fact)
-            request_versions = {**versions, "request_id": request["request_id"]}
-            with conn.transaction():
-                _context(conn, ctx)
-                _event(conn,ctx,rid,eid,"llm_requested",request_versions)
-            call_start = monotonic()
-            try:
-                model_calls += 1
-                response = selector.select(deepcopy(request))
-                facts[idx] = validate_selection(fact, request, response)
-            except Exception:
-                with conn.transaction():
-                    _context(conn, ctx)
-                    _event(conn,ctx,rid,eid,"llm_failed",request_versions,"selection_failed",
-                           int((monotonic()-call_start)*1000))
-                raise P1Error("selection_failed") from None
-            with conn.transaction():
-                _context(conn, ctx)
-                _event(conn,ctx,rid,eid,"llm_selected",
-                       {**request_versions, "selected_option_id": facts[idx].audit["selected_option_id"]},
-                       facts[idx].audit.get("reason"),int((monotonic()-call_start)*1000))
+        # The local extractor has resolved or abstained on every field.
+        # No useful model discrimination exists in this version; never invoke it.
         with conn.transaction():
             _context(conn, ctx)
             _lock_run(conn, ctx, rid)

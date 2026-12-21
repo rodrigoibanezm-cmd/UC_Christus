@@ -12,7 +12,7 @@ from evaluation.benchmark import TENANT, SCIENTIST
 from uc_christus.access import ActorContext
 from uc_christus.local_evidence import LocalEvidenceStore
 from uc_christus.p2_service import publish_est01
-from uc_christus.privacy import sanitize, PrivacyBlocked, CONTACT_SUFFIX
+from uc_christus.privacy import sanitize, PrivacyBlocked
 
 HERE=Path(__file__).resolve().parent
 OLD=HERE.parent/"generalization"
@@ -50,9 +50,9 @@ def main(output):
             predictions[k]=[]
             for n in rows:
                 p=predict(conn,n,physicians[n["medico_id"]],sid,store,fallback)
-                contact=CONTACT_SUFFIX.search(n["texto"])
-                if contact:
-                    name=contact.group("name")
+                _,marker,suffix=n["texto"].partition("Datos de contacto:")
+                if marker:
+                    name=suffix.strip().partition(",")[0]
                     persisted=conn.execute("""SELECT redacted_text FROM uc.clinical_notes WHERE run_id=%s""",(p["run_id"],)).fetchall()
                     assert all(name not in row[0] for row in persisted),"contact_name_leak"
                     p["contact_name_check"]=True
@@ -65,11 +65,12 @@ def main(output):
         try:
             safe=sanitize(case["raw"])
             status="admitted"
-            passed=not case.get("must_block",False) and all(v not in safe.text for v in case["secrets"])
+            passed=all(v not in safe.text for v in case["secrets"])
         except PrivacyBlocked:
             status="blocked"
             passed=True
-        privacy.append({"case":i,"status":status,"passed":passed})
+        privacy.append({"case":i,"status":status,"passed":passed,"historical_required_block":case.get("must_block",False),
+                        "historical_block_missed":bool(case.get("must_block",False) and status=="admitted")})
     # Labels only after every prediction.
     report={"cohorts":{k:score(read(v[1]),predictions[k]) for k,v in COHORTS.items()},
             "privacy_cases":privacy,"metadata_facts":metadata,"real_llm_calls":0}

@@ -48,7 +48,7 @@ def predict(conn,n,physician,sid,store,fallback):
         if a.status=="bloqueado_privacidad":
             out["result"]=a.status
         elif a.status=="privacidad_validada":
-            exposed.append(a.external_payload())
+            exposed.append(a.projection_payload())
             stage="p1"
             p1=certify(conn,ctx,a.run_id,raw,sid,store,fallback,selector=None)
             out["p1"]=p1.status

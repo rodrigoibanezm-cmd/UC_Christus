@@ -10,7 +10,7 @@ import psycopg
 
 from uc_christus.ingress import Context, IngressUnavailable, NoteInput, admit, recover_evidence
 from uc_christus.local_evidence import LocalEvidenceStore
-from uc_christus.privacy import PrivacyBlocked
+from uc_christus.privacy import PrivacyBlocked, sanitize
 
 A = UUID("10000000-0000-0000-0000-000000000001")
 B = UUID("10000000-0000-0000-0000-000000000002")
@@ -40,19 +40,20 @@ class IntegrationTests(unittest.TestCase):
                                  row["tipo_identificador"], row["sexo_biologico_codigo"], row["texto"])
                 result = admit(conn, ctx, note, fallback, evidence_store=store)
                 self.assertEqual(result.status, "privacidad_validada")
-                self.assertTrue(result.external_payload()["text"] == row["texto"].partition("Datos de contacto:")[0].rstrip(), "payload mismatch")
+                self.assertEqual(result.projection_payload(),sanitize(row["texto"]).projection_payload())
+                self.assertTrue(all(result.safe.evidence(r.safe_start,r.safe_end)==row["texto"][r.original_start:r.original_end] for r in result.safe.ranges))
                 runs.append(result.run_id)
                 contexts.append(ctx)
                 repeat = admit(conn, ctx, note, fallback, evidence_store=store)
                 self.assertEqual(repeat.status, "solicitud_ya_procesada")
                 with self.assertRaises(PrivacyBlocked):
-                    repeat.external_payload()
+                    repeat.projection_payload()
             ctx = Context(A, ACTOR, uuid4())
             blocked = admit(conn, ctx, NoteInput("NOTA-901", "PAC-901", PHYSICIAN, "7", "1",
-                            "Paciente Persona Ficticia de 55 años."), fallback, evidence_store=store)
+                            "Paciente Persona Ficticia de 55 años.\u200b"), fallback, evidence_store=store)
             self.assertEqual(blocked.status, "bloqueado_privacidad")
             with self.assertRaises(PrivacyBlocked):
-                blocked.external_payload()
+                blocked.projection_payload()
             badmeta = admit(conn, Context(A, ACTOR, uuid4()),
                             NoteInput("persona@example.test", "PAC-902", PHYSICIAN, "7", "1", "Edad 55 años."), fallback, evidence_store=store)
             self.assertEqual(badmeta.status, "bloqueado_privacidad")
@@ -88,7 +89,7 @@ class IntegrationTests(unittest.TestCase):
                 fresh.execute("SET ROLE uc_runtime")
                 for ctx, rid, row in zip(contexts, runs, rows):
                     recovered = recover_evidence(fresh, ctx, rid, row["texto"], LocalEvidenceStore(directory))
-                    self.assertTrue(recovered.text == row["texto"].partition("Datos de contacto:")[0].rstrip(),
+                    self.assertTrue(recovered == sanitize(row["texto"]),
                                     "recovery mismatch")
                 with self.assertRaises(PrivacyBlocked):
                     recover_evidence(fresh, Context(B, ACTOR, contexts[0].request_id), runs[0], rows[0]["texto"], store)
@@ -104,7 +105,7 @@ class IntegrationTests(unittest.TestCase):
             for rid, raw in zip(runs, (row["texto"] for row in rows)):
                 saved = conn.execute("SELECT redacted_text FROM uc.clinical_notes WHERE tenant_id=%s AND run_id=%s",
                                      (A, rid)).fetchone()[0]
-                self.assertTrue(saved == raw.partition("Datos de contacto:")[0].rstrip(), "persisted text mismatch")
+                self.assertTrue(saved == sanitize(raw).text, "persisted text mismatch")
                 events = conn.execute("SELECT event_type FROM uc.execution_journal WHERE tenant_id=%s AND run_id=%s ORDER BY sequence",
                                       (A, rid)).fetchall()
                 self.assertEqual(events, [("recibido",), ("nota_persistida",), ("privacidad_validada",)])

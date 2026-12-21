@@ -63,10 +63,10 @@ class Admission:
     status: str
     safe: SafeNote | None = field(default=None, repr=False)
 
-    def external_payload(self):
+    def projection_payload(self):
         if self.status != "privacidad_validada" or self.safe is None:
             raise PrivacyBlocked("not_admitted")
-        return self.safe.external_payload()
+        return self.safe.projection_payload()
 
 
 def _context(conn, ctx):
@@ -140,10 +140,10 @@ def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path,
     twice; an explicit new request is required for reprocessing. No raw note
     or local offset map enters SQL, errors, logs or the external DTO.
     """
-    # Objective 10 candidate: expanded lexical policy is not approved for
+    # Objective 13 candidate: positive projection is not approved for
     # remote persistence. Only disposable local synthetic PG is permitted.
     if conn.info.dbname != 'uc_test' or conn.info.host not in ('localhost','127.0.0.1','::1','/var/run/postgresql',''):
-        raise IngressUnavailable('objective10_local_test_only')
+        raise IngressUnavailable('objective13_local_test_only')
     run_id = None
     started = monotonic()
     try:
@@ -163,7 +163,7 @@ def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path,
             try:
                 note.validate()
                 safe = sanitize(note.raw)
-                safe.external_payload()
+                safe.projection_payload()
             except PrivacyBlocked as exc:
                 _event(conn, ctx, run_id, "bloqueado_privacidad", exc.reason, int((monotonic()-started)*1000))
                 return Admission(run_id, None, "bloqueado_privacidad")

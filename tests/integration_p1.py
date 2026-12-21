@@ -63,10 +63,10 @@ class IntegrationP1(unittest.TestCase):
                              previous_run=origin,reevaluation_key=key)
             self.assertEqual(second.status,"p1_validado")
             self.assertNotEqual(second.run_id,origin)
-            self.assertEqual(fake.calls,1)
+            self.assertEqual(fake.calls,0)
             self.assertEqual(certify(conn,ctx,origin,raw,STUDY,store,fallback,selector=fake,
                                      previous_run=origin,reevaluation_key=key),second)
-            self.assertEqual(fake.calls,1)
+            self.assertEqual(fake.calls,0)
             with self.assertRaises(P1Error):
                 certify(conn,ctx,origin,raw,STUDY,store,fallback,
                         previous_run=admissions[1][1],reevaluation_key=uuid4())
@@ -76,10 +76,11 @@ class IntegrationP1(unittest.TestCase):
                 certify(conn,ctx,origin,raw+" ",STUDY,store,fallback)
             invalid = FakeSelector("O9")
             badkey = uuid4()
-            with self.assertRaises(P1Error):
-                certify(conn,ctx,origin,raw,STUDY,store,fallback,selector=invalid,
+            third=certify(conn,ctx,origin,raw,STUDY,store,fallback,selector=invalid,
                         previous_run=second.run_id,reevaluation_key=badkey)
-            # Concurrent requests share a single evaluation and one model call.
+            self.assertEqual(third.status,"p1_validado")
+            self.assertEqual(invalid.calls,0)
+            # Concurrent requests share a single evaluation; no model call.
             cctx = Context(A,ACTOR,uuid4())
             craw = "Edad 55 años. No usa insulina."
             ca = admit(conn,cctx,NoteInput("NOTA-990","PAC-990",PHYSICIAN,"7","1",craw),
@@ -95,7 +96,7 @@ class IntegrationP1(unittest.TestCase):
             with ThreadPoolExecutor(max_workers=2) as pool:
                 a,b = list(pool.map(lambda _:worker(),range(2)))
             self.assertEqual(a[0].evaluation_id,b[0].evaluation_id)
-            self.assertEqual(a[1]+b[1],1)
+            self.assertEqual(a[1]+b[1],0)
             # Fail the final semantic journal event after facts and links
             # have been written. The whole P1 transaction must roll back.
             fault_ctx = Context(A,ACTOR,uuid4())
@@ -134,13 +135,13 @@ class IntegrationP1(unittest.TestCase):
             self.assertEqual(conn.execute("SELECT previous_run_id FROM uc.execution_runs WHERE run_id=%s",
                                           (second.run_id,)).fetchone()[0],origin)
             self.assertEqual(conn.execute("SELECT state FROM uc.clinical_facts WHERE evaluation_id=%s AND field_code='insulin_current'",
-                                          (second.evaluation_id,)).fetchone()[0],"missing")
+                                          (second.evaluation_id,)).fetchone()[0],"accepted")
             failed = conn.execute("""SELECT e.evaluation_id,e.pipeline_status,e.result FROM uc.evaluations e
                 JOIN uc.execution_runs r USING(tenant_id,run_id) WHERE r.idempotency_key=%s""",
                 (badkey,)).fetchone()
-            self.assertEqual(failed[1:],("error_tecnico",None))
+            self.assertEqual(failed[1:],("p1_validado",None))
             self.assertEqual(conn.execute("SELECT count(*) FROM uc.clinical_facts WHERE evaluation_id=%s",
-                                          (failed[0],)).fetchone()[0],0)
+                                          (failed[0],)).fetchone()[0],9)
             seq = conn.execute("SELECT sequence FROM uc.execution_journal WHERE run_id=%s ORDER BY sequence",
                                (ca.run_id,)).fetchall()
             self.assertEqual([x[0] for x in seq],list(range(1,len(seq)+1)))
