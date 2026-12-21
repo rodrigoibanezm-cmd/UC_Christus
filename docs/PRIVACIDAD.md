@@ -38,3 +38,6 @@ Migración 011 agrega tag HMAC de RAW persistido e inmutable, clave UC_RAW_ANCHO
 
 ## Objetivo 11 — política vigente experimental
 Ver [OBJETIVO11.md](OBJETIVO11.md). Se sustituye la lista léxica por desidentificación local con detección de identificadores, diccionarios de nombres/apellidos, NER y bloqueo ante señales ambiguas. Las secciones previas son históricas. El alcance sigue limitado a datos ficticios y base local desechable; LLM externo y despliegue bloqueados. No se acredita anonimización universal ni se cierra el hallazgo sin evaluación externa.
+
+## Cambio de diseño acordado — objetivo 13 (no implementado)
+El detector del objetivo 11 no superó la [cohorte adversarial del objetivo 12](OBJETIVO12.md). Se acuerda sustituir el paso de texto depurado general por una proyección de información estrictamente autorizada del estudio, con extracción y verificación local, denegación por defecto y citas mínimas literales. No se pretende detectar todos los datos personales posibles ni restaurar el bloqueo por gramática de nota completa. El [contrato positivo propuesto](OBJETIVO13.md) define el checklist, fronteras, incertidumbre, regresión y cierre. No se ha modificado el runtime; LLM externo y despliegue continúan bloqueados.

@@ -25,6 +25,7 @@ Aplicar la metodología de diseño antes de implementar. AGENTS.md conserva regl
 
 ## 4. Seguridad y privacidad
 - Sólo datos ficticios. Anonimización local antes de cualquier envío externo; bloquear si no se puede garantizar el control previsto. No desplegar originales, etiquetas ni mapas de identidad.
+- Decisión de diseño de privacidad (objetivo 13; implementación pendiente): preferir contrato positivo por estudio, denegar por defecto texto y campos no autorizados, y limitar la proyección a hechos tipados y evidencia mínima literal, contextual y segura. No asumir que ausencia de detección de PII autoriza texto libre. Ver [decisión y checklist](docs/OBJETIVO13.md).
 - Validar entradas, esquemas, unidades, permisos y pertenencia de referencias en servidor. Denegar por defecto. No confiar en texto clínico ni respuestas del modelo como instrucciones.
 - No registrar PII, tokens, notas crudas ni payloads sensibles en logs, errores, telemetría o commits. No exponer secretos al frontend.
 - Evidencia literal intacta y segura; nunca inventar citas ni sustituir texto presentándolo como literal.
