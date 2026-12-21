@@ -1,8 +1,7 @@
-name: Frozen generalization benchmark
+name: Historical objective 9 frozen generalization benchmark
 on:
   push:
     paths:
-      - 'evaluation/generalization/run.py'
       - '.github/workflows/generalization.yml'
   workflow_dispatch:
 permissions:
@@ -36,6 +35,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: 4922f72413d2484656d650db5b485ec6b0686116
       - name: Verify frozen runtime, original corpus and preregistered labels
         run: |
           git diff --exit-code 1bc7531fd9033b95d426b5c9c0ee850fc3f99ac2 HEAD -- uc_christus db data/original requirements.lock requirements-mcp-test.lock evaluation/benchmark.py

@@ -80,6 +80,21 @@ class IntegrationP1(unittest.TestCase):
                         previous_run=second.run_id,reevaluation_key=badkey)
             self.assertEqual(third.status,"p1_validado")
             self.assertEqual(invalid.calls,0)
+            # A relevant unprojectable contradiction must invalidate the whole
+            # fact, with no unilateral evidence and no selector dispatch.
+            xctx=Context(A,ACTOR,uuid4())
+            xraw="Edad 55 años. No usa insulina. Usa insulina, informado por médico: Persona Ficticia."
+            xa=admit(conn,xctx,NoteInput("NOTA-992","PAC-992",PHYSICIAN,"7","1",xraw),fallback,evidence_store=store)
+            self.assertEqual(xa.status,"privacidad_validada")
+            xr=certify(conn,xctx,xa.run_id,xraw,STUDY,store,fallback,selector=fake)
+            self.assertEqual(xr.status,"p1_validado")
+            self.assertEqual(fake.calls,0)
+            conn.execute("RESET ROLE")
+            xfact=conn.execute("""SELECT f.state,f.normalized_value,f.choice_audit,count(x.evidence_id)
+                FROM uc.clinical_facts f LEFT JOIN uc.fact_evidence x USING(tenant_id,evaluation_id,fact_id)
+                WHERE f.evaluation_id=%s AND f.field_code='insulin_current' GROUP BY f.state,f.normalized_value,f.choice_audit""",(xr.evaluation_id,)).fetchone()
+            self.assertEqual(xfact,("missing",None,{"reason":"context_conflict_unprojectable"},0))
+            conn.execute("SET ROLE uc_runtime")
             # Concurrent requests share a single evaluation; no model call.
             cctx = Context(A,ACTOR,uuid4())
             craw = "Edad 55 años. No usa insulina."

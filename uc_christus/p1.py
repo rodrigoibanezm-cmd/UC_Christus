@@ -44,7 +44,9 @@ def validate_selector_request(request):
     try:
         if (type(request) is not dict or set(request)!={"request_id","field","options"}
             or type(request["request_id"]) is not str or str(UUID(request["request_id"],version=4))!=request["request_id"]
-            or request["field"]!="insulin_current"
+            or type(request["field"]) is not str or request["field"]!="insulin_current"
+            or type(request["options"]) is not list or any(type(o) is not dict or set(o)!={"id","meaning"}
+                or any(type(v) is not str for v in o.values()) for o in request["options"])
             or request["options"]!=[{"id":"O1","meaning":"current_use"},{"id":"O2","meaning":"current_non_use"},{"id":"O3","meaning":"indeterminate"}]):
             raise ValueError()
         return json.loads(json.dumps(request))

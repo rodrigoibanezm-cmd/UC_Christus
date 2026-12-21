@@ -106,7 +106,9 @@ class AuditorIntegration(unittest.TestCase):
             summary=query(conn,ctx,"get_quality_summary",{})["data"]
             self.assertEqual(tuple(summary["counts"][k] for k in ("evaluations","classified","candidato","no_candidato","revisar")),expected)
             self.assertIsNone(summary["accuracy"])
-            self.assertGreater(summary["inference_cost"]["unknown_cost_events"],0)
+            self.assertEqual(summary["inference_cost"]["unknown_cost_events"],0)
+            self.assertGreater(summary["inference_cost"]["known_cost_events"],0)
+            self.assertEqual(summary["inference_cost"]["known_cost_usd"],0)
             self.assertEqual(query(conn,ctx,"get_quality_summary",{"from_date":"1900-01-01","to_date":"1900-01-02"})["data"]["counts"]["evaluations"],0)
             for operation,args in (("get_run_trace",{"run_id":str(other_run)}),
                 ("get_evaluation",{"evaluation_id":str(uuid4())}),

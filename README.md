@@ -39,7 +39,7 @@ Requisitos: Linux/POSIX, Python 3.13, PostgreSQL 16 y cliente psql, Git. Usar ex
 
     python3.13 -m venv .venv
     . .venv/bin/activate
-    python -m pip install --no-deps -r requirements.lock -r requirements-privacy.lock
+    python -m pip install --no-deps -r requirements.lock
     docker run --rm -d --name uc-est01-test -p 127.0.0.1:5432:5432 \
       -e POSTGRES_PASSWORD=local_test_only -e POSTGRES_DB=uc_test postgres:16
     export PGHOST=localhost PGPORT=5432 PGUSER=postgres PGPASSWORD=local_test_only PGDATABASE=uc_test
@@ -112,7 +112,7 @@ Documentación: [requisitos](docs/REQUISITOS.md), [metodología](docs/METODOLOGI
 Reproducción adicional, tras migraciones y fixtures en base local desechable: `python -m tests.integration_objective10` y `python -m evaluation.objective10.run --output objective10-results.json`. No modificar etiquetas. Los resultados del objetivo 9 permanecen históricos.
 
 ## Objetivo 11 — reemplazo de la política lexical (candidato experimental)
-[Diseño y límites](docs/OBJETIVO11.md), [protocolo de evaluación](evaluation/objective11/PROTOCOL.md). Reconocimiento local de entidades en español, diccionarios independientes de nombres y apellidos y verificaciones de identificadores; campos ambiguos bloqueados. Preserva rangos literales y HMAC. P1/P2/P3 y etiquetas congeladas. Instalar requirements-privacy.lock y ejecutar `python -m evaluation.objective11.run --output objective11-results.json`. El control no prueba anonimización universal. Ambos CI verdes: [regresión integral](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50714867721) y [cohortes/privacidad](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50714867734). Validación independiente pendiente; no se habilita LLM externo ni despliegue.
+[Diseño y límites](docs/OBJETIVO11.md), [protocolo de evaluación](evaluation/objective11/PROTOCOL.md). Reconocimiento local de entidades en español, diccionarios independientes de nombres y apellidos y verificaciones de identificadores; campos ambiguos bloqueados. Preserva rangos literales y HMAC. P1/P2/P3 y etiquetas congeladas. En el commit histórico bdb6e93, instalar requirements-privacy.lock y ejecutar `python -m evaluation.objective11.run --output objective11-results.json`. El control no prueba anonimización universal. Ambos CI verdes: [regresión integral](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50714867721) y [cohortes/privacidad](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50714867734). Validación independiente pendiente; no se habilita LLM externo ni despliegue.
 
 ### Resultados del objetivo 11
 | Control | Resultado |
@@ -134,3 +134,5 @@ Ante las seis fugas de la cohorte del objetivo 12, se acuerda pasar de detectar 
 
 ## Objetivo 13 — candidato experimental de contrato positivo
 El diseño aprobado y congelado reduce el texto a evidencia pertinente autorizada, con incertidumbre por campo y selector opcional sin citas, sin llamadas en el motor actual. Ver [contrato](docs/OBJETIVO13.md) y [protocolo](evaluation/objective13/PROTOCOL.md). Evaluación local del motor puro sobre el corpus oficial: **28/30**, 208/210 criterios, frente a 30/30 histórico y baseline 16/30. NOTA-012 y NOTA-026: participación en estudio identificado por código no proyectable; otro_estudio sin_info y revisión en lugar de descarte. No se fuerza una cita que pierda sentido ni se ajustan las etiquetas. CA1–CA7 se verifican de extremo a extremo en CI; no se habilita servicio externo ni despliegue. Los resultados históricos no representan esta versión.
+
+Para regresiones de la versión experimental actual, sobre otra base local `uc_test` después de migraciones y fixtures: `python -m evaluation.objective10.run --output objective10-results.json` y `python -m evaluation.objective13.run --database --output objective13-results.json`. El workflow histórico del objetivo 9 fija 4922f72; las cohortes 9–12 se vuelven a ejecutar con el motor actual en el CI de objetivo 13. No confundir el evaluador de nota completa del objetivo 11 con esta proyección.
