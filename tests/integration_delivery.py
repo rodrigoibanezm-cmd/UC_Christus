@@ -36,7 +36,7 @@ class DeliveryControls(unittest.TestCase):
             self.assertEqual(recover_evidence(conn,ctx,rid,raw,store).text,safe)
             # Rewrite RAW and manifest consistently, keeping sanitized text
             # identical. Independent immutable DB HMAC must still reject.
-            altered=raw.partition("Datos de contacto:")[0]+"Datos de contacto: Persona Ficticia, correo: prueba@example.test."
+            altered=raw.partition("Datos de contacto:")[0]+"Datos de contacto: Clara Pérez, correo: prueba@example.test."
             self.assertEqual(sanitize(altered).text,safe)
             next(Path(tmp).glob("*.json")).unlink()
             store.save(A,rid,nid,altered,sanitize(altered))

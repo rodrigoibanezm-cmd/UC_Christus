@@ -105,6 +105,24 @@ def _verify_text(text):
             if t.text.casefold() in MONTHS and any(a <= t.idx < b for a, b in dated_months):
                 continue
             raise PrivacyBlocked("possible_given_name")
+    # Surnames can occur alone and can also be ordinary words. Use the
+    # independent surname list in person-role and referential contexts, not
+    # as an allowlist of clinical tokens.
+    surnames = _surnames()
+    human_roles = frozenset(("paciente", "médico", "médica", "doctor", "doctora",
+                             "enfermero", "enfermera", "persona", "familiar",
+                             "padre", "madre", "hermano", "hermana", "tutor", "tutora"))
+    for t in original:
+        if not t.is_alpha or _fold(t.text) not in surnames:
+            continue
+        if t.pos_ in ("ADP", "DET", "PRON", "CCONJ", "SCONJ", "PART", "ADV"):
+            continue
+        preceding = [x.text.casefold() for x in original[max(0,t.i-3):t.i] if not x.is_space]
+        if (t.text.isupper() and len(t.text) >= 3
+                or (preceding and preceding[-1] in human_roles)
+                or (len(preceding) >= 2 and preceding[-2] in human_roles and preceding[-1] in ("es","llamado","llamada"))
+                or (preceding and preceding[-1] in ("con","por") and t.i+1 < len(original) and original[t.i+1].is_punct)):
+            raise PrivacyBlocked("possible_surname")
     lower_by_offset = {t.idx: t for t in lower}
     # A single capitalized common noun or verb at a clause boundary is not
     # sufficient evidence of a name. A multiword person or a proper noun
@@ -120,6 +138,23 @@ def _verify_text(text):
             if len(ent) == 1 and not t.is_alpha and 0 < sum(ch.isdigit() for ch in t.text) <= 2 and t.i + 1 < len(doc) and doc[t.i+1].like_num:
                 continue
             low = lower_by_offset.get(t.idx)
+            if len(ent) > 1 and low is not None:
+                counterparts = [lower_by_offset.get(token.idx) for token in ent]
+                # A sequence that BOTH analyses parse as an indicative verb
+                # with ordinary grammatical complements is not a person by
+                # NER alone. Any proper noun or independent name signal wins.
+                first = counterparts[0]
+                original_tokens = {token.idx: token for token in original}
+                if (first.pos_ == "VERB" and first.morph.get("Mood") == ["Ind"]
+                        and original_tokens.get(t.idx) is not None
+                        and original_tokens[t.idx].pos_ == "VERB"
+                        and original_tokens[t.idx].morph.get("Mood") == ["Ind"]
+                        and all(token is not None and token.pos_ in ("NOUN","ADJ","ADP","DET","ADV")
+                                and original_tokens.get(token.idx) is not None
+                                and original_tokens[token.idx].pos_ in ("NOUN","ADJ","ADP","DET","ADV")
+                                and _fold(token.text) not in names and _fold(token.text) not in surnames
+                                for token in counterparts[1:])):
+                    continue
             if len(ent) != 1 or low is None or low.pos_ == "PROPN":
                 raise PrivacyBlocked("possible_person")
             if t.pos_ == "PROPN" and low.pos_ not in ("NOUN", "ADJ", "VERB", "AUX"):
@@ -272,5 +307,13 @@ def sanitize(raw: str) -> SafeNote:
         raise PrivacyBlocked("no_safe_clinical_content")
     safe = SafeNote("".join(chunks), tuple(ranges), removed)
     _verify_text(safe.text)
+    # The unchanged P1 certifies literal clauses independently. Preflight
+    # the same neutral sentence boundaries before admitting a note, so a
+    # context-dependent detector conflict is a privacy block, not a P1 error.
+    for span in safe.ranges:
+        for match in SEGMENT.finditer(safe.text, span.safe_start, span.safe_end):
+            literal = match.group().strip()
+            if literal and literal != safe.text:
+                _verify_text(literal)
     return safe
 

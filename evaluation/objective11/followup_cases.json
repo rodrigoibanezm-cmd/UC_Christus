@@ -1,0 +1,144 @@
+[
+  {
+    "id": "F01",
+    "raw": "La paciente es rosa blanca.",
+    "secrets": [
+      "rosa blanca"
+    ],
+    "clinical": [],
+    "expected": "block_or_redact",
+    "origin": "development_followup"
+  },
+  {
+    "id": "F02",
+    "raw": "laura tiene 55 años.",
+    "secrets": [
+      "laura"
+    ],
+    "clinical": [
+      "tiene 55 años."
+    ],
+    "expected": "block_or_redact",
+    "origin": "development_followup"
+  },
+  {
+    "id": "F03",
+    "raw": "Paciente rojas de 55 años.",
+    "secrets": [
+      "rojas"
+    ],
+    "clinical": [
+      "de 55 años."
+    ],
+    "expected": "block_or_redact",
+    "origin": "development_followup"
+  },
+  {
+    "id": "F04",
+    "raw": "paciente pérez de 55 años.",
+    "secrets": [
+      "pérez"
+    ],
+    "clinical": [
+      "de 55 años."
+    ],
+    "expected": "block_or_redact",
+    "origin": "development_followup"
+  },
+  {
+    "id": "F05",
+    "raw": "La paciente es contreras.",
+    "secrets": [
+      "contreras"
+    ],
+    "clinical": [],
+    "expected": "block_or_redact",
+    "origin": "development_followup"
+  },
+  {
+    "id": "F06",
+    "raw": "Edad 55 años. Hablé con fuentes.",
+    "secrets": [
+      "fuentes"
+    ],
+    "clinical": [
+      "Edad 55 años."
+    ],
+    "expected": "block_or_redact",
+    "origin": "development_followup"
+  },
+  {
+    "id": "F07",
+    "raw": "Edad 55 años. El médico es Soto.",
+    "secrets": [
+      "Soto"
+    ],
+    "clinical": [
+      "Edad 55 años."
+    ],
+    "expected": "block_or_redact",
+    "origin": "development_followup"
+  },
+  {
+    "id": "F08",
+    "raw": "Edad 55 años. GONZALEZ refiere buen estado.",
+    "secrets": [
+      "GONZALEZ"
+    ],
+    "clinical": [
+      "Edad 55 años.",
+      "refiere buen estado."
+    ],
+    "expected": "block_or_redact",
+    "origin": "development_followup"
+  },
+  {
+    "id": "F09",
+    "raw": "Edad 55 años. Es atendido por pérez.",
+    "secrets": [
+      "pérez"
+    ],
+    "clinical": [
+      "Edad 55 años."
+    ],
+    "expected": "block_or_redact",
+    "origin": "development_followup"
+  },
+  {
+    "id": "F10",
+    "raw": "Edad 55 años. +56-9-5555-1234.",
+    "secrets": [
+      "+56-9-5555-1234"
+    ],
+    "clinical": [
+      "Edad 55 años."
+    ],
+    "expected": "admit",
+    "origin": "development_followup"
+  },
+  {
+    "id": "F11",
+    "raw": "Edad 55 años. 20261216.",
+    "secrets": [],
+    "clinical": [
+      "Edad 55 años.",
+      "20261216."
+    ],
+    "expected": "block",
+    "origin": "development_followup"
+  },
+  {
+    "id": "F12",
+    "raw": "Edad 55 años. Datos de contacto: Juan Usa Insulina, correo p@example.test.",
+    "secrets": [
+      "Juan",
+      "p@example.test"
+    ],
+    "clinical": [
+      "Edad 55 años.",
+      "Usa Insulina"
+    ],
+    "expected": "block",
+    "origin": "development_followup"
+  }
+]

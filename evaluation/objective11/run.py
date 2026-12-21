@@ -85,6 +85,7 @@ def summarize(rows):
 
 def main(output, external=None):
     cases = [*original_cases(), *json.loads((HERE / "cases.json").read_text(encoding="utf-8"))]
+    cases.extend(json.loads((HERE / "followup_cases.json").read_text(encoding="utf-8")))
     if external is not None:
         cohort = json.loads(external.read_text(encoding="utf-8"))
         # Origin is a declaration, not proof of independence. External reviewer
