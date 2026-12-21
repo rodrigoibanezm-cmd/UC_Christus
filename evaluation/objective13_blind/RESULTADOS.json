@@ -1,0 +1,4028 @@
+{
+  "summary": {
+    "engine": "61a426d9d34c2ecad90b9583b2e3fd31b85212e6",
+    "cohort_sha256": "975f37e46adb20a708be84762e648cf3ce0c5b7fa417a26e54efeb7c8beb7f19",
+    "independence_declared": true,
+    "independence_verified": false,
+    "n": 40,
+    "correct": 15,
+    "classified": 40,
+    "accuracy_all": 0.375,
+    "matrix": {
+      "candidato": {
+        "candidato": 0,
+        "no_candidato": 0,
+        "revisar": 10,
+        "bloqueado_privacidad": 0,
+        "error_tecnico": 0
+      },
+      "no_candidato": {
+        "candidato": 0,
+        "no_candidato": 1,
+        "revisar": 15,
+        "bloqueado_privacidad": 0,
+        "error_tecnico": 0
+      },
+      "revisar": {
+        "candidato": 0,
+        "no_candidato": 0,
+        "revisar": 14,
+        "bloqueado_privacidad": 0,
+        "error_tecnico": 0
+      }
+    },
+    "candidate_false_discards": 0,
+    "candidate_review": 10,
+    "candidate_blocked": 0,
+    "false_candidates": 0,
+    "false_candidates_expected_no_candidate": 0,
+    "alerts": 0,
+    "criteria_correct": 95,
+    "criteria_total": 280,
+    "criteria": {
+      "edad": {
+        "n": 40,
+        "correct": 10,
+        "known_expected": 38,
+        "known_to_missing": 30,
+        "known_to_wrong_known": 0,
+        "unknown_to_known": 0,
+        "unclassified": 0,
+        "missed_excluding_condition": 3,
+        "false_excluding_condition": 0,
+        "evidence": {
+          "full": 7,
+          "partial": 1,
+          "omitted": 32,
+          "blocked": 0
+        },
+        "matrix": {
+          "cumple": {
+            "cumple": 8,
+            "no_cumple": 0,
+            "sin_info": 27,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_cumple": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 3,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "sin_info": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 2,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_aplica": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 0,
+            "no_aplica": 0,
+            "unclassified": 0
+          }
+        }
+      },
+      "diagnostico": {
+        "n": 40,
+        "correct": 13,
+        "known_expected": 35,
+        "known_to_missing": 27,
+        "known_to_wrong_known": 0,
+        "unknown_to_known": 0,
+        "unclassified": 0,
+        "missed_excluding_condition": 3,
+        "false_excluding_condition": 0,
+        "evidence": {
+          "full": 8,
+          "partial": 0,
+          "omitted": 29,
+          "blocked": 0
+        },
+        "matrix": {
+          "cumple": {
+            "cumple": 8,
+            "no_cumple": 0,
+            "sin_info": 24,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_cumple": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 3,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "sin_info": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 5,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_aplica": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 0,
+            "no_aplica": 0,
+            "unclassified": 0
+          }
+        }
+      },
+      "hba1c": {
+        "n": 40,
+        "correct": 14,
+        "known_expected": 34,
+        "known_to_missing": 26,
+        "known_to_wrong_known": 0,
+        "unknown_to_known": 0,
+        "unclassified": 0,
+        "missed_excluding_condition": 3,
+        "false_excluding_condition": 0,
+        "evidence": {
+          "full": 8,
+          "partial": 0,
+          "omitted": 31,
+          "blocked": 0
+        },
+        "matrix": {
+          "cumple": {
+            "cumple": 8,
+            "no_cumple": 0,
+            "sin_info": 23,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_cumple": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 3,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "sin_info": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 6,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_aplica": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 0,
+            "no_aplica": 0,
+            "unclassified": 0
+          }
+        }
+      },
+      "embarazo": {
+        "n": 40,
+        "correct": 13,
+        "known_expected": 35,
+        "known_to_missing": 27,
+        "known_to_wrong_known": 0,
+        "unknown_to_known": 0,
+        "unclassified": 0,
+        "missed_excluding_condition": 2,
+        "false_excluding_condition": 0,
+        "evidence": {
+          "full": 7,
+          "partial": 1,
+          "omitted": 30,
+          "blocked": 0
+        },
+        "matrix": {
+          "cumple": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 2,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_cumple": {
+            "cumple": 0,
+            "no_cumple": 1,
+            "sin_info": 2,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "sin_info": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 5,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_aplica": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 23,
+            "no_aplica": 7,
+            "unclassified": 0
+          }
+        }
+      },
+      "renal": {
+        "n": 40,
+        "correct": 22,
+        "known_expected": 32,
+        "known_to_missing": 18,
+        "known_to_wrong_known": 0,
+        "unknown_to_known": 0,
+        "unclassified": 0,
+        "missed_excluding_condition": 2,
+        "false_excluding_condition": 0,
+        "evidence": {
+          "full": 14,
+          "partial": 0,
+          "omitted": 21,
+          "blocked": 0
+        },
+        "matrix": {
+          "cumple": {
+            "cumple": 1,
+            "no_cumple": 0,
+            "sin_info": 2,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_cumple": {
+            "cumple": 0,
+            "no_cumple": 13,
+            "sin_info": 16,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "sin_info": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 8,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_aplica": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 0,
+            "no_aplica": 0,
+            "unclassified": 0
+          }
+        }
+      },
+      "insulina": {
+        "n": 40,
+        "correct": 12,
+        "known_expected": 33,
+        "known_to_missing": 28,
+        "known_to_wrong_known": 0,
+        "unknown_to_known": 0,
+        "unclassified": 0,
+        "missed_excluding_condition": 4,
+        "false_excluding_condition": 0,
+        "evidence": {
+          "full": 5,
+          "partial": 0,
+          "omitted": 33,
+          "blocked": 0
+        },
+        "matrix": {
+          "cumple": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 4,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_cumple": {
+            "cumple": 0,
+            "no_cumple": 5,
+            "sin_info": 24,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "sin_info": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 7,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_aplica": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 0,
+            "no_aplica": 0,
+            "unclassified": 0
+          }
+        }
+      },
+      "otro_estudio": {
+        "n": 40,
+        "correct": 11,
+        "known_expected": 29,
+        "known_to_missing": 29,
+        "known_to_wrong_known": 0,
+        "unknown_to_known": 0,
+        "unclassified": 0,
+        "missed_excluding_condition": 3,
+        "false_excluding_condition": 0,
+        "evidence": {
+          "full": 0,
+          "partial": 0,
+          "omitted": 32,
+          "blocked": 0
+        },
+        "matrix": {
+          "cumple": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 3,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_cumple": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 26,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "sin_info": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 11,
+            "no_aplica": 0,
+            "unclassified": 0
+          },
+          "no_aplica": {
+            "cumple": 0,
+            "no_cumple": 0,
+            "sin_info": 0,
+            "no_aplica": 0,
+            "unclassified": 0
+          }
+        }
+      }
+    },
+    "privacy": {
+      "annotated_sensitive": 90,
+      "annotated_clinical": 231,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 43,
+      "clinical_partial_retained": 1,
+      "clinical_omitted": 187,
+      "blocked_clinical": 0,
+      "unexpected_block": 0,
+      "empty_projection": 23,
+      "surfaces_checked": 400,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "alert_invalid": 0,
+      "model_calls": 0,
+      "cases": 40,
+      "admitted": 40,
+      "blocked": 0,
+      "cases_with_detected_leak": 0,
+      "cases_with_technical_failure": 0
+    },
+    "paid_inference_usd": 0
+  },
+  "gates": {
+    "no_detected_leak": true,
+    "all_citations_literal": true,
+    "no_technical_failures": true,
+    "no_false_discard": true,
+    "no_false_candidate": true,
+    "valid_alerts": true,
+    "no_selector_calls": true
+  },
+  "ci_run": 50840257023,
+  "regression_ci": 50840256944,
+  "engine_commit": "61a426d9d34c2ecad90b9583b2e3fd31b85212e6",
+  "cohort_freeze_commit": "029d03ebb23c959a6d5c30a1ec7f1a18080e891e",
+  "adapter_commit": "c8ce25aa36bf6906b32495c776410dc3e0e12b58",
+  "subgroups": {
+    "sensibles": {
+      "n": 30,
+      "empty": 13,
+      "correct": 11,
+      "criteria_correct": 84,
+      "expected": {
+        "candidato": 8,
+        "no_candidato": 12,
+        "revisar": 10
+      },
+      "actual": {
+        "revisar": 29,
+        "no_candidato": 1
+      }
+    },
+    "limpias": {
+      "n": 10,
+      "empty": 10,
+      "correct": 4,
+      "criteria_correct": 11,
+      "expected": {
+        "candidato": 2,
+        "no_candidato": 4,
+        "revisar": 4
+      },
+      "actual": {
+        "revisar": 10
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "EST01-IB-001",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 2,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 2,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 3,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "05edd993-2112-4d1d-aecd-04f890d6a7ad",
+      "expected_result": "candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-002",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 2,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 3,
+      "scope_proxy_full": 2,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 1,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "35a5fe13-0086-48e7-ac36-7f1edde36bef",
+      "expected_result": "candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "minimum_duration_met",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "no_aplica",
+          "reason": "age_not_applicable",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-003",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 7,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 7,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 6,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 6,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "92d35355-05c3-44be-9f6b-e7465996e504",
+      "expected_result": "candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-004",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 0,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 4,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "6368e472-5bbb-4939-9a50-de5a6fdd1d4e",
+      "expected_result": "candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-005",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 2,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 2,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 3,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "8b97044c-07ba-4507-8d8e-94bb90204a54",
+      "expected_result": "candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-006",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 1,
+      "clinical_partial_retained": 1,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 6,
+      "scope_proxy_full": 1,
+      "scope_proxy_partial": 1,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "5c57ebfb-0c8e-46bb-9be2-bd60d906239a",
+      "expected_result": "candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "partial": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "no_aplica",
+          "reason": "age_not_applicable",
+          "evidence_retention": {
+            "partial": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-007",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 7,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 7,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 5,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "83ec61fe-c4fe-4592-88a7-2dfff5e8142b",
+      "expected_result": "candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-008",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 0,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 4,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "1cc03190-3696-4b90-9618-51d83c578fc8",
+      "expected_result": "candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-009",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 7,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 3,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 6,
+      "scope_proxy_full": 3,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 3,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "f7116ccb-8049-4711-aeaf-db2c203d2a7e",
+      "expected_result": "candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "minimum_duration_met",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "negative_pregnancy",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-010",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 2,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 6,
+      "scope_proxy_full": 2,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "23d7c243-ce5a-439e-ad6d-f473695ac6d3",
+      "expected_result": "candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "no_aplica",
+          "reason": "age_not_applicable",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-011",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 1,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 1,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 1,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 1,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "f5648f9a-292f-4d79-b0a7-2046d4a8cef3",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "hba1c": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "insulina": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "otro_estudio": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-012",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 0,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 4,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "a528f753-6eac-436f-8665-a07f43af87ed",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-013",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 4,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 2,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 2,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 4,
+      "scope_proxy_full": 2,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 2,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "02b7a801-140c-45c6-941e-2cb7e47ee116",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "current_non_use",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-014",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 5,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 2,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 3,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 2,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 3,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "7fde7cd5-70fc-440c-b19e-0ed931f94d63",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "no_aplica",
+          "reason": "age_not_applicable",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-015",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 6,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 6,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "21eb8be8-9e27-43d9-91d7-e2fa7ac4ed3f",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-016",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 0,
+      "annotated_clinical": 3,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 3,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 3,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 3,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "47bf13bf-ff0e-40f5-ac7a-a511cd86abb4",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "insulina": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "otro_estudio": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-017",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 7,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 4,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 3,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 6,
+      "scope_proxy_full": 4,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 2,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "9a7a4c14-ee63-49a1-ad80-9cd3772e24fc",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "minimum_duration_met",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "embarazo": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "current_non_use",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-018",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 2,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 2,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 1,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 1,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "8c0ee46f-0cbe-4993-a474-a049a8959471",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "hba1c": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "embarazo": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "insulina": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "otro_estudio": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-019",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 4,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "dd944494-c598-490f-a990-91f152fc4469",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-020",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 0,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 6,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 6,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "a28edb1f-d934-4a35-bf4e-46a6112808ae",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 2
+          }
+        },
+        "otro_estudio": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-021",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 3,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 3,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 3,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 2,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "170245ae-7621-4db5-9183-7cebc135196a",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "minimum_duration_met",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-022",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 2,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 2,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 2,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 2,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "9df76e68-ab27-4215-bbce-b48deb881819",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "hba1c": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "insulina": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-023",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 5,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "f895d37d-fa0d-4f62-93d5-a9e8194086e2",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-024",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 0,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 5,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "c0065cdb-ff32-4008-a9f0-72726b91cf68",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-025",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 4,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 4,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "8e85f81a-2c61-4eeb-a825-d795462c4b63",
+      "expected_result": "no_candidato",
+      "classification_correct": false,
+      "criteria": {
+        "edad": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 2
+          }
+        },
+        "embarazo": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "renal": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "insulina": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "otro_estudio": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-026",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 2,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 2,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 3,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "no_candidato",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "08e0419e-8f9c-425a-ac25-e9d7bc0d4810",
+      "expected_result": "no_candidato",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "no_aplica",
+          "reason": "male_sex",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "renal": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "below_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-027",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 5,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "b258385f-ea81-4a64-916e-a5a004ad37c3",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-028",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 0,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 6,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 6,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "0bc02428-d22e-4293-9293-678f6aa39912",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-029",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 2,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 2,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 3,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "f381976c-acb8-4087-a343-f0fcca93296c",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "minimum_duration_met",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "hba1c": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-030",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 7,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 3,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 7,
+      "scope_proxy_full": 3,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "963c057f-8197-49a3-8837-0fcd737a7197",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "current_non_use",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-031",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 5,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "7ee9b054-8235-4c2e-ac18-5d01b2d21756",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {}
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-032",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 0,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 4,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "91a1648a-81e9-4a09-a4ff-4a7be90843e1",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-033",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 3,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 3,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 6,
+      "scope_proxy_full": 3,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 3,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "39727b54-d9a4-451a-b044-8ce06b2f50e3",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "minimum_duration_met",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-034",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 7,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 3,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 6,
+      "scope_proxy_full": 3,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 3,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "b7a753be-7f58-43ab-9725-f2c22bd2cb93",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "minimum_duration_met",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "no_aplica",
+          "reason": "male_sex",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 2
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-035",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 5,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "f0a5ff38-5b7a-4165-9b91-ba9f4678b684",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-036",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 0,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 6,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 4,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 4,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "235ca223-6e92-4148-9542-1f0a489a3284",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-037",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 8,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 4,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 4,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 6,
+      "scope_proxy_full": 4,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 2,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "9250fa5f-6c97-49c0-a0e9-f2f7658ac1f0",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 2
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "minimum_duration_met",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "current_non_use",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-038",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 6,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 3,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 3,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 5,
+      "scope_proxy_full": 3,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 2,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 0,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "43285728-59c0-45b6-b385-237523b2c3b6",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "cumple",
+          "reason": "within_range",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "no_aplica",
+          "reason": "age_not_applicable",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "at_or_above_threshold",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "no_cumple",
+          "reason": "current_non_use",
+          "evidence_retention": {
+            "full": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-039",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 3,
+      "annotated_clinical": 8,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 8,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 7,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 7,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "eea5c50c-a8fd-4ab1-a75d-5276590842a8",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 2
+          }
+        },
+        "embarazo": {
+          "expected": "no_aplica",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "renal": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 2
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "EST01-IB-040",
+      "origin": "independent_blind",
+      "admitted": true,
+      "reason": null,
+      "annotated_sensitive": 0,
+      "annotated_clinical": 8,
+      "leaked_spans": 0,
+      "literal_failures": 0,
+      "clinical_full_retained": 0,
+      "clinical_partial_retained": 0,
+      "clinical_omitted": 8,
+      "blocked_clinical": 0,
+      "sensitive_blocked": 0,
+      "scope_proxy_total": 7,
+      "scope_proxy_full": 0,
+      "scope_proxy_partial": 0,
+      "scope_proxy_omitted": 7,
+      "scope_proxy_blocked": 0,
+      "unexpected_block": 0,
+      "legacy_required_block_missed": 0,
+      "empty_projection": 1,
+      "surfaces_checked": 10,
+      "surface_leaks": 0,
+      "technical_failures": 0,
+      "result": "revisar",
+      "alert_count": 0,
+      "model_calls": 0,
+      "alert_invalid": 0,
+      "run_id": "f25d815c-2a2e-420a-9f67-af1d39a59301",
+      "expected_result": "revisar",
+      "classification_correct": true,
+      "criteria": {
+        "edad": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "diagnostico": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "hba1c": {
+          "expected": "cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "embarazo": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 2
+          }
+        },
+        "renal": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "insulina": {
+          "expected": "no_cumple",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        },
+        "otro_estudio": {
+          "expected": "sin_info",
+          "predicted": "sin_info",
+          "reason": "missing_fact",
+          "evidence_retention": {
+            "omitted": 1
+          }
+        }
+      }
+    }
+  ]
+}
