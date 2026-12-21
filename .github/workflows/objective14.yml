@@ -44,21 +44,12 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/local-model/bin"
           cd "$RUNNER_TEMP/local-model"
-          # Select the exact release asset and verify its published digest.
-          curl --fail --silent --show-error --retry 3 \
-            https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b10345 > release.json
-          python3 - <<'PY'
-          import json
-          r=json.load(open('release.json'))
-          a=next(x for x in r['assets'] if x['name']=='llama-b10345-bin-ubuntu-x64.tar.gz')
-          assert a['digest'].startswith('sha256:')
-          open('runtime.url','w').write(a['browser_download_url'])
-          open('runtime.sha','w').write(a['digest'][7:]+'  runtime.tar.gz\n')
-          PY
-          curl --fail --silent --show-error --location --retry 3 --max-time 300 \
-            "$(cat runtime.url)" -o runtime.tar.gz
-          sha256sum -c runtime.sha
-          tar -xzf runtime.tar.gz -C bin
+          # Build from a fixed source release; do not depend on retained binary assets.
+          git clone --depth 1 --branch b6500 https://github.com/ggml-org/llama.cpp.git source
+          git -C source rev-parse HEAD
+          cmake -S source -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON
+          cmake --build build --target llama-server -j 4
+          cp -a build/bin/. bin/
           curl --fail --silent --show-error --location --retry 3 --max-time 600 \
             https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf -o model.gguf
           echo '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5  model.gguf' | sha256sum -c -

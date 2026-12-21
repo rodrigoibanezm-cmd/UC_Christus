@@ -16,3 +16,6 @@ No se ajustarán patrones a casos: los errores se clasifican por concepto y resp
 
 ## Prueba
 Protocolo y comandos: [evaluation/objective14/PROTOCOL.md](../evaluation/objective14/PROTOCOL.md). Primero prueba de transporte/inferencia real y guardas; después evaluación de las cohortes congeladas, revisión de errores y nueva cohorte verdaderamente ciega antes de integrar. La ausencia de fugas en una muestra no garantiza privacidad universal; el modelo tampoco es árbitro de elegibilidad.
+
+### Primer intento de ejecución
+[CI 50865988329](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50865988329): congelamiento y cinco pruebas de contrato correctos; descarga del release b10345 terminó HTTP 404. No se ejecutó inferencia. Se corrige únicamente la instalación de llama.cpp mediante compilación de fuente release b6500, sin tocar prompts, datos, evaluación ni P2.
