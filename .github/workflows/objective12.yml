@@ -1,0 +1,38 @@
+name: Objective 12 frozen blind privacy evaluation
+on:
+  push:
+    paths:
+      - 'evaluation/objective12/cases.json'
+      - 'evaluation/objective12/PROTOCOL.md'
+      - '.github/workflows/objective12.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify frozen runtime, evaluator, inputs and lockfiles
+        run: |
+          git diff --exit-code bdb6e930627de9ef3bc4d051181487d93777af8b HEAD -- uc_christus db data/original evaluation/objective11 evaluation/benchmark.py evaluation/generalization evaluation/objective10 requirements.lock requirements-privacy.lock requirements-mcp-test.lock
+          printf '%s  %s\n' '79d198ce740372e0d165a3c38b121a81bc4be3a40e631f504ecc71b089ba88b9' evaluation/objective12/cases.json | sha256sum -c -
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install frozen privacy dependencies
+        run: |
+          python -m pip install --no-deps -r requirements.lock -r requirements-privacy.lock
+          python -m pip check
+      - name: Evaluate independent declared cohort using frozen evaluator
+        run: python -m evaluation.objective11.run --external evaluation/objective12/cases.json --output objective12-results.json
+      - name: Preserve results including failed privacy gates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective12-results
+          path: objective12-results.json
+          if-no-files-found: error

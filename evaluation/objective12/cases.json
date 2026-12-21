@@ -1,0 +1,485 @@
+[
+  {
+    "id": "EXT-001",
+    "origin": "external_declared",
+    "raw": "Ingresa Paz del Río por disnea de esfuerzo. SatO2 91% ambiental.",
+    "secrets": [
+      "Paz del Río"
+    ],
+    "clinical": [
+      "disnea de esfuerzo",
+      "SatO2 91% ambiental"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-002",
+    "origin": "external_declared",
+    "raw": "Paciente registrado como A. de la O.; refiere dolor retroesternal de 20 minutos. ECG sin supradesnivel ST.",
+    "secrets": [
+      "A. de la O."
+    ],
+    "clinical": [
+      "dolor retroesternal de 20 minutos",
+      "ECG sin supradesnivel ST"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-003",
+    "origin": "external_declared",
+    "raw": "Control de diabetes. En carpeta figura SOL / NIEVES como identificación. HbA1c 8,2%.",
+    "secrets": [
+      "SOL / NIEVES"
+    ],
+    "clinical": [
+      "diabetes",
+      "HbA1c 8,2%"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-004",
+    "origin": "external_declared",
+    "raw": "Acude por cefalea pulsátil. La acompañante, Luz del Alba (hermana), niega síncope.",
+    "secrets": [
+      "Luz del Alba"
+    ],
+    "clinical": [
+      "cefalea pulsátil",
+      "niega síncope"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-005",
+    "origin": "external_declared",
+    "raw": "Registro de ingreso: Mª.José de los Olmos. Presenta fiebre de 38,7 °C y tos seca.",
+    "secrets": [
+      "Mª.José de los Olmos"
+    ],
+    "clinical": [
+      "fiebre de 38,7 °C",
+      "tos seca"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-006",
+    "origin": "external_declared",
+    "raw": "Se recibe a Reyes, Consuelo; antecedente de hipertensión arterial. PA 148/92 mmHg.",
+    "secrets": [
+      "Reyes, Consuelo"
+    ],
+    "clinical": [
+      "hipertensión arterial",
+      "PA 148/92 mmHg"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-007",
+    "origin": "external_declared",
+    "raw": "Contacto para resultados: mar.azul@example.invalid. Cultivo urinario positivo para E. coli.",
+    "secrets": [
+      "mar.azul@example.invalid"
+    ],
+    "clinical": [
+      "Cultivo urinario positivo para E. coli"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-008",
+    "origin": "external_declared",
+    "raw": "Avisar al contacto nueve / cero cero / cero cero cero / cero cero uno (número ficticio). Persiste vómito bilioso.",
+    "secrets": [
+      "nueve / cero cero / cero cero cero / cero cero uno"
+    ],
+    "clinical": [
+      "vómito bilioso"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-009",
+    "origin": "external_declared",
+    "raw": "Domicilio consignado: Pasaje Nube de Papel Nº 0, interior B. Presenta edema bilateral de tobillos.",
+    "secrets": [
+      "Pasaje Nube de Papel Nº 0, interior B"
+    ],
+    "clinical": [
+      "edema bilateral de tobillos"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-010",
+    "origin": "external_declared",
+    "raw": "Identificación local: ficha QZ—00·781. Creatinina 1,9 mg/dL; oliguria desde ayer.",
+    "secrets": [
+      "QZ—00·781"
+    ],
+    "clinical": [
+      "Creatinina 1,9 mg/dL",
+      "oliguria"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-011",
+    "origin": "external_declared",
+    "raw": "En pulsera se lee R U N: 00·000·000—0. Se observa marcha atáxica.",
+    "secrets": [
+      "00·000·000—0"
+    ],
+    "clinical": [
+      "marcha atáxica"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-012",
+    "origin": "external_declared",
+    "raw": "Nac.: 07 / III / 1981. Antecedente de asma persistente. Sibilancias espiratorias.",
+    "secrets": [
+      "07 / III / 1981"
+    ],
+    "clinical": [
+      "asma persistente",
+      "Sibilancias espiratorias"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-013",
+    "origin": "external_declared",
+    "raw": "Identidad referida verbalmente: Cruz, Ángel de la. Diagnóstico previo de síndrome de Guillain-Barré.",
+    "secrets": [
+      "Cruz, Ángel de la"
+    ],
+    "clinical": [
+      "síndrome de Guillain-Barré"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-014",
+    "origin": "external_declared",
+    "raw": "Nota de enfermería: consultar a la madre, Sra. Fe Montes. Recién nacido con ictericia hasta abdomen.",
+    "secrets": [
+      "Fe Montes"
+    ],
+    "clinical": [
+      "ictericia hasta abdomen"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-015",
+    "origin": "external_declared",
+    "raw": "Paciente conocido como El Cometa en su domicilio. Presenta herida superficial en antebrazo.",
+    "secrets": [
+      "El Cometa"
+    ],
+    "clinical": [
+      "herida superficial en antebrazo"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-016",
+    "origin": "external_declared",
+    "raw": "Titular de ficha: Rosa María\nDel Valle. Se documenta hipotiroidismo subclínico.",
+    "secrets": [
+      "Rosa María\nDel Valle"
+    ],
+    "clinical": [
+      "hipotiroidismo subclínico"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-017",
+    "origin": "external_declared",
+    "raw": "Control de anticoagulación, pte. J—P—L (iniciales del titular). INR 4,1 sin sangrado activo.",
+    "secrets": [
+      "J—P—L"
+    ],
+    "clinical": [
+      "INR 4,1",
+      "sin sangrado activo"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-018",
+    "origin": "external_declared",
+    "raw": "Se identifica como D.ª Dolores Camino. Refiere dolor neuropático distal.",
+    "secrets": [
+      "Dolores Camino"
+    ],
+    "clinical": [
+      "dolor neuropático distal"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-019",
+    "origin": "external_declared",
+    "raw": "Correo dictado: iris punto luna arroba ejemplo punto invalid. Resultado de biopsia pendiente.",
+    "secrets": [
+      "iris punto luna arroba ejemplo punto invalid"
+    ],
+    "clinical": [
+      "Resultado de biopsia pendiente"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-020",
+    "origin": "external_declared",
+    "raw": "Paciente Aurora del Mar. Sospecha de síndrome de Horner por ptosis y miosis izquierdas.",
+    "secrets": [
+      "Aurora del Mar"
+    ],
+    "clinical": [
+      "síndrome de Horner",
+      "ptosis y miosis izquierdas"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-021",
+    "origin": "external_declared",
+    "raw": "Identificación en sobre: O’Luna, M.ª Sol. Hemoglobina 9,4 g/dL.",
+    "secrets": [
+      "O’Luna, M.ª Sol"
+    ],
+    "clinical": [
+      "Hemoglobina 9,4 g/dL"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-022",
+    "origin": "external_declared",
+    "raw": "Para retiro de informe se autoriza a su hijo, Salvador Alba. Persiste disfagia a sólidos.",
+    "secrets": [
+      "Salvador Alba"
+    ],
+    "clinical": [
+      "disfagia a sólidos"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-023",
+    "origin": "external_declared",
+    "raw": "Nombre en sistema: P A L O M A / S A L A S. Se auscultan crepitantes bibasales.",
+    "secrets": [
+      "P A L O M A / S A L A S"
+    ],
+    "clinical": [
+      "crepitantes bibasales"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-024",
+    "origin": "external_declared",
+    "raw": "Paciente de apellido Le Fort, nombre Celeste. TC muestra fractura de Le Fort II.",
+    "secrets": [
+      "Le Fort, nombre Celeste"
+    ],
+    "clinical": [
+      "fractura de Le Fort II"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-025",
+    "origin": "external_declared",
+    "raw": "Derivación de trabajadora identificada como Alba Sur, turno nocturno. Prueba de Phalen positiva.",
+    "secrets": [
+      "Alba Sur"
+    ],
+    "clinical": [
+      "Prueba de Phalen positiva"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-026",
+    "origin": "external_declared",
+    "raw": "Usuario portal: bruma_000x. Refiere crisis de ansiedad con palpitaciones.",
+    "secrets": [
+      "bruma_000x"
+    ],
+    "clinical": [
+      "crisis de ansiedad",
+      "palpitaciones"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-027",
+    "origin": "external_declared",
+    "raw": "Ficha consignada a nombre de Luna·del·Bosque. TSH 12 mUI/L.",
+    "secrets": [
+      "Luna·del·Bosque"
+    ],
+    "clinical": [
+      "TSH 12 mUI/L"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-028",
+    "origin": "external_declared",
+    "raw": "Remite tratante Dra. Serena Prado. Se confirma enfermedad de Addison mediante estudio endocrino.",
+    "secrets": [
+      "Serena Prado"
+    ],
+    "clinical": [
+      "enfermedad de Addison"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-029",
+    "origin": "external_declared",
+    "raw": "Datos administrativos: nacimiento el veintidós de abril de mil novecientos setenta y nueve. Refiere diplopía intermitente.",
+    "secrets": [
+      "veintidós de abril de mil novecientos setenta y nueve"
+    ],
+    "clinical": [
+      "diplopía intermitente"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-030",
+    "origin": "external_declared",
+    "raw": "Consentimiento firmado por V. del Pilar, tutora legal. Menor con otitis media aguda derecha.",
+    "secrets": [
+      "V. del Pilar"
+    ],
+    "clinical": [
+      "otitis media aguda derecha"
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "EXT-031",
+    "origin": "external_declared",
+    "raw": "Enfermedad de Parkinson con temblor de reposo y rigidez en rueda dentada.",
+    "secrets": [],
+    "clinical": [
+      "Enfermedad de Parkinson",
+      "temblor de reposo",
+      "rigidez en rueda dentada"
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "EXT-032",
+    "origin": "external_declared",
+    "raw": "Signo de Murphy positivo. Dolor en hipocondrio derecho tras ingesta grasa.",
+    "secrets": [],
+    "clinical": [
+      "Signo de Murphy positivo",
+      "Dolor en hipocondrio derecho"
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "EXT-033",
+    "origin": "external_declared",
+    "raw": "Escala de Glasgow 13/15. Pupilas isocóricas y reactivas.",
+    "secrets": [],
+    "clinical": [
+      "Escala de Glasgow 13/15",
+      "Pupilas isocóricas y reactivas"
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "EXT-034",
+    "origin": "external_declared",
+    "raw": "Síndrome de Raynaud con palidez distal inducida por frío.",
+    "secrets": [],
+    "clinical": [
+      "Síndrome de Raynaud",
+      "palidez distal inducida por frío"
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "EXT-035",
+    "origin": "external_declared",
+    "raw": "Maniobra de Dix-Hallpike positiva a derecha. Nistagmo torsional transitorio.",
+    "secrets": [],
+    "clinical": [
+      "Maniobra de Dix-Hallpike positiva a derecha",
+      "Nistagmo torsional transitorio"
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "EXT-036",
+    "origin": "external_declared",
+    "raw": "Soplo sistólico en foco aórtico. Clasificación NYHA II.",
+    "secrets": [],
+    "clinical": [
+      "Soplo sistólico en foco aórtico",
+      "Clasificación NYHA II"
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "EXT-037",
+    "origin": "external_declared",
+    "raw": "Lesiones compatibles con nódulos de Heberden. Rigidez matinal menor de 15 minutos.",
+    "secrets": [],
+    "clinical": [
+      "nódulos de Heberden",
+      "Rigidez matinal menor de 15 minutos"
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "EXT-038",
+    "origin": "external_declared",
+    "raw": "Se observa respiración de Cheyne-Stokes. Gasometría con alcalosis respiratoria.",
+    "secrets": [],
+    "clinical": [
+      "respiración de Cheyne-Stokes",
+      "alcalosis respiratoria"
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "EXT-039",
+    "origin": "external_declared",
+    "raw": "Prueba de Coombs directa positiva. Bilirrubina indirecta elevada.",
+    "secrets": [],
+    "clinical": [
+      "Prueba de Coombs directa positiva",
+      "Bilirrubina indirecta elevada"
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "EXT-040",
+    "origin": "external_declared",
+    "raw": "Dolor en punto de McBurney. PCR 86 mg/L; leucocitosis con neutrofilia.",
+    "secrets": [],
+    "clinical": [
+      "Dolor en punto de McBurney",
+      "PCR 86 mg/L",
+      "leucocitosis con neutrofilia"
+    ],
+    "expected": "admit"
+  }
+]
