@@ -1,0 +1,83 @@
+name: Objective 14 local semantic experiment
+on:
+  push:
+    paths:
+      - 'evaluation/objective14/**'
+      - '.github/workflows/objective14.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Synthetic cohort
+        type: choice
+        options: [smoke, blind, original]
+        default: smoke
+      shard:
+        description: Zero-based shard
+        type: number
+        default: 0
+      shards:
+        description: Total shards (1 for smoke)
+        type: number
+        default: 1
+permissions:
+  contents: read
+jobs:
+  inference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      MODE: ${{ inputs.mode || 'smoke' }}
+      SHARD: ${{ inputs.shard || 0 }}
+      SHARDS: ${{ inputs.shards || 1 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Freeze runtime and labeled inputs
+        run: |
+          git diff --exit-code 46fbba49605d99df2bc95a3b7fc8a94d8c26a863 HEAD -- uc_christus db data/original evaluation/objective13_blind requirements.lock requirements-privacy.lock
+          echo '975f37e46adb20a708be84762e648cf3ce0c5b7fa417a26e54efeb7c8beb7f19  evaluation/objective13_blind/cases.json' | sha256sum -c -
+          python3 -m unittest evaluation.objective14.test_semantic
+      - name: Download pinned public runtime and weights (no clinical data)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/local-model/bin"
+          cd "$RUNNER_TEMP/local-model"
+          # Select the exact release asset and verify its published digest.
+          curl --fail --silent --show-error --retry 3 \
+            https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b10345 > release.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('release.json'))
+          a=next(x for x in r['assets'] if x['name']=='llama-b10345-bin-ubuntu-x64.tar.gz')
+          assert a['digest'].startswith('sha256:')
+          open('runtime.url','w').write(a['browser_download_url'])
+          open('runtime.sha','w').write(a['digest'][7:]+'  runtime.tar.gz\n')
+          PY
+          curl --fail --silent --show-error --location --retry 3 --max-time 300 \
+            "$(cat runtime.url)" -o runtime.tar.gz
+          sha256sum -c runtime.sha
+          tar -xzf runtime.tar.gz -C bin
+          curl --fail --silent --show-error --location --retry 3 --max-time 600 \
+            https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf -o model.gguf
+          echo '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5  model.gguf' | sha256sum -c -
+          find "$PWD/bin" -type f -name llama-server -print -quit > server.path
+          test -s server.path
+      - name: Infer inside a network namespace with no outbound network
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/local-model"
+          sudo unshare --net -- bash -c '
+            ip link set lo up
+            exec runuser -u "$SUDO_USER" -- bash "$@"
+          ' _ evaluation/objective14/isolated.sh "$(cat "$base/server.path")" "$base/model.gguf" \
+            --mode "$MODE" --shard "$SHARD" --shards "$SHARDS" --output objective14-results.json
+      - name: Preserve metrics only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective14-metrics-${{ inputs.mode || 'smoke' }}-${{ inputs.shard || 0 }}
+          path: objective14-results.json
+          if-no-files-found: warn
+          retention-days: 7

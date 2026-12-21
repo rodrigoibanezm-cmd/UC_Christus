@@ -1,14 +1,14 @@
 # Arquitectura funcional y contrato backend–LLM — EST-01
 
-Estado: arquitectura lógica consolidada, modelo físico, privacidad local sintética, P1, P2, comunicación/P3 y MCP auditor local validados en CI. Fecha: 20-12-2026. Benchmark sintético ejecutado; sin despliegue.
+Estado: arquitectura lógica consolidada, modelo físico, runtime histórico P1–P3 y MCP local validados en CI. Fecha: 21-12-2026. Corrección arquitectónica vigente: [Objetivo 14 — comprensión semántica local](OBJETIVO14.md), implementación experimental separada del runtime. El flujo y contrato históricos que siguen documentan lo construido hasta el objetivo 13, no la nueva alternativa. Sin despliegue.
 Fuentes: [requisitos del desafío](REQUISITOS.md), protocolo original y [auditoría de datos](AUDITORIA_DATOS.md). La [metodología de diseño](METODOLOGIA_DISENO.md) define las responsabilidades canónicas; [STATUS.md](../STATUS.md) mantiene el estado vigente.
 
 ## 1. Principio rector
 
 **El LLM interpreta. El software determina. El médico decide.**
 
-- El backend obtiene y prepara los hechos observables, genera el universo acotado de opciones, realiza cruces, normaliza valores y ejecuta cálculos.
-- El LLM utiliza su capacidad semántica únicamente para elegir entre opciones provistas por el backend. No inventa evidencia, identificadores ni valores, no ejecuta consultas ni modifica datos, no calcula elegibilidad ni decide el resultado.
+- El backend define conceptos, tipos, reglas y verificaciones; realiza cruces, normaliza valores y ejecuta cálculos.
+- El LLM local comprende lenguaje natural y propone hechos y evidencia literal conforme al contrato, sin vocabulario cerrado. No ejecuta consultas ni modifica datos, no calcula elegibilidad ni decide el resultado. La selección de IDs descrita en las secciones históricas ya no es la estrategia de comprensión local.
 - Una opción de abstención debe existir siempre. El backend puede resolver directamente un hecho inequívoco; el LLM no es obligatorio para cada campo.
 - La elección semántica es una hipótesis, no una certificación. La literalidad es necesaria, pero no suficiente: se controla contexto, temporalidad, negación, contradicción, pertenencia al paciente y pertinencia de la evidencia; si no pueden resolverse, se conserva incertidumbre.
 - El alcance es preselección asistida sobre datos ficticios. No sustituye evaluación clínica ni contacta pacientes.

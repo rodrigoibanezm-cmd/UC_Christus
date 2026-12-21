@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+binary=$1
+model=$2
+shift 2
+# The caller creates a fresh network namespace before invoking this script.
+[[ $(ip -o link show | wc -l) == 1 ]]
+[[ $(ip -o link show | cut -d: -f2 | tr -d " ") == lo ]]
+[[ $(ip route show | wc -l) == 0 ]]
+export LD_LIBRARY_PATH="$(dirname "$binary")"
+"$binary" --host 127.0.0.1 --port 8080 --model "$model" --ctx-size 8192   --threads 4 --parallel 1 --n-gpu-layers 0 --jinja   --chat-template-kwargs '{"enable_thinking":false}' >/dev/null 2>&1 &
+server=$!
+trap 'kill "$server" 2>/dev/null || true' EXIT
+ready=0
+for _ in $(seq 1 120); do
+  if curl --noproxy '*' -fsS http://127.0.0.1:8080/health >/dev/null 2>&1; then
+    ready=1
+    break
+  fi
+  kill -0 "$server" 2>/dev/null || { echo 'local_model_start_failed'; exit 1; }
+  sleep 1
+done
+[[ $ready == 1 ]] || { echo 'local_model_not_ready'; exit 1; }
+echo 'Local inference ready; network namespace contains loopback only.'
+python3 -m evaluation.objective14.run "$@"
