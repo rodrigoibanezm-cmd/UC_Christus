@@ -99,7 +99,7 @@ Ver [contratos MCP](docs/MCP_AUDITOR.md) y [controles de entrega](docs/ENTREGA.m
 | CA6 | 20 avisos, todos <=60 palabras y sin datos de contacto. |
 | CA7 | Este README, métricas y tres errores del baseline; reporte JSON reproducible. |
 
-Privacidad por gramática positiva del dialecto sintético, no detector universal de PII. RAW y manifiestos permanecen locales; etiquetas no entran al runtime. El HMAC persistido de RAW detecta modificación conjunta de nota y manifiesto local si el registro remoto permanece íntegro. No es una firma de custodia clínica ni protege contra administrador de base de datos. Sin EHR, correo, datos reales, servicio pagado ni despliegue público.
+Privacidad: el control histórico del objetivo 8 usaba gramática positiva; la política experimental vigente del objetivo 11 emplea detección local de entidades e identificadores y bloqueo conservador. No es un detector universal de PII. RAW y manifiestos permanecen locales; etiquetas no entran al runtime. El HMAC persistido de RAW detecta modificación conjunta de nota y manifiesto local si el registro remoto permanece íntegro. No es una firma de custodia clínica ni protege contra administrador de base de datos. Sin EHR, correo, datos reales, servicio pagado ni despliegue público.
 
 Documentación: [requisitos](docs/REQUISITOS.md), [metodología](docs/METODOLOGIA_DISENO.md), [arquitectura](docs/ARQUITECTURA.md), [modelo de datos](docs/MODELO_DATOS.md), [privacidad](docs/PRIVACIDAD.md), [P1](docs/P1.md), [P2](docs/P2.md), [comunicación/P3](docs/COMUNICACION_P3.md), [MCP](docs/MCP_AUDITOR.md), [estado](STATUS.md). [CI integral verde 50672387678](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672387678): CA1–CA7, 20 unitarias, siete pruebas de integración, cuatro scripts SQL y cliente oficial MCP 1.30.0. Auditoría independiente final pendiente.
 
@@ -112,4 +112,16 @@ Documentación: [requisitos](docs/REQUISITOS.md), [metodología](docs/METODOLOGI
 Reproducción adicional, tras migraciones y fixtures en base local desechable: `python -m tests.integration_objective10` y `python -m evaluation.objective10.run --output objective10-results.json`. No modificar etiquetas. Los resultados del objetivo 9 permanecen históricos.
 
 ## Objetivo 11 — reemplazo de la política lexical (candidato experimental)
-[Diseño y límites](docs/OBJETIVO11.md), [protocolo de evaluación](evaluation/objective11/PROTOCOL.md). Reconocimiento local de entidades en español, diccionarios independientes de nombres y apellidos y verificaciones de identificadores; campos ambiguos bloqueados. Preserva rangos literales y HMAC. P1/P2/P3 y etiquetas congeladas. Instalar requirements-privacy.lock y ejecutar `python -m evaluation.objective11.run --output objective11-results.json`. El control no prueba anonimización universal. CI y validación independiente pendientes; no se habilita LLM externo ni despliegue.
+[Diseño y límites](docs/OBJETIVO11.md), [protocolo de evaluación](evaluation/objective11/PROTOCOL.md). Reconocimiento local de entidades en español, diccionarios independientes de nombres y apellidos y verificaciones de identificadores; campos ambiguos bloqueados. Preserva rangos literales y HMAC. P1/P2/P3 y etiquetas congeladas. Instalar requirements-privacy.lock y ejecutar `python -m evaluation.objective11.run --output objective11-results.json`. El control no prueba anonimización universal. Ambos CI verdes: [regresión integral](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50714867721) y [cohortes/privacidad](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50714867734). Validación independiente pendiente; no se habilita LLM externo ni despliegue.
+
+### Resultados del objetivo 11
+| Control | Resultado |
+|---|---:|
+| Original / criterios / CA1–CA7 | 30/30; 210/210; 7/7 |
+| Generalización / diagnóstico / adicional | 23/30; 12/12; 10/12 |
+| Privacidad (casos separados por procedencia) | 93 |
+| Fragmentos sensibles eliminados / contenidos por bloqueo | 26 / 22 |
+| Fugas detectadas / pérdidas clínicas entre admitidos | 0/26 / 0/86 |
+| Bloqueos innecesarios | 1/71 esperados admitidos |
+
+La reducción de 11/12 a 10/12 adicional es consecuencia del bloqueo de un nombre no verificable (NOTA-804); no es un falso descarte clínico. D20 se bloquea por falso positivo NER. NOTA-910 se envía a revisión por P1 insuficiente para una cláusula compuesta. Ver [reporte y límites](docs/OBJETIVO11.md) y [resultados por caso](docs/OBJETIVO11_RESULTADOS.json). No se considera cerrada la auditoría de privacidad: sólo un fragmento adversarial aportado por el auditor está incorporado, el resto de casos adversariales es de desarrollo; falta una cohorte ciega de autoría externa. Sin LLM real ni despliegue, coste pagado US$0.
