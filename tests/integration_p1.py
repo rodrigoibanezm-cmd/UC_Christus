@@ -84,7 +84,7 @@ class IntegrationP1(unittest.TestCase):
             # fact, with no unilateral evidence and no selector dispatch.
             xctx=Context(A,ACTOR,uuid4())
             xraw="Edad 55 años. No usa insulina. Usa insulina, informado por médico: Persona Ficticia."
-            xa=admit(conn,xctx,NoteInput("NOTA-992","PAC-992",PHYSICIAN,"7","1",xraw),fallback,evidence_store=store)
+            xa=admit(conn,xctx,NoteInput("NOTA-992","PAC-992",PHYSICIAN,"7","1",xraw,revision=313),fallback,evidence_store=store)
             self.assertEqual(xa.status,"privacidad_validada")
             xr=certify(conn,xctx,xa.run_id,xraw,STUDY,store,fallback,selector=fake)
             self.assertEqual(xr.status,"p1_validado")
