@@ -1,6 +1,6 @@
 # Objetivo 13 — privacidad por contrato positivo de extracción
 
-Fecha: 21-12-2026. Estado: **enfoque arquitectónico acordado; checklist y tres controles aprobados como base; selector opcional sin texto de origen aprobado; dos decisiones finales pendientes, implementación no autorizada todavía.** La política experimental del objetivo 11 permanece en el código, con cierre rechazado por el objetivo 12. No habilita LLM externo ni despliegue.
+Fecha: 21-12-2026. Estado: **enfoque arquitectónico acordado; checklist y tres controles aprobados como base; selector opcional sin texto de origen aprobado; dos decisiones finales aprobadas; contrato de diseño congelado para implementación experimental.** La política experimental del objetivo 11 permanece en el código, con cierre rechazado por el objetivo 12. No habilita LLM externo ni despliegue.
 
 ## 1. Motivo del cambio
 
@@ -180,3 +180,7 @@ Pruebas: (1) conflicto seguro → conflicting con las dos citas; (2) conflicto p
 ### 7.3 Cierre propuesto del diseño
 
 Si estas dos decisiones son aprobadas, el alcance del objetivo queda acotado a la proyección local positiva, la interfaz de certificación P1 y el selector opcional sin texto de origen. Congelar conjuntamente los siete criterios/nueve hechos, reglas de secciones 6–7 y casos de aceptación antes de programar. La implementación deberá especificar las formas clínicas autorizadas por campo de acuerdo con estas reglas sin hardcode de notas, reutilizando los módulos existentes y sin cambiar P2/P3, originales ni etiquetas. Cero fugas detectadas, preservación de evidencia, regresión completa, nueva cohorte ciega tras congelar motor y dictamen independiente sin hallazgos críticos continúan como condiciones de cierre. No se afirma anonimización universal. Sin autorización de implementación, LLM externo o despliegue en esta revisión.
+
+## 8. Dictamen final de diseño y congelamiento — 21-12-2026
+
+Dictamen comunicado por el usuario sobre [f461790](https://github.com/rodrigoibanezm-cmd/UC_Christus/commit/f4617908ebb03d5cad3fd06d5b9daba2c64656e3): aprueba ambas decisiones de sección 7, incluyendo `missing`, valor nulo, sin citas y motivo `context_conflict_unprojectable` ante contradicción no proyectable; selector opcional sin citas ni texto libre, sin llamada si no aporta interpretación adicional. Autoriza congelar el diseño e implementar experimentalmente. Se congelan secciones 2, 4, 6 y 7 como contrato de diseño aprobado por el usuario (las menciones anteriores de propuesta/pendiente documentan el historial, no una autorización previa). No acredita seguridad de la implementación futura. P2, P3, etiquetas y originales intactos. LLM externo, datos reales y despliegue bloqueados. Ver [protocolo de evaluación pre-registrado](../evaluation/objective13/PROTOCOL.md).
