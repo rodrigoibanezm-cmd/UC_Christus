@@ -12,13 +12,13 @@ def review(**kwargs):
     return {k:kwargs.get(k,decision()) for k in FIELDS}
 
 class Contract(unittest.TestCase):
-    def run_with(self,note,responses):
+    def run_with(self,note,responses,enable_sos=True):
         calls=[]
         answers=iter(responses)
         def infer(system,payload,schema,deep=False):
             calls.append((payload,schema,deep))
             return next(answers)
-        return interpret(note,infer),calls
+        return interpret(note,infer,enable_sos=enable_sos),calls
 
     def test_schema_requires_every_field_and_arrays(self):
         self.assertEqual(set(PROJECTION_SCHEMA["required"]),set(FIELDS))
@@ -74,6 +74,19 @@ class Contract(unittest.TestCase):
                 raise ControlledFailure("model_response_failure")
             return next(responses)
         with self.assertRaises(ControlledFailure) as cm:
-            interpret("45 años",infer)
+            interpret("45 años",infer,enable_sos=True)
         self.assertEqual(cm.exception.sos["concepts"]["age"]["why"],"review_requested")
         self.assertEqual(cm.exception.sos["failure"],"model_response_failure")
+
+    def test_default_sos_off_retains_reason_without_third_call(self):
+        responses=iter([projection(),review(age=decision("retry",None,["45 años"]))])
+        calls=[]
+        def infer(*args,**kwargs):
+            calls.append(args)
+            return next(responses)
+        r=interpret("45 años",infer)
+        self.assertEqual(len(calls),2)
+        self.assertFalse(r.sos["enabled"])
+        self.assertFalse(r.sos["activated"])
+        self.assertEqual(r.sos["concepts"]["age"]["why"],"review_requested")
+        self.assertEqual(r.facts["age"].fact.state,"missing")

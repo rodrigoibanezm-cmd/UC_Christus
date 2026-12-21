@@ -1,16 +1,12 @@
 name: Objective 14 local semantic experiment
 on:
-  push:
-    paths:
-      - 'evaluation/objective14/**'
-      - '.github/workflows/objective14.yml'
   workflow_dispatch:
     inputs:
       mode:
         description: Synthetic cohort
         type: choice
-        options: [smoke, blind, original]
-        default: smoke
+        options: [full, smoke, blind, original]
+        default: full
       shard:
         description: Zero-based shard
         type: number
@@ -19,16 +15,26 @@ on:
         description: Total shards (1 for smoke)
         type: number
         default: 1
+      sos:
+        description: Explicit SOS opt-in (not permitted for full)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   inference:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(inputs.mode == 'full' && '[{"mode":"blind","shard":0,"shards":4},{"mode":"blind","shard":1,"shards":4},{"mode":"blind","shard":2,"shards":4},{"mode":"blind","shard":3,"shards":4},{"mode":"original","shard":0,"shards":3},{"mode":"original","shard":1,"shards":3},{"mode":"original","shard":2,"shards":3}]' || '[{"mode":"single"}]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      MODE: ${{ inputs.mode || 'smoke' }}
-      SHARD: ${{ inputs.shard || 0 }}
-      SHARDS: ${{ inputs.shards || 1 }}
+      MODE: ${{ matrix.mode == 'single' && inputs.mode || matrix.mode }}
+      SHARD: ${{ matrix.mode == 'single' && toJSON(inputs.shard) || toJSON(matrix.shard) }}
+      SHARDS: ${{ matrix.mode == 'single' && inputs.shards || matrix.shards }}
+      ENABLE_SOS: ${{ inputs.sos && inputs.mode != 'full' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +44,7 @@ jobs:
         run: |
           git diff --exit-code 46fbba49605d99df2bc95a3b7fc8a94d8c26a863 HEAD -- uc_christus db data/original evaluation/objective13_blind requirements.lock requirements-privacy.lock
           echo '975f37e46adb20a708be84762e648cf3ce0c5b7fa417a26e54efeb7c8beb7f19  evaluation/objective13_blind/cases.json' | sha256sum -c -
-          python3 -m unittest evaluation.objective14.test_semantic
+          python3 -m unittest evaluation.objective14.test_semantic evaluation.objective14.test_aggregate
       - name: Download pinned public runtime and weights (no clinical data)
         run: |
           set -euo pipefail
@@ -59,16 +65,42 @@ jobs:
         run: |
           set -euo pipefail
           base="$RUNNER_TEMP/local-model"
+          flags=()
+          if [[ "$ENABLE_SOS" == true ]]; then flags+=(--sos); fi
           sudo unshare --net -- bash -c '
             ip link set lo up
             exec runuser -u "$SUDO_USER" -- bash "$@"
           ' _ evaluation/objective14/isolated.sh "$(cat "$base/server.path")" "$base/model.gguf" \
-            --mode "$MODE" --shard "$SHARD" --shards "$SHARDS" --output objective14-results.json
+            --mode "$MODE" --shard "$SHARD" --shards "$SHARDS" --output objective14-results.json "${flags[@]}"
       - name: Preserve metrics only
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: objective14-metrics-${{ inputs.mode || 'smoke' }}-${{ inputs.shard || 0 }}
+          name: objective14-metrics-${{ env.MODE }}-${{ env.SHARD }}
           path: objective14-results.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  aggregate:
+    if: ${{ always() && inputs.mode == 'full' }}
+    needs: inference
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: objective14-metrics-*
+          path: metric-shards
+      - name: Aggregate full cohort results (measurement, not clinical acceptance)
+        run: python3 -m evaluation.objective14.aggregate metric-shards full-results.json
+      - name: Preserve aggregate metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective14-full-results
+          path: full-results.json
           if-no-files-found: warn
           retention-days: 7

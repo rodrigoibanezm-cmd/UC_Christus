@@ -17,7 +17,7 @@ def original():
         return [{"id":r["nota_id"],"raw":notes[r["nota_id"]],"expected_result":r["resultado"],
                  "criteria":{k:{"status":r[k]} for k in CRITERIA}} for r in csv.DictReader(f)]
 
-def run(mode, shard, shards):
+def run(mode, shard, shards, enable_sos=False):
     blind=json.loads((ROOT/"evaluation/objective13_blind/cases.json").read_text())
     cases=blind[::10] if mode=="smoke" else blind if mode=="blind" else original()
     cases=cases[shard::shards]
@@ -29,7 +29,7 @@ def run(mode, shard, shards):
         secrets=case.get("secrets",[])
         row={"id":case["id"],"expected":case["expected_result"],"annotated_secrets":len(secrets)}
         try:
-            result=interpret(note)
+            result=interpret(note,enable_sos=enable_sos)
             statuses={d.code:d.status for d in result.outcome.criteria}
             decision_reasons={d.code:d.reason for d in result.outcome.criteria}
             ranges=[(a,b) for f in result.facts.values() for a,b in f.ranges]
@@ -66,7 +66,7 @@ def run(mode, shard, shards):
         rows.append(row)
         print(json.dumps(row,ensure_ascii=True),flush=True)
     counts=Counter((r["expected"],r["result"]) for r in rows)
-    summary={"model_version":VERSION,"mode":mode,"shard":shard,"shards":shards,"n":len(rows),
+    summary={"model_version":VERSION,"sos_enabled":enable_sos,"mode":mode,"shard":shard,"shards":shards,"n":len(rows),
         "correct":sum(r["expected"]==r["result"] for r in rows),
         "criteria_correct":sum(c["expected"]==c["actual"] for r in rows for c in r.get("criteria",{}).values()),
         "criteria_n":7*len(rows),"technical_failures":sum(r["result"]=="technical_failure" for r in rows),
@@ -101,10 +101,11 @@ if __name__=="__main__":
     p.add_argument("--shard",type=int,default=0)
     p.add_argument("--shards",type=int,default=1)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--sos",action="store_true",help="Explicit experimental opt-in")
     a=p.parse_args()
     if not 0 <= a.shard < a.shards:
         p.error("invalid shard")
-    summary,rows=run(a.mode,a.shard,a.shards)
+    summary,rows=run(a.mode,a.shard,a.shards,a.sos)
     a.output.write_text(json.dumps({"summary":summary,"rows":rows},indent=2)+"\n")
     # Any unknown privacy result or false clinical discard prevents a green gate.
     if any(summary[k] for k in ("technical_failures","p1_input_secret_overlaps","projection_leaks","projection_secret_overlaps","false_discards","false_candidates","nonliteral")):

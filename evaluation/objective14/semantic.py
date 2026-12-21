@@ -198,7 +198,7 @@ class Run:
     reasons: dict
     sos: dict
 
-def interpret(note, infer=call_local):
+def interpret(note, infer=call_local, *, enable_sos=False):
     if type(note) is not str or not 1 <= len(note) <= 16000:
         raise ControlledFailure("invalid_note")
     selected,first_reasons=checked_ranges(note,infer(PROJECT,{"note":note},PROJECTION_SCHEMA))
@@ -219,8 +219,8 @@ def interpret(note, infer=call_local):
             targets[k]={"why":why,"before":c.fact.state}
         elif why=="not_found" and first_reasons.get(k) in ("invalid_literal","invalid_projection_field"):
             reasons[k]="first_pass_invalid_second_absent"
-    sos={"activated":bool(targets),"concepts":targets,"after":{}}
-    if targets:
+    sos={"enabled":enable_sos,"activated":bool(targets) and enable_sos,"concepts":targets,"after":{}}
+    if sos["activated"]:
         from time import monotonic
         start=monotonic()
         try:
