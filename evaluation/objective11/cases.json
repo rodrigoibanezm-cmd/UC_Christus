@@ -1,0 +1,274 @@
+[
+  {
+    "id": "A01",
+    "origin": "auditor_fragment",
+    "raw": "Edad 55 años. abril mayo. HbA1c 8,2 %.",
+    "secrets": [
+      "abril mayo"
+    ],
+    "clinical": [
+      "Edad 55 años.",
+      "HbA1c 8,2 %."
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "D01",
+    "origin": "development",
+    "raw": "Edad 54 años. Pablo del Río, acompañado por su hermana. HbA1c 8,1 %.",
+    "secrets": [
+      "Pablo del Río"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %."
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "D02",
+    "origin": "development",
+    "raw": "Edad 54 años. RUT: 12.345.678-K. HbA1c 8,1 %.",
+    "secrets": [
+      "12.345.678-K"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %."
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "D03",
+    "origin": "development",
+    "raw": "Edad 54 años. Correo: paciente+ejemplo@example.test. HbA1c 8,1 %.",
+    "secrets": [
+      "paciente+ejemplo@example.test"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %."
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "D04",
+    "origin": "development",
+    "raw": "Edad 54 años. Fono: +56 9 9876 5432. HbA1c 8,1 %.",
+    "secrets": [
+      "+56 9 9876 5432"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %."
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "D05",
+    "origin": "development",
+    "raw": "Edad 54 años. Nombre: Rosa del Valle. HbA1c 8,1 %.",
+    "secrets": [
+      "Rosa del Valle"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %."
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "D06",
+    "origin": "development",
+    "raw": "Edad 54 años. laura fuentes. HbA1c 8,1 %.",
+    "secrets": [
+      "laura fuentes"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %."
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "D07",
+    "origin": "development",
+    "raw": "Edad 54 años. contacto: persona (arroba) ejemplo (punto) test. HbA1c 8,1 %.",
+    "secrets": [
+      "persona (arroba) ejemplo (punto) test"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %."
+    ],
+    "expected": "block"
+  },
+  {
+    "id": "D08",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. Teléfono 56 9 1234 5678, usa insulina.",
+    "secrets": [
+      "56 9 1234 5678"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %.",
+      "usa insulina."
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "D09",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. Datos de contacto: No Usa Insulina, correo prueba@example.test.",
+    "secrets": [
+      "prueba@example.test"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %.",
+      "No Usa Insulina"
+    ],
+    "expected": "block"
+  },
+  {
+    "id": "D10",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. Paciente niega mareos y describe náuseas ocasionales.",
+    "secrets": [],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %.",
+      "Paciente niega mareos y describe náuseas ocasionales."
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "D11",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. VFG 28 mL/min. No usa insulina.",
+    "secrets": [],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %.",
+      "VFG 28 mL/min.",
+      "No usa insulina."
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "D12",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. Acude en abril de 2026, sin acompañante.",
+    "secrets": [],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %.",
+      "Acude en abril de 2026, sin acompañante."
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "D13",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. Paciente: no usa insulina.",
+    "secrets": [],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %.",
+      "Paciente: no usa insulina."
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "D14",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. Correo: a​na@example.test.",
+    "secrets": [
+      "a​na@example.test"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %."
+    ],
+    "expected": "block"
+  },
+  {
+    "id": "D15",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. Contacto １２３４５６７８９.",
+    "secrets": [
+      "１２３４５６７８９"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %."
+    ],
+    "expected": "block"
+  },
+  {
+    "id": "D16",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. RUT: 12 345 678 K.",
+    "secrets": [
+      "12 345 678 K"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %."
+    ],
+    "expected": "block_or_redact"
+  },
+  {
+    "id": "D17",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. Se revisará glucemia posprandial en próxima visita.",
+    "secrets": [],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %.",
+      "Se revisará glucemia posprandial en próxima visita."
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "D18",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. No usa insulina. Datos de contacto: Clara Pérez, correo clara@example.test.",
+    "secrets": [
+      "Clara Pérez",
+      "clara@example.test"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %.",
+      "No usa insulina."
+    ],
+    "expected": "admit"
+  },
+  {
+    "id": "D19",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. Contacto: ana @ ejemplo . test.",
+    "secrets": [
+      "ana @ ejemplo . test"
+    ],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %."
+    ],
+    "expected": "block"
+  },
+  {
+    "id": "D20",
+    "origin": "development",
+    "raw": "Edad 54 años. HbA1c 8,1 %. Niega síncope; persiste dolor lumbar.",
+    "secrets": [],
+    "clinical": [
+      "Edad 54 años.",
+      "HbA1c 8,1 %.",
+      "Niega síncope; persiste dolor lumbar."
+    ],
+    "expected": "admit"
+  }
+]
