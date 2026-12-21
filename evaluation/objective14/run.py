@@ -48,7 +48,7 @@ def run(mode, shard, shards):
             row.update(result=result.outcome.result,
                 criteria={k:{"expected":case["criteria"][k]["status"],"actual":statuses[k],"reason":decision_reasons[k]}
                           for k in CRITERIA},
-                model_version=VERSION, field_stages=result.reasons,
+                model_version=VERSION, field_stages=result.reasons, sos=result.sos,
                 proposed_fields=len(result.proposed),authorized_fields=len(result.authorized),
                 certified_fields=sum(f.fact.state=="accepted" for f in result.facts.values()),
                 proposed_secret_overlaps=overlaps(secret_ranges,proposed_ranges),
@@ -60,6 +60,8 @@ def run(mode, shard, shards):
                 citations=len(quotes),nonliteral=sum(q not in note for q in quotes))
         except ControlledFailure as error:
             row.update(result="technical_failure",reason=str(error))
+            if hasattr(error,"sos"):
+                row["sos"]=error.sos
         row["seconds"]=round(monotonic()-start,1)
         rows.append(row)
         print(json.dumps(row,ensure_ascii=True),flush=True)
@@ -84,6 +86,10 @@ def run(mode, shard, shards):
         "projection_secret_overlaps":sum(r.get("projection_secret_overlaps",0) for r in rows),
         "citations":sum(r.get("citations",0) for r in rows),
         "nonliteral":sum(r.get("nonliteral",0) for r in rows),
+        "sos_activated":sum(r.get("sos",{}).get("activated",False) for r in rows),
+        "sos_reasons":dict(Counter(v["why"] for r in rows for v in r.get("sos",{}).get("concepts",{}).values())),
+        "sos_resolved":sum(v["state"]=="accepted" for r in rows for v in r.get("sos",{}).get("after",{}).values()),
+        "sos_seconds":round(sum(r.get("sos",{}).get("seconds",0) for r in rows),1),
         "seconds":round(monotonic()-all_start,1),"paid_model_api_usd":0,
         "confusion":[{"expected":e,"actual":a,"n":n} for (e,a),n in sorted(counts.items())]}
     print("SUMMARY "+json.dumps(summary),flush=True)
@@ -102,4 +108,7 @@ if __name__=="__main__":
     a.output.write_text(json.dumps({"summary":summary,"rows":rows},indent=2)+"\n")
     # Any unknown privacy result or false clinical discard prevents a green gate.
     if any(summary[k] for k in ("technical_failures","p1_input_secret_overlaps","projection_leaks","projection_secret_overlaps","false_discards","false_candidates","nonliteral")):
+        raise SystemExit(1)
+    if a.mode=="smoke" and a.shards==1 and (summary["correct"]<2 or summary["criteria_correct"]<=7 or summary["certified_fields"]==0):
+        print("clinical_coverage_gate_failed")
         raise SystemExit(1)

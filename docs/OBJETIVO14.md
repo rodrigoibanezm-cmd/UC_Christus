@@ -40,3 +40,18 @@ Protocolo y comandos: [evaluation/objective14/PROTOCOL.md](../evaluation/objecti
 - Telemetría por concepto: no propuesto, literal inválido, rechazo/ausencia del guardia, interpretación faltante, valor inválido, aceptado o conflictivo. Medición de solapamiento con secretos anotados antes y después del guardia y en evidencia final, cobertura de fragmentos clínicos y razones P2. No persistir notas, valores, citas ni salidas de modelo.
 
 Repetir exclusivamente los mismos cuatro casos con pesos, semilla y P2 congelados; esta es regresión de desarrollo, no prueba ciega. El caso de frontera temporal no se resuelve cambiando artificialmente un hecho; P2 queda fuera de alcance. Cierre pendiente de resultados y auditoría, sin ampliar la cohorte, conectar un proveedor ni integrar el motor.
+
+
+## v3 — Contrato de salida y escalamiento SOS
+
+Auditoría v2: [CI 50876479877](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50876479877) verde sólo en seguridad preliminar; 1/4 clasificaciones, 6/28 criterios, 0 hechos certificados, 26 campos con formato inválido, 10 no propuestos, 0 citas; no demuestra comprensión. Motor no aprobado.
+
+Decisión autorizada por el usuario: búsqueda activa de los nueve conceptos, definiciones semánticas y tres ilustraciones sintéticas no exhaustivas; contrato JSON impuesto en la generación, no sólo en las instrucciones. Dos pasadas ligeras y una profunda opcional:
+
+1. Proyectar los nueve conceptos en arrays de citas exactas. Buscar activamente; vacío si no hay evidencia segura.
+2. En la misma frontera local aislada, verificar contra RAW y normalizar hechos tipados. Puede proponer evidencia alternativa para una tercera revisión, pero no certificarla hasta esta. Sólo pasan al backend P1 hechos, estados y citas autorizadas; P2 intacto. El gate local emplea el mismo modelo, no constituye verificación independiente de calidad clínica.
+3. SOS: una única consulta profunda con thinking solicitado y límite de salida mayor, focalizada en conceptos con evidencia propuesta pero conflicto, discrepancia, formato/valor inválido o petición de revisión. El backend activa SOS y registra los motivos. No reconsiderar un rechazo explícito de privacidad, no inventar citas ni aceptar nueva evidencia que no haya aparecido en alguna de las dos pasadas ligeras. Si ambas no hallan evidencia, no activar SOS sólo por un dato ausente. Los conceptos no afectados quedan intactos. Máximo 3 llamadas por nota; fallo técnico en SOS queda registrado, no genera clasificación.
+
+Journal experimental: activación, conceptos, códigos de motivo previos, estado previo, estado y motivo posteriores, duración y fallo técnico si corresponde. Sólo datos tipados de auditoría, no valores clínicos, textos o citas, ni razonamiento generado. Se conserva en los resultados de CI, no integra ni modifica el P3 operativo. Los estados/conflictos no resueltos pasan a P2 como indeterminados.
+
+Se mantienen los cuatro casos, pesos, P2/P3, etiquetas y bloqueo externo. La nueva revisión modifica el diseño de v2: el último chequeo de contexto y tipado se hace dentro de la frontera local con RAW; P1 certificado no recibe RAW. Evaluar esta decisión sólo con datos ficticios y red aislada. Ocho pruebas de contrato; medir activaciones y recuperaciones SOS además de seguridad/cobertura. No ampliar casos ni integrar P1 sin auditoría favorable.
