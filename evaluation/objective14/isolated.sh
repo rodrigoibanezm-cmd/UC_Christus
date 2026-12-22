@@ -22,7 +22,10 @@ for _ in $(seq 1 120); do
 done
 [[ $ready == 1 ]] || { echo 'local_model_not_ready'; exit 1; }
 echo 'Local inference ready; network namespace contains loopback only.'
-if [[ ${1:-} == --other-study ]]; then
+if [[ ${1:-} == --prompt-diagnostic ]]; then
+  shift
+  python3 -m evaluation.objective19.run "$@"
+elif [[ ${1:-} == --other-study ]]; then
   shift
   py=$1
   shift

@@ -1,0 +1,55 @@
+name: Objective 19 - Qwen prompt diagnostic (6 min max)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Contract test
+        run: python3 -m unittest evaluation.objective19.test_diagnostic
+      - name: Restore compiled runtime
+        id: runtime
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/objective16-runtime
+          key: llama-b6500-a7a98e0-ubuntu24-x64-portable-avx2-v1
+      - name: Restore verified weights
+        id: weights
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/objective16-weights
+          key: qwen3-4b-q4km-7485fe6f11af29433-v1
+      - name: Require and verify existing cache
+        env:
+          RUNTIME_HIT: ${{ steps.runtime.outputs.cache-hit }}
+          WEIGHTS_HIT: ${{ steps.weights.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          [[ "$RUNTIME_HIT" == true && "$WEIGHTS_HIT" == true ]] || { echo 'cache_missing_no_expensive_fallback'; exit 1; }
+          cd "$RUNNER_TEMP/objective16-runtime"
+          sha256sum -c SHA256SUMS
+          for feature in avx2 fma f16c; do grep -m1 '^flags' /proc/cpuinfo | grep -qw "$feature"; done
+          cd "$RUNNER_TEMP/objective16-weights"
+          echo '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5  model.gguf' | sha256sum -c -
+      - name: Ask Qwen to critique its prior response (3 min max)
+        run: |
+          set -euo pipefail
+          sudo timeout --signal=TERM --kill-after=5s 180s unshare --net -- bash -c '
+            ip link set lo up
+            exec runuser -u "$SUDO_USER" -- bash "$@"
+          ' _ evaluation/objective14/isolated.sh "$RUNNER_TEMP/objective16-runtime/bin/llama-server" \
+            "$RUNNER_TEMP/objective16-weights/model.gguf" --prompt-diagnostic --output objective19-diagnostic.json
+      - name: Preserve generic diagnostic response
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective19-diagnostic
+          path: objective19-diagnostic.json
+          retention-days: 7
+          if-no-files-found: warn
