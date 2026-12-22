@@ -1,0 +1,98 @@
+{
+  "EST01-IB-007": {
+    "age": 42,
+    "sex": "2",
+    "diagnosis_type": "E11",
+    "diagnosis_date": {
+      "year": 2019,
+      "precision": "year"
+    },
+    "hba1c": 8.0,
+    "vfg": 101,
+    "pregnancy": false,
+    "insulin_current": false,
+    "other_study": {
+      "status": "none_reported"
+    }
+  },
+  "EST01-IB-032": {
+    "age": 65,
+    "sex": "1",
+    "diagnosis_type": "E11",
+    "diagnosis_date": {
+      "year": 2013,
+      "precision": "year"
+    },
+    "hba1c": 8.1,
+    "vfg": null,
+    "pregnancy": null,
+    "insulin_current": false,
+    "other_study": {
+      "status": "none_reported"
+    }
+  },
+  "FOCUS-NEW-01": {
+    "age": 58,
+    "sex": "1",
+    "diagnosis_type": "E11",
+    "diagnosis_date": {
+      "year": 2018,
+      "precision": "year"
+    },
+    "hba1c": 8.4,
+    "vfg": 77,
+    "pregnancy": null,
+    "insulin_current": false,
+    "other_study": {
+      "status": "none_reported"
+    }
+  },
+  "FOCUS-NEW-02": {
+    "age": 58,
+    "sex": "1",
+    "diagnosis_type": "E11",
+    "diagnosis_date": {
+      "year": 2018,
+      "precision": "year"
+    },
+    "hba1c": 8.4,
+    "vfg": 77,
+    "pregnancy": null,
+    "insulin_current": false,
+    "other_study": {
+      "status": "current"
+    }
+  },
+  "FOCUS-NEW-03": {
+    "age": 58,
+    "sex": "1",
+    "diagnosis_type": "E11",
+    "diagnosis_date": {
+      "year": 2018,
+      "precision": "year"
+    },
+    "hba1c": 8.4,
+    "vfg": null,
+    "pregnancy": null,
+    "insulin_current": false,
+    "other_study": {
+      "status": "none_reported"
+    }
+  },
+  "FOCUS-NEW-04": {
+    "age": 58,
+    "sex": "1",
+    "diagnosis_type": "E11",
+    "diagnosis_date": {
+      "year": 2018,
+      "precision": "year"
+    },
+    "hba1c": 8.4,
+    "vfg": 42,
+    "pregnancy": null,
+    "insulin_current": false,
+    "other_study": {
+      "status": "none_reported"
+    }
+  }
+}

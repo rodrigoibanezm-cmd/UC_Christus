@@ -22,4 +22,9 @@ for _ in $(seq 1 120); do
 done
 [[ $ready == 1 ]] || { echo 'local_model_not_ready'; exit 1; }
 echo 'Local inference ready; network namespace contains loopback only.'
-python3 -m evaluation.objective14.run "$@"
+if [[ ${1:-} == --checklist ]]; then
+  shift
+  python3 -m evaluation.objective15.run "$@"
+else
+  python3 -m evaluation.objective14.run "$@"
+fi
