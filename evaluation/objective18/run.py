@@ -36,9 +36,9 @@ def read_trace(conn, ctx, run_id):
 def summarize(rows, elapsed, expected=10):
     return {"completed":len(rows),"expected":expected,"calls":len(rows),
             "correct":sum(r["correct"] for r in rows),
-            "wrong_proposals":sum(r["decision"]["validation"]=="proposed" and not r["correct"] for r in rows),
+            "wrong_proposals":sum(r["decision"]["validation"] in ("proposed","evidence_only") and not r["correct"] for r in rows),
             "privacy_withheld":sum(r["reason"]=="privacy_withheld" for r in rows),
-            "technical_or_invalid":sum(r["reason"] not in ("proposed","missing","privacy_withheld") for r in rows),
+            "technical_or_invalid":sum(r["reason"] not in ("proposed","evidence_only","missing","privacy_withheld") for r in rows),
             "with_foundation":sum(r["decision"]["foundation"] in FOUNDATIONS for r in rows),
             "journal_events":sum(r["events"] for r in rows),
             "seconds":round(elapsed,1)}
@@ -84,7 +84,7 @@ def main():
                  "duration_ms":duration}
             if evidence_only:
                 row["expected"] = "evidence_present" if gold[case["id"]] is not None else "no_evidence"
-                row["correct"] = reason in ("proposed","missing") and matches_reference(case["raw"],decision["evidence_refs"],gold[case["id"]])
+                row["correct"] = reason in ("evidence_only","missing") and matches_reference(case["raw"],decision["evidence_refs"],gold[case["id"]])
             rows.append(row)
             # Output only bounded decisions committed to P3, never proposal prose or original note.
             print(json.dumps(row),flush=True)

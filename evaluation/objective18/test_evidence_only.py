@@ -11,7 +11,8 @@ class EvidenceTests(unittest.TestCase):
             return {"evidence":["Nunca participó"]}
         trace_evidence("Nunca participó",j,infer=infer)
         data,reason,_=j.events[1]
-        self.assertEqual(reason,"proposed")
+        self.assertEqual(reason,"evidence_only")
+        self.assertEqual(data["validation"],"evidence_only")
         self.assertIsNone(data["value"])
         self.assertEqual(data["evidence_refs"],[[0,15]])
         self.assertNotIn("Nunca participó",str(data))

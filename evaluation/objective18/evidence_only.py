@@ -34,7 +34,7 @@ def trace_evidence(note, journal, *, annotated_secrets=(), infer=call_local):
                          for a,b in refs) for secret in annotated_secrets):
                 reason = "privacy_withheld"
             else:
-                data, reason = payload("proposed", refs=refs), "proposed"
+                data, reason = payload("evidence_only", refs=refs), "evidence_only"
     except ControlledFailure:
         pass
     except Exception:

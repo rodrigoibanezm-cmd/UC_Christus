@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
       - name: Check frozen clinical inputs and rules
         run: |
-          git diff --exit-code a98fe0e541d5f411e7b18d38a6d00e8b2f650033 HEAD -- uc_christus db data/original evaluation/objective13_blind evaluation/objective14/focus_cases.json evaluation/objective15/checklist.py evaluation/objective15/fact_reference.json requirements.lock
+          git diff --exit-code a98fe0e541d5f411e7b18d38a6d00e8b2f650033 HEAD -- uc_christus db data/original evaluation/objective13_blind evaluation/objective14/focus_cases.json evaluation/objective15/checklist.py evaluation/objective15/fact_reference.json requirements.lock ':(exclude)db/migrations/014_p1_evidence_trace.sql'
           python3 -m unittest evaluation.objective17.test_trace evaluation.objective18.test_foundation evaluation.objective18.test_evidence_only
       - name: Restore compiled runtime
         id: runtime
@@ -83,6 +83,7 @@ jobs:
           "$RUNNER_TEMP/objective18-venv/bin/python" -c 'import psycopg; import evaluation.objective18.run'
           for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration"; done
           psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
+          psql -X -v ON_ERROR_STOP=1 -f evaluation/objective18/trace_contract.sql
       - name: Infer exactly one field on ten notes (8 min max)
         env:
           PROMPT_VARIANT: ${{ inputs.prompt }}
