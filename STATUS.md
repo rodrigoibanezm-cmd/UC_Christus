@@ -21,13 +21,14 @@ Corte: 21-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría in
 | 14 | Comprensión semántica local | Validación clínica v3 rechazada; investigación focalizada v4 rechazada | [CI completo](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50899676412): 24/30, 25/40, 443/490; 1 falso descarte y 1 falso candidato. [Diseño focal](docs/OBJETIVO14.md); CI focal 50932037409 rojo: 9/42 criterios, 10/54 hechos; v4 no aprobada. P2/P3 y etiquetas previas intactos. |
 | 15 | Checklist semántico por campo | Diseño aprobado, inferencia incompleta (cancelada) | [Contrato y evaluación](docs/OBJETIVO15.md). Seis notas, 54 hechos, sin SOS ni cambio P2/P3/etiquetas; 26 pruebas locales aprobadas (simuladas). Run 50941918261: 22/27 campos en tres notas, 0 fugas anotadas. |
 | 16 | Optimizar inferencia de una ficha | Inferencia ejecutada, exactitud no aprobada | [CI 50948484378](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50948484378): 7/9, 10 llamadas, 230,5 s; cachés guardados, cero fugas anotadas. |
-| 17 | Trazabilidad de decisiones P1 en P3 | Implementación inicial para otro estudio; integración PG pendiente | [Contrato y pruebas](docs/OBJETIVO17.md). 35 pruebas locales simuladas; no nueva inferencia. |
+| 17 | Trazabilidad de decisiones P1 en P3 | Integración PostgreSQL aprobada | [Contrato y pruebas](docs/OBJETIVO17.md). 35 pruebas locales simuladas; [CI verde](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50952861396). |
+| 18 | Diagnóstico de otro estudio en diez notas | Implementación experimental; inferencia pendiente | [Contrato](docs/OBJETIVO18.md); 38 pruebas locales, una llamada por nota, fundamento en P3, límite 15 minutos. |
 
 ## Decisiones y límites
 Multi-tenant desde ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local automático y CLI autenticada (no panel web), seis médicos ficticios, P3 permanente, MCP stdio de lectura, P4 externo. Login PostgreSQL vinculado y HMAC de RAW inmutable, no equivalen a autenticación web ni custodia clínica real. El runtime sigue siendo credencial de backend confiable. No proveedor LLM real: simulación permitida por enunciado, sin aporte incremental medido. No despliegue, datos reales, correo, EHR ni costo pagado. Benchmark fijo conocido, no validación clínica real. CA1–CA7 verificados en CI del candidato experimental, no validación de seguridad. No ampliar alcance sin autorización.
 
 ## Siguiente objetivo
-Objetivo 17 — verificar CI PostgreSQL de trazabilidad antes de correr diez notas para otro estudio. Sin inferencia nueva hasta verificar el journal; sin LLM externo, datos reales ni despliegue.
+Objetivo 18 — ejecutar manualmente diez preguntas (una por nota), con fundamento enumerado y journal P3. Revisar primero CI PostgreSQL de fundamento; no ampliar alcance. Sin LLM externo, datos reales ni despliegue.
 
 ## Auditoría del objetivo 2 — seguimiento
 Correcciones altas verificadas en CI PostgreSQL 16, incluyendo fallo inducido del journal y rollback. Auditoría independiente posterior aprobó avance; observación adicional registrada abajo.

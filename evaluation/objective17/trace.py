@@ -20,12 +20,14 @@ def payload(validation, value=None, refs=(), foundation="not_requested"):
             "foundation":foundation,"evidence_refs":[list(r) for r in refs]}
 
 class Journal:
-    def __init__(self, conn, ctx: Context, *, simulated=False):
+    def __init__(self, conn, ctx: Context, *, simulated=False, with_foundation=False):
         if conn.info.dbname != "uc_test" or conn.info.host not in (
-                "localhost","127.0.0.1","::1","/var/run/postgresql",""):
+                "localhost","127.0.0.1","::1","/var/run/postgresql","/tmp/uc-est01-pg",""):
             raise TraceError("synthetic_local_database_only")
         self.conn, self.ctx = conn, ctx
         self.versions = dict(VERSIONS, model="simulated" if simulated else VERSIONS["model"])
+        if with_foundation:
+            self.versions["prompt"] = "objective18-study-foundation-v1"
         self.run_id = None
 
     def _append(self, event, reason, data, duration=None):
@@ -80,13 +82,43 @@ def safe_decision(note, reading, annotated_secrets):
             start = i+1
     return payload("proposed",value,refs),"proposed"
 
-def trace_other_study(note, journal, *, annotated_secrets=(), infer=call_local):
+FOUNDATIONS = ("direct_assertion","explicit_negation","no_evidence","uncertain","conflicting")
+FOUNDATION_PROMPT = """
+Además del valor y la cita, elige el fundamento semántico de tu respuesta:
+direct_assertion: la nota establece participación efectiva y su estado.
+explicit_negation: la nota establece la ausencia de participación efectiva.
+no_evidence: no hay información sobre la participación de este paciente.
+uncertain: la información no permite establecer el hecho o su temporalidad.
+conflicting: existen afirmaciones incompatibles que no se pueden resolver.
+El fundamento debe corresponder a la evidencia y no incluir datos personales.
+Devuelve foundation como una de esas opciones; no agregues texto libre.
+"""
+
+def trace_other_study(note, journal, *, annotated_secrets=(), infer=call_local,
+                      with_foundation=False):
     if type(note) is not str or not 1<=len(note)<=16000:
         raise TraceError("invalid_note")
     journal.begin()  # committed before inference; no result if this fails
+    foundation = "not_requested"
+    def ask(prompt, request, schema):
+        nonlocal foundation
+        if not with_foundation:
+            return infer(prompt,request,schema)
+        # One call, same clinical question, an additional bounded rationale.
+        schema = dict(schema, properties={**schema["properties"],"foundation":{"enum":list(FOUNDATIONS)}},
+                      required=[*schema["required"],"foundation"])
+        answer = infer(prompt+FOUNDATION_PROMPT,request,schema)
+        if type(answer) is not dict or set(answer)!={"value","evidence","foundation"}:
+            return {}
+        if type(answer["foundation"]) is not str or answer["foundation"] not in FOUNDATIONS:
+            return {}
+        foundation=answer["foundation"]
+        return {k:answer[k] for k in ("value","evidence")}
     try:
-        reading = propose_field(note,FIELD,infer,shared_prefix=True)
+        reading = propose_field(note,FIELD,ask,shared_prefix=True)
         data,reason = safe_decision(note,reading,annotated_secrets)
+        if with_foundation and reason!="privacy_withheld":
+            data["foundation"]=foundation
     except Exception:
         journal.result(payload("rejected"),"technical_failure",0)
         raise TraceError("local_trace_failed") from None

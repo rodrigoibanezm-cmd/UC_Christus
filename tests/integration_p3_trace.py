@@ -84,5 +84,21 @@ class P3TraceIntegration(unittest.TestCase):
                         self.assertIsNone(payload["value"])
                         self.assertEqual(payload["evidence_refs"],[])
 
+    def test_foundation_persisted(self):
+        with psycopg.connect(autocommit=True) as conn:
+            conn.execute("SET ROLE uc_runtime")
+            ctx=Context(A,ACTOR,uuid4())
+            journal=Journal(conn,ctx,simulated=True,with_foundation=True)
+            trace_other_study("No participó",journal,with_foundation=True,
+                infer=lambda *a:{"value":{"status":"none_reported"},"evidence":["No participó"],
+                                 "foundation":"explicit_negation"})
+            with conn.transaction():
+                _context(conn,ctx)
+                foundation,prompt=conn.execute("""SELECT decision_trace->>'foundation',versions->>'prompt'
+                  FROM uc.execution_journal WHERE run_id=%s AND event_type='p1_trace_result'""",
+                  (journal.run_id,)).fetchone()
+                self.assertEqual(foundation,"explicit_negation")
+                self.assertEqual(prompt,"objective18-study-foundation-v1")
+
 if __name__=="__main__":
     unittest.main()

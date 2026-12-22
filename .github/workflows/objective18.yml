@@ -1,0 +1,112 @@
+name: Objective 18 - ten questions in P3 (15 min max)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: uc_test
+        volumes:
+          - /tmp/uc-est01-pg:/var/run/postgresql
+        options: >-
+          --health-cmd "pg_isready -U postgres -d uc_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: /tmp/uc-est01-pg
+      PGUSER: postgres
+      PGPASSWORD: local_test_only
+      PGDATABASE: uc_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check frozen clinical inputs and rules
+        run: |
+          git diff --exit-code a98fe0e541d5f411e7b18d38a6d00e8b2f650033 HEAD -- uc_christus db data/original evaluation/objective13_blind evaluation/objective14/focus_cases.json evaluation/objective15/checklist.py evaluation/objective15/fact_reference.json requirements.lock
+          python3 -m unittest evaluation.objective17.test_trace evaluation.objective18.test_foundation
+      - name: Restore compiled runtime
+        id: runtime
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/objective16-runtime
+          key: llama-b6500-a7a98e0-ubuntu24-x64-portable-avx2-v1
+      - name: Restore verified weights
+        id: weights
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/objective16-weights
+          key: qwen3-4b-q4km-7485fe6f11af29433-v1
+      - name: Require existing cache (no compilation or download)
+        env:
+          RUNTIME_HIT: ${{ steps.runtime.outputs.cache-hit }}
+          WEIGHTS_HIT: ${{ steps.weights.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          [[ "$RUNTIME_HIT" == true && "$WEIGHTS_HIT" == true ]] || { echo 'cache_missing_no_expensive_fallback'; exit 1; }
+          cd "$RUNNER_TEMP/objective16-runtime"
+          sha256sum -c SHA256SUMS
+          for feature in avx2 fma f16c; do grep -m1 '^flags' /proc/cpuinfo | grep -qw "$feature"; done
+          cd "$RUNNER_TEMP/objective16-weights"
+          echo '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5  model.gguf' | sha256sum -c -
+      - name: Prepare synthetic PostgreSQL and pinned driver
+        run: |
+          set -euo pipefail
+          test -S "$PGHOST/.s.PGSQL.5432"
+          python3 -m venv "$RUNNER_TEMP/objective18-venv"
+          "$RUNNER_TEMP/objective18-venv/bin/python" -m pip install --no-deps -r requirements.lock
+          for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration"; done
+          psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
+      - name: Infer exactly one field on ten notes (8 min max)
+        run: |
+          set -euo pipefail
+          sudo timeout --signal=TERM --kill-after=5s 480s unshare --net -- bash -c '
+            ip link set lo up
+            exec runuser -u "$SUDO_USER" -- bash "$@"
+          ' _ evaluation/objective14/isolated.sh "$RUNNER_TEMP/objective16-runtime/bin/llama-server" \
+            "$RUNNER_TEMP/objective16-weights/model.gguf" --other-study "$RUNNER_TEMP/objective18-venv/bin/python" \
+            --output objective18-results.json
+      - name: Export committed synthetic P3 events, even after interrupted inference
+        if: always()
+        run: |
+          set -euo pipefail
+          if ! psql -X -qAt -v ON_ERROR_STOP=1 -c "SELECT to_regclass('uc.execution_journal') IS NOT NULL" | grep -qx t; then
+            echo 'journal_not_initialized'
+            exit 0
+          fi
+          psql -X -qAt -v ON_ERROR_STOP=1 > objective18-p3.json <<'SQL'
+          BEGIN;
+          SET LOCAL ROLE uc_runtime;
+          SET LOCAL uc.tenant_id='10000000-0000-0000-0000-000000000001';
+          SET LOCAL uc.actor_id='20000000-0000-0000-0000-000000000001';
+          SELECT coalesce(jsonb_agg(to_jsonb(q) ORDER BY q.run_id,q.sequence),'[]'::jsonb)
+          FROM (
+            SELECT j.run_id,r.idempotency_key AS request_id,j.sequence,j.event_type,j.reason_code,
+                   j.versions,j.duration_ms,j.occurred_at,j.decision_trace
+            FROM uc.execution_journal j JOIN uc.execution_runs r USING(tenant_id,run_id)
+            WHERE EXISTS(SELECT 1 FROM uc.execution_journal e WHERE e.tenant_id=j.tenant_id
+                        AND e.run_id=j.run_id AND e.event_type='p1_trace_started')
+          ) q;
+          COMMIT;
+          SQL
+      - name: Preserve metrics and committed journal only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective18-diagnostic
+          path: |
+            objective18-results.json
+            objective18-case-map.json
+            objective18-p3.json
+          if-no-files-found: warn
+          retention-days: 7

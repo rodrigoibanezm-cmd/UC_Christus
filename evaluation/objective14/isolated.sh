@@ -22,7 +22,12 @@ for _ in $(seq 1 120); do
 done
 [[ $ready == 1 ]] || { echo 'local_model_not_ready'; exit 1; }
 echo 'Local inference ready; network namespace contains loopback only.'
-if [[ ${1:-} == --checklist-fast ]]; then
+if [[ ${1:-} == --other-study ]]; then
+  shift
+  py=$1
+  shift
+  PGHOST=/tmp/uc-est01-pg PGUSER=postgres PGPASSWORD=local_test_only PGDATABASE=uc_test "$py" -m evaluation.objective18.run "$@"
+elif [[ ${1:-} == --checklist-fast ]]; then
   shift
   python3 -m evaluation.objective16.run "$@"
 elif [[ ${1:-} == --checklist ]]; then

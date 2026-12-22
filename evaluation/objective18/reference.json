@@ -1,0 +1,12 @@
+{
+  "EST01-IB-007": {"status":"none_reported"},
+  "EST01-IB-032": {"status":"none_reported"},
+  "EST01-IB-008": {"status":"none_reported"},
+  "EST01-IB-024": {"status":"current"},
+  "EST01-IB-035": null,
+  "EST01-IB-036": null,
+  "EST01-IB-011": null,
+  "EST01-IB-040": {"status":"ended","end":{"year":2026,"month":6,"precision":"month"}},
+  "EST01-IB-002": {"status":"ended","end":{"year":2026,"month":6,"precision":"month"}},
+  "FOCUS-NEW-01": {"status":"none_reported"}
+}
