@@ -13,6 +13,7 @@ from uuid import UUID, uuid5
 
 from .privacy import PrivacyBlocked, SafeNote, VERSION, sanitize
 from .local_evidence import LocalEvidenceStore
+from .fixture_privacy import sanitize_version, VERSION as FIXTURE_VERSION
 
 
 class IngressUnavailable(Exception):
@@ -74,12 +75,12 @@ def _context(conn, ctx):
                  (str(ctx.tenant_id), str(ctx.actor_id)))
 
 
-def _event(conn, ctx, run_id, kind, reason, duration):
+def _event(conn, ctx, run_id, kind, reason, duration, privacy_version=VERSION):
     conn.execute(
         """INSERT INTO uc.execution_journal
         (tenant_id,run_id,idempotency_key,actor_id,stage,event_type,reason_code,versions,duration_ms)
         VALUES (%s,%s,%s,%s,'privacy',%s,%s,jsonb_build_object('privacy',%s::text),%s)""",
-        (ctx.tenant_id, run_id, uuid5(ctx.request_id, kind), ctx.actor_id, kind, reason, VERSION, duration),
+        (ctx.tenant_id, run_id, uuid5(ctx.request_id, kind), ctx.actor_id, kind, reason, privacy_version, duration),
     )
 
 
@@ -133,7 +134,7 @@ def _raw_anchor(ctx,run_id,raw):
 
 
 def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path,
-          *, evidence_store: LocalEvidenceStore) -> Admission:
+          *, evidence_store: LocalEvidenceStore, privacy_version=VERSION) -> Admission:
     """Connection must be idle and use a trusted non-owner runtime login.
 
     Commit ingress before processing. A terminal request is never dispatched
@@ -142,6 +143,8 @@ def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path,
     """
     # Objective 13 candidate: positive projection is not approved for
     # remote persistence. Only disposable local synthetic PG is permitted.
+    if privacy_version not in (VERSION,FIXTURE_VERSION):
+        raise IngressUnavailable("unknown_privacy_version")
     if conn.info.dbname != 'uc_test' or conn.info.host not in ('localhost','127.0.0.1','::1','/var/run/postgresql',''):
         raise IngressUnavailable('objective13_local_test_only')
     run_id = None
@@ -162,10 +165,10 @@ def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path,
                 return Admission(run_id, None, "solicitud_ya_procesada")
             try:
                 note.validate()
-                safe = sanitize(note.raw)
+                safe = sanitize(note.raw) if privacy_version==VERSION else sanitize_version(note.raw,privacy_version)
                 safe.projection_payload()
             except PrivacyBlocked as exc:
-                _event(conn, ctx, run_id, "bloqueado_privacidad", exc.reason, int((monotonic()-started)*1000))
+                _event(conn, ctx, run_id, "bloqueado_privacidad", exc.reason, int((monotonic()-started)*1000), privacy_version)
                 return Admission(run_id, None, "bloqueado_privacidad")
             except Exception:
                 _event(conn, ctx, run_id, "error_privacidad", "local_processing_error", int((monotonic()-started)*1000))
@@ -176,12 +179,15 @@ def admit(conn, ctx: Context, note: NoteInput, fallback_path: Path,
                  identifier_type,biological_sex_code,redacted_text,privacy_version,raw_anchor)
                 VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING note_id""",
                 (ctx.tenant_id, run_id, note.note_code, note.revision, note.patient_code,
-                 note.physician_id, note.identifier_type, note.sex_code, safe.text, VERSION, _raw_anchor(ctx,run_id,note.raw)),
+                 note.physician_id, note.identifier_type, note.sex_code, safe.text, privacy_version, _raw_anchor(ctx,run_id,note.raw)),
             ).fetchone()[0]
             # The local manifest must be durable before the DB can confirm privacy.
             # An orphan after rollback is not usable: recovery requires committed P3.
-            evidence_store.save(ctx.tenant_id, run_id, note_id, note.raw, safe)
-            _event(conn, ctx, run_id, "privacidad_validada", None, int((monotonic()-started)*1000))
+            if privacy_version==VERSION:
+                evidence_store.save(ctx.tenant_id, run_id, note_id, note.raw, safe)
+            else:
+                evidence_store.save(ctx.tenant_id, run_id, note_id, note.raw, safe, privacy_version=privacy_version)
+            _event(conn, ctx, run_id, "privacidad_validada", None, int((monotonic()-started)*1000), privacy_version)
         return Admission(run_id, note_id, "privacidad_validada", safe)
     except Exception:
         # Database/commit failure: no dispatch. If ingress is confirmed and
@@ -229,9 +235,11 @@ def recover_evidence(conn, ctx: Context, run_id: UUID, raw: str,
                     AND j.stage='privacy' AND j.event_type='privacidad_validada')""",
                 (ctx.tenant_id, run_id, ctx.actor_id, ctx.request_id, ctx.source_role),
             ).fetchone()
-            if row is None or row[2] != VERSION or not row[3] or not hmac.compare_digest(row[3],_raw_anchor(ctx,run_id,raw)):
+            if row is None or row[2] not in (VERSION,FIXTURE_VERSION) or not row[3] or not hmac.compare_digest(row[3],_raw_anchor(ctx,run_id,raw)):
                 raise PrivacyBlocked("evidence_recovery_denied")
-            return evidence_store.verify(ctx.tenant_id, run_id, row[0], raw, row[1])
+            if row[2]==VERSION:
+                return evidence_store.verify(ctx.tenant_id, run_id, row[0], raw, row[1])
+            return evidence_store.verify(ctx.tenant_id, run_id, row[0], raw, row[1], privacy_version=row[2])
     except PrivacyBlocked:
         raise
     except Exception:

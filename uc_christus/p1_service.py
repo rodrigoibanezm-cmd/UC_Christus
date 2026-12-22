@@ -10,6 +10,9 @@ from psycopg.types.json import Jsonb
 from .ingress import Context, _context, _fallback, _lock_run, recover_evidence
 from .privacy import VERSION as PRIVACY_VERSION
 from .p1 import VERSION, PROMPT_VERSION, P1Error, extract
+from .fixture_privacy import FixtureNote, VERSION as FIXTURE_VERSION
+from .projection import Fact, FIELDS
+from .p2 import CertifiedFact, validate_facts
 
 
 @dataclass(frozen=True)
@@ -29,11 +32,13 @@ def _event(conn, ctx, rid, eid, kind, versions, reason=None, duration=None, cost
 
 def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
             evidence_store, fallback_path, *, selector=None,
-            previous_run: UUID | None = None, reevaluation_key: UUID | None = None):
+            previous_run: UUID | None = None, reevaluation_key: UUID | None = None,
+            fixture_interpreter=None):
     """Same authenticated origin actor; explicit new key and prior evaluation
     for reevaluation. No P2, no clinical result, no implicit model calls."""
     rid, eid = origin_run, None
     owned = False
+    attempted = False
     started = monotonic()
     versions = {"p1": VERSION, "privacy": PRIVACY_VERSION, "prompt": PROMPT_VERSION,
                 "model": "none"}
@@ -44,6 +49,8 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                 or (previous_run is not None and not all(isinstance(x, UUID) for x in
                                                        (previous_run, reevaluation_key)))):
             raise P1Error("invalid_p1_context")
+        if selector is not None and fixture_interpreter is not None:
+            raise P1Error("ambiguous_interpreter")
         if selector is not None:
             from .selector import ChatSelector
             if isinstance(selector, ChatSelector):
@@ -53,6 +60,16 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
             versions["model"] = selector.model
         # Recover from committed privacy + local RAW manifest, never caller DTO.
         safe = recover_evidence(conn, ctx, origin_run, raw, evidence_store)
+        fixture_mode = type(safe) is FixtureNote
+        if fixture_mode:
+            if conn.info.dbname!="uc_test" or conn.info.host not in ("localhost","127.0.0.1","::1","/var/run/postgresql",""):
+                raise P1Error("fixture_local_database_only")
+            if fixture_interpreter is None or fixture_interpreter.model != "gemini-3.8-flash":
+                raise P1Error("fixture_interpreter_required")
+            versions.update(p1="p1-gemini-fixture-v1",privacy=FIXTURE_VERSION,
+                            prompt="gemini-json-v1",model=fixture_interpreter.model)
+        elif fixture_interpreter is not None:
+            raise P1Error("fixture_interpreter_not_authorized")
         with conn.transaction():
             _context(conn, ctx)
             note_id, sex = conn.execute("""SELECT note_id,biological_sex_code FROM uc.clinical_notes
@@ -66,11 +83,11 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                 rid = conn.execute("SELECT uc.start_run(%s,%s,%s,%s)",
                     (ctx.tenant_id,reevaluation_key,ctx.source_role,previous_run)).fetchone()[0]
             _lock_run(conn, ctx, rid)
-            existing = conn.execute("""SELECT evaluation_id,pipeline_status,note_id,study_version_id
+            existing = conn.execute("""SELECT evaluation_id,pipeline_status,note_id,study_version_id,engine_versions
                 FROM uc.evaluations WHERE tenant_id=%s AND run_id=%s""",
                 (ctx.tenant_id,rid)).fetchone()
             if existing:
-                if existing[2:] != (note_id, study_id):
+                if existing[2:4] != (note_id, study_id) or existing[4].get("privacy")!=versions["privacy"] or existing[4].get("p1")!=versions["p1"]:
                     raise P1Error("evaluation_request_conflict")
                 return P1Result(rid,existing[0],existing[1])
             eid = conn.execute("""INSERT INTO uc.evaluations
@@ -79,10 +96,28 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                 (ctx.tenant_id,rid,note_id,study_id,Jsonb(versions),
                  hashlib.sha256(safe.text.encode()).hexdigest())).fetchone()[0]
         owned = True
-        facts = list(extract(safe, sex))
         model_calls = 0
-        # The local extractor has resolved or abstained on every field.
-        # No useful model discrimination exists in this version; never invoke it.
+        cost = 0
+        if fixture_mode:
+            with conn.transaction():
+                _context(conn,ctx)
+                _lock_run(conn,ctx,rid)
+                _event(conn,ctx,rid,eid,"p1_model_started",versions)
+            attempted = True
+            facts,usage = fixture_interpreter.interpret(safe.text)
+            model_calls = 1
+            cost = usage["estimated_usd"] if usage is not None else None
+            if (type(facts) is not tuple or tuple(f.field_code for f in facts)!=FIELDS
+                or any(type(f) is not Fact or f.source!="llm_extraction"
+                    or f.state not in ("accepted","missing","conflicting")
+                    or (f.state in ("accepted","conflicting") and not f.evidence) for f in facts)):
+                raise P1Error("invalid_fixture_facts")
+            validate_facts(tuple(CertifiedFact(f.field_code,f.state,f.value,f.unit) for f in facts))
+            facts=list(facts)
+            if facts[1].state=="accepted" and sex in ("1","2") and facts[1].value!=sex:
+                facts[1]=Fact("sex","conflicting",evidence=facts[1].evidence,source="llm_extraction",audit={"reason":"metadata_conflict"})
+        else:
+            facts = list(extract(safe, sex))
         with conn.transaction():
             _context(conn, ctx)
             _lock_run(conn, ctx, rid)
@@ -107,7 +142,7 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
             conn.execute("UPDATE uc.evaluations SET pipeline_status='p1_validado' WHERE tenant_id=%s AND evaluation_id=%s",
                          (ctx.tenant_id,eid))
             _event(conn,ctx,rid,eid,"p1_completed",{**versions,"model_calls":model_calls},
-                   duration=int((monotonic()-started)*1000),cost=0 if model_calls==0 else None)
+                   duration=int((monotonic()-started)*1000),cost=cost)
         return P1Result(rid,eid,"p1_validado")
     except Exception:
         # No partial facts, no clinical result. Do not overwrite a concurrent
@@ -121,7 +156,8 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                             WHERE tenant_id=%s AND evaluation_id=%s AND pipeline_status='p1_en_curso'
                             RETURNING evaluation_id""", (ctx.tenant_id,eid)).fetchone()
                         if changed:
-                            _event(conn,ctx,rid,eid,"p1_failed",versions,"p1_execution_failed")
+                            _event(conn,ctx,rid,eid,"p1_failed",versions,"p1_execution_failed",
+                                   cost=((getattr(fixture_interpreter,"last_usage",None) or {}).get("estimated_usd") if attempted else None))
                     else:
                         # Only log on an origin belonging to this authenticated request.
                         if conn.execute("""SELECT 1 FROM uc.execution_runs WHERE tenant_id=%s AND run_id=%s

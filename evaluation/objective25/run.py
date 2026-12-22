@@ -167,11 +167,11 @@ class Gemini:
             raise ControlledFailure("gemini_response_failure") from None
 
 
-def clinical_result(note, output):
+def validated_candidates(note, output):
     if type(output) is not dict or set(output) != set(FIELDS):
         raise ControlledFailure("invalid_reading_schema")
     protocol = load_protocol()
-    facts, reasons, citations = [], {}, {}
+    facts, reasons = [], {}
     for field in FIELDS:
         item = deepcopy(output[field])
         if type(item) is not dict or set(item) != {
@@ -195,11 +195,15 @@ def clinical_result(note, output):
                 raise ControlledFailure("invalid_relative_duration")
             item["value"] = {"year":protocol.reference.year-n,"precision":"year"}
         fact, reason = check(note, field, item, allowed)
-        facts.append(fact.fact)
+        facts.append(fact)
         reasons[field] = reason
-        citations[field] = len(fact.ranges)
-    outcome = evaluate(protocol, tuple(facts))
-    return outcome, reasons, citations
+    return tuple(facts), reasons
+
+
+def clinical_result(note, output):
+    candidates, reasons = validated_candidates(note, output)
+    outcome = evaluate(load_protocol(),tuple(c.fact for c in candidates))
+    return outcome, reasons, {c.fact.field:len(c.ranges) for c in candidates}
 
 
 def summarize(rows, expected, seconds):

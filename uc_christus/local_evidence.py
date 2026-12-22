@@ -12,6 +12,7 @@ import stat
 from uuid import UUID, uuid4
 
 from .privacy import PrivacyBlocked, SafeNote, VERSION, sanitize
+from .fixture_privacy import sanitize_version
 
 MAX_MANIFEST = 2_000_000
 
@@ -20,10 +21,10 @@ def _digest(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def _record(tenant_id, run_id, note_id, raw, safe):
+def _record(tenant_id, run_id, note_id, raw, safe, version=VERSION):
     return {
         "tenant_id": str(tenant_id), "run_id": str(run_id), "note_id": str(note_id),
-        "version": VERSION, "original_sha256": _digest(raw),
+        "version": version, "original_sha256": _digest(raw),
         "safe_sha256": _digest(safe.text),
         "projection_sha256": _digest(json.dumps(safe.projection_payload(),sort_keys=True,separators=(",",":"))),
         "ranges": [asdict(span) for span in safe.ranges],
@@ -70,12 +71,12 @@ class LocalEvidenceStore:
                 raise PrivacyBlocked("invalid_evidence_manifest")
             return data
 
-    def save(self, tenant_id: UUID, run_id: UUID, note_id: UUID, raw: str, safe: SafeNote):
+    def save(self, tenant_id: UUID, run_id: UUID, note_id: UUID, raw: str, safe: SafeNote, *, privacy_version=VERSION):
         """Durable before DB commit. Never replace an existing manifest."""
-        if not isinstance(note_id, UUID) or sanitize(raw) != safe:
+        if not isinstance(note_id, UUID) or (sanitize(raw) if privacy_version==VERSION else sanitize_version(raw,privacy_version)) != safe:
             raise PrivacyBlocked("evidence_source_mismatch")
         name = self._name(tenant_id, run_id)
-        data = _encoded(_record(tenant_id, run_id, note_id, raw, safe))
+        data = _encoded(_record(tenant_id, run_id, note_id, raw, safe, privacy_version))
         if len(data) > MAX_MANIFEST:
             raise PrivacyBlocked("invalid_evidence_manifest")
         fd = self._open()
@@ -105,13 +106,13 @@ class LocalEvidenceStore:
                 os.close(fd)
 
     def verify(self, tenant_id: UUID, run_id: UUID, note_id: UUID, raw: str,
-               persisted_text: str) -> SafeNote:
+               persisted_text: str, *, privacy_version=VERSION) -> SafeNote:
         """Recompute from local RAW and compare every offset and both digests."""
         try:
-            safe = sanitize(raw)
+            safe = sanitize(raw) if privacy_version==VERSION else sanitize_version(raw,privacy_version)
             if safe.text != persisted_text or not isinstance(note_id, UUID):
                 raise PrivacyBlocked("evidence_source_mismatch")
-            expected = _encoded(_record(tenant_id, run_id, note_id, raw, safe))
+            expected = _encoded(_record(tenant_id, run_id, note_id, raw, safe, privacy_version))
             name = self._name(tenant_id, run_id)
             fd = self._open()
             try:

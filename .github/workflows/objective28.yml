@@ -1,0 +1,98 @@
+name: Objective 28 - operational Gemini synthetic pipeline
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: One candidate with contact first; full 30 after review
+        type: choice
+        options: [one, full]
+        default: one
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: uc_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d uc_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGPASSWORD: local_test_only
+      PGDATABASE: uc_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify immutable clinical rules, corpus and offline tests
+        run: |
+          set -euo pipefail
+          git diff --exit-code cb6f4a6873d3097bafe58c9cb953ca6efc1e2593 HEAD -- uc_christus/p2.py uc_christus/p2_service.py uc_christus/p1.py uc_christus/protocol_est01.json data/original evaluation/objective13_blind evaluation/objective27/approved_sha256.json requirements.lock db/migrations ':(exclude)db/migrations/015_gemini_fixture_source.sql'
+          python -m unittest tests.test_p1 tests.test_p2 tests.test_local_evidence evaluation.objective28.test_run evaluation.objective27.test_run evaluation.objective25.test_run evaluation.objective14.test_semantic
+      - name: Prepare local PostgreSQL and run fake-provider operational preflight
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/objective28-venv"
+          PY="$RUNNER_TEMP/objective28-venv/bin/python"
+          "$PY" -m pip install --no-deps -r requirements.lock
+          "$PY" -m pip check
+          for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration"; done
+          psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
+          export UC_RAW_ANCHOR_KEY="$("$PY" -c 'import secrets; print(secrets.token_hex(32))')"
+          echo "::add-mask::$UC_RAW_ANCHOR_KEY"
+          printf 'UC_RAW_ANCHOR_KEY=%s\n' "$UC_RAW_ANCHOR_KEY" >> "$GITHUB_ENV"
+          "$PY" -m evaluation.objective28.preflight
+      - name: Execute real Gemini in operational service path
+        timeout-minutes: 11
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          set -euo pipefail
+          [[ -n "$GEMINI_API_KEY" ]] || { echo 'missing_gemini_api_key'; exit 1; }
+          "$RUNNER_TEMP/objective28-venv/bin/python" -m evaluation.objective28.run --scope "$SCOPE" --output objective28-results.json
+      - name: Export bounded journal for actual run only
+        if: always()
+        run: |
+          set -euo pipefail
+          if ! psql -X -qAt -v ON_ERROR_STOP=1 -c "SELECT to_regclass('uc.execution_journal') IS NOT NULL" | grep -qx t; then exit 0; fi
+          psql -X -qAt -v ON_ERROR_STOP=1 > objective28-p3.json <<'SQL'
+          BEGIN;
+          SET LOCAL ROLE uc_runtime;
+          SET LOCAL uc.tenant_id='10000000-0000-0000-0000-000000000001';
+          SET LOCAL uc.actor_id='20000000-0000-0000-0000-000000000001';
+          SELECT coalesce(jsonb_agg(to_jsonb(q) ORDER BY q.run_id,q.sequence),'[]'::jsonb)
+          FROM (
+            SELECT j.run_id,j.sequence,j.stage,j.event_type,j.reason_code,j.duration_ms,j.cost_usd
+            FROM uc.execution_journal j JOIN uc.clinical_notes n USING(tenant_id,run_id)
+            WHERE n.privacy_version='privacy-approved-fixture-1'
+              AND n.source_note_code NOT IN ('NOTA-900','NOTA-901','NOTA-902')
+          ) q;
+          COMMIT;
+          SQL
+      - name: Preserve bounded metrics and journal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective28-operational
+          path: |
+            objective28-results.json
+            objective28-p3.json
+          if-no-files-found: warn
+          retention-days: 7
