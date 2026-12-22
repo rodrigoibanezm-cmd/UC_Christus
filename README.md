@@ -163,3 +163,6 @@ La gramática positiva del objetivo 13 tuvo cobertura insuficiente en la cohorte
 
 ## Objetivo 23 — evaluación local de GLiNER2-PII
 [Protocolo y reproducción](docs/OBJETIVO23.md). Diagnóstico de detección y preservación clínica con la cohorte sintética congelada de 40 notas, 90 fragmentos sensibles y 231 clínicos. Workflow manual [objective23.yml](.github/workflows/objective23.yml), una nota primero. Seis pruebas unitarias e instalación verificadas; inferencia real pendiente. Sin cambios de motor, datos reales, API externa ni despliegue.
+
+## Objetivo 25 — diagnóstico Gemini pagado
+[Contrato y reproducción](docs/OBJETIVO25.md). [Action manual](.github/workflows/objective25.yml), `scope: one` inicialmente, secreto `GEMINI_API_KEY`. Una llamada por nota sintética limpia congelada, reglas P2 intactas, P3 diagnóstico y métricas sin texto. 26 pruebas unitarias locales aprobadas (incluye regresiones anteriores); llamada real y validación PostgreSQL en CI pendientes. No habilita envío de datos reales, notas arbitrarias ni despliegue.
