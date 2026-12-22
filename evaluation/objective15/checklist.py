@@ -51,7 +51,7 @@ class Reading:
     calls: int
     seconds: float
 
-def extract_field(note, field, infer=call_local):
+def propose_field(note, field, infer=call_local, *, shared_prefix=False):
     start = monotonic()
     calls = 0
     proposed = ()
@@ -59,7 +59,9 @@ def extract_field(note, field, infer=call_local):
         return Reading(candidate or missing(field), reason, proposed, calls, round(monotonic()-start, 3))
     calls += 1
     try:
-        item = infer(EXTRACT + QUESTIONS[field], {"note":note},
+        prompt = EXTRACT + ("Lee la pregunta en el campo question." if shared_prefix else QUESTIONS[field])
+        payload = {"note":note,"question":QUESTIONS[field]} if shared_prefix else {"note":note}
+        item = infer(prompt, payload,
                      object_schema({"value":{"anyOf":[{"type":"null"},VALUES[field]]},"evidence":QUOTES}))
     except ControlledFailure:
         return finish("technical_failure")
@@ -76,10 +78,21 @@ def extract_field(note, field, infer=call_local):
     candidate, _, reason = assessed(note, field, {"state":"accepted", **item}, proposed)
     if reason != "accepted":
         return finish(reason)
-    calls += 1
+    return finish("proposed", candidate)
+
+def extract_field(note, field, infer=call_local):
+    start = monotonic()
+    proposal = propose_field(note, field, infer)
+    if proposal.reason != "proposed":
+        return proposal
+    candidate = proposal.candidate
+    def finish(reason, accepted=None):
+        return Reading(accepted or missing(field), reason, proposal.proposed,
+                       proposal.calls+1, round(monotonic()-start,3))
     try:
         verdict = infer(VERIFY + QUESTIONS[field],
-                        {"note":note,"value":item["value"],"evidence":item["evidence"]}, VERDICT)
+                        {"note":note,"value":candidate.fact.value,
+                         "evidence":[note[a:b] for a,b in candidate.ranges]}, VERDICT)
     except ControlledFailure:
         return finish("technical_failure")
     if type(verdict) is not dict or set(verdict) != {"verdict"}:

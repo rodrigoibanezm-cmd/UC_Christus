@@ -1,0 +1,96 @@
+name: Objective 16 - one note (15 min max)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  one-note:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check frozen data and contracts
+        run: |
+          git diff --exit-code 711691a543a861fecd2114f70d4d93c20708cdfe HEAD -- uc_christus db data/original evaluation/objective13_blind evaluation/objective14/focus_cases.json evaluation/objective15/fact_reference.json requirements.lock requirements-privacy.lock
+          python3 -m unittest evaluation.objective14.test_semantic evaluation.objective14.test_aggregate evaluation.objective14.test_semantic_v4 evaluation.objective15.test_checklist evaluation.objective16.test_checklist
+      - name: Restore compiled runtime
+        id: runtime
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/objective16-runtime
+          key: llama-b6500-a7a98e0-ubuntu24-x64-portable-avx2-v1
+      - name: Build runtime only on cache miss
+        if: steps.runtime.outputs.cache-hit != 'true'
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/objective16-runtime"
+          mkdir -p "$base/bin"
+          cd "$RUNNER_TEMP"
+          git clone --depth 1 --branch b6500 https://github.com/ggml-org/llama.cpp.git objective16-source
+          test "$(git -C objective16-source rev-parse HEAD)" = a7a98e0fffed794396b3fbad4dcdbbc184963645
+          cmake -S objective16-source -B objective16-build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON
+          cmake --build objective16-build --target llama-server -j 4
+          cp -a objective16-build/bin/. "$base/bin/"
+          cd "$base"
+          test -x bin/llama-server
+          find bin -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - name: Validate compiled runtime
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/objective16-runtime"
+          sha256sum -c SHA256SUMS
+          test -x bin/llama-server
+          for feature in avx2 fma f16c; do
+            grep -m1 '^flags' /proc/cpuinfo | grep -qw "$feature"
+          done
+      - name: Save compiled runtime immediately
+        if: steps.runtime.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/objective16-runtime
+          key: llama-b6500-a7a98e0-ubuntu24-x64-portable-avx2-v1
+      - name: Restore verified model weights
+        id: weights
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/objective16-weights
+          key: qwen3-4b-q4km-7485fe6f11af29433-v1
+      - name: Download weights only on cache miss
+        if: steps.weights.outputs.cache-hit != 'true'
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/objective16-weights"
+          curl --fail --silent --show-error --location --retry 1 --max-time 130 \
+            https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf \
+            -o "$RUNNER_TEMP/objective16-weights/model.gguf"
+      - name: Verify model hash even on cache hit
+        run: |
+          cd "$RUNNER_TEMP/objective16-weights"
+          echo '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5  model.gguf' | sha256sum -c -
+      - name: Save verified weights immediately
+        if: steps.weights.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/objective16-weights
+          key: qwen3-4b-q4km-7485fe6f11af29433-v1
+      - name: Infer one note with no outbound network (8 min max)
+        run: |
+          set -euo pipefail
+          sudo timeout --signal=TERM --kill-after=5s 480s unshare --net -- bash -c '
+            ip link set lo up
+            exec runuser -u "$SUDO_USER" -- bash "$@"
+          ' _ evaluation/objective14/isolated.sh "$RUNNER_TEMP/objective16-runtime/bin/llama-server" \
+            "$RUNNER_TEMP/objective16-weights/model.gguf" --checklist-fast --output objective16-results.json
+      - name: Preserve metrics and partial progress only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective16-metrics
+          path: objective16-results.json
+          if-no-files-found: warn
+          retention-days: 7

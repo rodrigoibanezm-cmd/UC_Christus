@@ -23,6 +23,8 @@ Aplicar la metodología de diseño antes de implementar. AGENTS.md conserva regl
 7. Manejar errores explícitamente; límites de tiempo y reintentos acotados, idempotencia en ingreso y avisos, observabilidad sin datos sensibles. No ocultar fallos ni simular éxito.
 8. Mantener dependencias fijadas mediante lockfiles, configuración por entorno y ejemplo de variables sin secretos. Revisar vulnerabilidades y licencias. No introducir servicios pagados sin registrar costo y necesidad.
 
+**Presupuesto de Actions experimentales:** máximo 15 minutos por job y una nota primero para medir inferencia; reutilizar cachés de binarios/pesos públicos versionados, nunca datos clínicos. Ampliar tamaño, tiempo o reejecutar workflows históricos largos sólo con autorización explícita. Registrar progreso parcial, duración y costo cuando esté disponible.
+
 ## 4. Seguridad y privacidad
 - Sólo datos ficticios. Anonimización local antes de cualquier envío externo; bloquear si no se puede garantizar el control previsto. No desplegar originales, etiquetas ni mapas de identidad.
 - Decisión de diseño de privacidad (objetivos 13–14): preferir contrato positivo por estudio, denegar por defecto texto y campos no autorizados, y limitar la proyección a hechos tipados y evidencia mínima literal, contextual y segura. No asumir que ausencia de detección de PII autoriza texto libre. Ver [decisión y checklist](docs/OBJETIVO13.md) y [corrección semántica](docs/OBJETIVO14.md). La experimentación local puede usar pesos descargados en runner aislado con datos ficticios; ningún envío de notas a proveedor externo.
