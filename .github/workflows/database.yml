@@ -74,6 +74,10 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f db/tests/clinical.sql
           psql -X -v ON_ERROR_STOP=1 -f db/tests/p3_atomic.sql
           psql -X -v ON_ERROR_STOP=1 -f db/tests/certification.sql
+      - name: P3 experimental decision trace (no model)
+        run: |
+          python -m unittest evaluation.objective17.test_trace
+          python -m tests.integration_p3_trace
       - name: Local privacy and P3 integration
         run: python -m tests.integration_privacy
       - name: P1 factual certification and concurrent sessions
