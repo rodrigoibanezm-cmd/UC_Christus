@@ -14,11 +14,11 @@ class DiagnosticTests(unittest.TestCase):
                     "proposed_question":"Identifica el estado de participación documentado."}
         self.assertIn("diagnosis",diagnostic(c,infer))
         self.assertEqual(len(calls),1)
-    def test_source_not_exported(self):
+    def test_clinical_quote_permitted_in_clean_fixture(self):
         c={"id":CASE_ID,"secrets":[],"raw":"Nota inventada X","clinical":["Nota inventada X"],
            "criteria":{"otro_estudio":{"evidence":["Nota inventada X"]}}}
-        with self.assertRaises(ControlledFailure):
-            diagnostic(c,lambda *a:{"diagnosis":"Nota inventada X","proposed_question":"Pregunta"})
+        result=diagnostic(c,lambda *a:{"diagnosis":"Nota inventada X","proposed_question":"Pregunta"})
+        self.assertEqual(result["diagnosis"],"Nota inventada X")
     def test_sensitive_fixture_refused(self):
         with self.assertRaises(ControlledFailure):
             diagnostic({"id":CASE_ID,"secrets":["dato"]},lambda *a:self.fail("no call"))

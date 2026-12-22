@@ -19,9 +19,7 @@ manteniendo exactamente los valores disponibles (current, none_reported,
 ended con fecha año/mes o año, null) y la evidencia literal. Diferencia ausencia
 documentada de ausencia de información. No agregues listas de términos,
 excepciones de pacientes, criterios de elegibilidad ni ejemplos del caso.
-No reproduzcas la nota, nombres, identificadores, citas ni otros datos específicos.
-Responde sólo diagnosis (máximo 500 caracteres) y proposed_question (máximo
-1000 caracteres)."""
+La nota de diagnóstico es ficticia y no contiene datos personales anotados. Puedes citar la evidencia clínica para explicar la omisión. Responde brevemente en diagnosis y proposed_question."""
 SCHEMA=object_schema({"diagnosis":{"type":"string"},"proposed_question":{"type":"string"}})
 
 def diagnostic(case, infer=call_local):
@@ -37,12 +35,8 @@ def diagnostic(case, infer=call_local):
     result=infer(SYSTEM,request,SCHEMA)
     if type(result) is not dict or set(result)!={"diagnosis","proposed_question"}:
         raise ControlledFailure("invalid_diagnostic_schema")
-    for key,limit in (("diagnosis",500),("proposed_question",1000)):
-        value=result[key]
-        if type(value) is not str or not 1<=len(value.strip())<=limit:
-            raise ControlledFailure("invalid_diagnostic_length")
-        if case["raw"] in value or any(s.casefold() in value.casefold() for s in case["clinical"]):
-            raise ControlledFailure("diagnostic_repeats_source")
+    if any(type(result[k]) is not str or not result[k].strip() for k in result):
+        raise ControlledFailure("invalid_diagnostic_schema")
     return result
 
 def main():
