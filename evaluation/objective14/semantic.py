@@ -95,9 +95,9 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         raise ControlledFailure("redirect_refused")
 
-def call_local(system, payload, schema, deep=False):
+def call_local(system, payload, schema, deep=False, *, history=()):
     body = json.dumps({"model":"local","messages":[{"role":"system","content":system},
-        {"role":"user","content":json.dumps(payload, ensure_ascii=False)}],
+        *history, {"role":"user","content":json.dumps(payload, ensure_ascii=False)}],
         "temperature":0,"seed":42,"max_tokens":3072 if deep else 1536,"stream":False,
         "chat_template_kwargs":{"enable_thinking":deep},
         "response_format":{"type":"json_object","schema":schema}}, ensure_ascii=False).encode()

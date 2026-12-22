@@ -10,3 +10,10 @@ En esta prueba retrospectiva se revela la referencia deliberadamente; no se punt
 Action manual de una llamada, 6 minutos de job máximo, 3 de inferencia máximo. Reutiliza ambos cachés o falla sin descargar. 3/3 pruebas de contrato locales aprobadas. Inferencia pendiente.
 
 [Run 50957867241](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50957867241): Qwen respondió en 145,7 s; el filtro experimental descartó la respuesta por repetir un fragmento clínico de la nota limpia. Por indicación del usuario se elimina dicho filtro y los límites artificiales de caracteres sólo en el diagnóstico retrospectivo. La ficha sigue fijada y sin fragmentos personales anotados. Nueva inferencia pendiente.
+
+## Corrección metodológica: conversación real
+[Run 50959572449](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50959572449) verde técnico: la explicación retrospectiva reconoció la negación, pero devolvió la misma pregunta. El usuario exige reproducir el error antes de revelar la respuesta.
+- Primera llamada: misma ficha EST01-IB-032, un único check de otro estudio, prompt y esquema exactos del objetivo 18, sin respuesta esperada ni historial artificial.
+- Si falla el valor, segunda llamada: misma conversación (mensaje de usuario y respuesta real del asistente), resultado esperado y evidencia, preguntando por qué lo omitió y cómo mejorar la pregunta. Si acierta, registrar y detenerse; no fabricar un error.
+- Guardar primera respuesta inmediatamente y segunda cuando llega, aun si después se interrumpe. Nada se aplica al extractor. El parámetro opcional de historial del cliente local conserva las llamadas históricas sin cambio cuando está vacío.
+- Dos llamadas máximo, 8 minutos de job/5 de inferencia máximo, caché obligatorio. 21 pruebas de contrato locales aprobadas; nueva inferencia pendiente.

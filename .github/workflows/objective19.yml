@@ -1,4 +1,4 @@
-name: Objective 19 - Qwen prompt diagnostic (6 min max)
+name: Objective 19 - Qwen prompt diagnostic (8 min max)
 on:
   workflow_dispatch:
 permissions:
@@ -6,7 +6,7 @@ permissions:
 jobs:
   diagnostic:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,10 +37,10 @@ jobs:
           for feature in avx2 fma f16c; do grep -m1 '^flags' /proc/cpuinfo | grep -qw "$feature"; done
           cd "$RUNNER_TEMP/objective16-weights"
           echo '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5  model.gguf' | sha256sum -c -
-      - name: Ask Qwen to critique its prior response (3 min max)
+      - name: Ask Qwen to critique its prior response (5 min max)
         run: |
           set -euo pipefail
-          sudo timeout --signal=TERM --kill-after=5s 180s unshare --net -- bash -c '
+          sudo timeout --signal=TERM --kill-after=5s 300s unshare --net -- bash -c '
             ip link set lo up
             exec runuser -u "$SUDO_USER" -- bash "$@"
           ' _ evaluation/objective14/isolated.sh "$RUNNER_TEMP/objective16-runtime/bin/llama-server" \

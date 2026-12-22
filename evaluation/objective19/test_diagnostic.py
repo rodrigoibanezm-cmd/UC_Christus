@@ -1,24 +1,38 @@
+import json
 import unittest
-from .run import diagnostic, CASE_ID, ControlledFailure
+from .run import diagnostic, CASE_ID, ControlledFailure, SYSTEM, FIRST_SCHEMA
+
+CASE={"id":CASE_ID,"secrets":[],"raw":"Nota ficticia",
+      "criteria":{"otro_estudio":{"evidence":["Nota ficticia"]}}}
 
 class DiagnosticTests(unittest.TestCase):
-    def test_only_one_call_and_prior_answer(self):
-        c={"id":CASE_ID,"secrets":[],"raw":"Nota inventada X","clinical":["Nota inventada X"],
-           "criteria":{"otro_estudio":{"evidence":["Nota inventada X"]}}}
+    def test_actual_error_then_followup(self):
+        first={"value":None,"evidence":[],"foundation":"no_evidence"}
         calls=[]
-        def infer(system,payload,schema):
-            calls.append(payload)
-            self.assertIsNone(payload["prior_answer"]["value"])
-            self.assertEqual(payload["reference"]["value"],{"status":"none_reported"})
-            return {"diagnosis":"Confusión entre negación y ausencia de datos.",
-                    "proposed_question":"Identifica el estado de participación documentado."}
-        self.assertIn("diagnosis",diagnostic(c,infer))
-        self.assertEqual(len(calls),1)
-    def test_clinical_quote_permitted_in_clean_fixture(self):
-        c={"id":CASE_ID,"secrets":[],"raw":"Nota inventada X","clinical":["Nota inventada X"],
-           "criteria":{"otro_estudio":{"evidence":["Nota inventada X"]}}}
-        result=diagnostic(c,lambda *a:{"diagnosis":"Nota inventada X","proposed_question":"Pregunta"})
-        self.assertEqual(result["diagnosis"],"Nota inventada X")
+        def infer(system,payload,schema,**kwargs):
+            calls.append((system,payload,schema,kwargs))
+            if len(calls)==1:
+                self.assertEqual(payload["note"],CASE["raw"])
+                self.assertEqual(set(payload),{"note","question"})
+                self.assertEqual(schema,FIRST_SCHEMA)
+                self.assertEqual(system,SYSTEM)
+                return first
+            history=kwargs["history"]
+            self.assertEqual(json.loads(history[1]["content"]),first)
+            self.assertEqual(json.loads(history[0]["content"]),calls[0][1])
+            self.assertEqual(payload["correct_answer"]["value"],{"status":"none_reported"})
+            return {"diagnosis":"Negación omitida","proposed_question":"Pregunta alternativa"}
+        result=diagnostic(CASE,infer)
+        self.assertEqual(len(calls),2)
+        self.assertEqual(result["first_response"],first)
+        self.assertEqual(result["status"],"diagnostic_only")
+
+    def test_correct_first_not_forced_to_fail(self):
+        result=diagnostic(CASE,lambda *a:{"value":{"status":"none_reported"},
+                                          "evidence":["Nota ficticia"],"foundation":"explicit_negation"})
+        self.assertEqual(result["status"],"first_correct")
+        self.assertEqual(result["calls"],1)
+
     def test_sensitive_fixture_refused(self):
         with self.assertRaises(ControlledFailure):
-            diagnostic({"id":CASE_ID,"secrets":["dato"]},lambda *a:self.fail("no call"))
+            diagnostic(dict(CASE,secrets=["dato"]),lambda *a:self.fail("no call"))
