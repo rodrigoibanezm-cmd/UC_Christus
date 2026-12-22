@@ -1,0 +1,2635 @@
+{
+  "source_run": 51128448519,
+  "source_commit": "11caef5c1f61a976c43d122f97730c120ab32702",
+  "model": "gemini-3.8-flash",
+  "scope": "full",
+  "summary": {
+    "expected": 30,
+    "completed": 30,
+    "correct": 30,
+    "criteria_correct": 210,
+    "criteria_total": 210,
+    "journal_events": 150,
+    "api_attempts": 30,
+    "false_discards": 0,
+    "false_candidates": 0,
+    "invalid_or_failed": 0,
+    "contact_sections_removed_offline": 10,
+    "contact_cases_evaluated": 5,
+    "estimated_total_usd": "0.09164085",
+    "seconds": 172.213,
+    "gate_pass": true
+  },
+  "rows": [
+    {
+      "status": "evaluated",
+      "expected": "candidato",
+      "actual": "candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-003",
+      "run_id": "bac64855-3882-4721-89a6-2bf79bc240dd",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 963,
+          "candidatesTokenCount": 380,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00214725",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 3.326,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "outside_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-005",
+      "run_id": "f2ad9981-ee1e-4b37-97e4-eeaf36be0f0f",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 964,
+          "candidatesTokenCount": 386,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00217050",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 3.366,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "candidato",
+      "actual": "candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "age_not_applicable"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-006",
+      "run_id": "558aa461-f217-49ee-b88b-b6be91be2b96",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 962,
+          "candidatesTokenCount": 691,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00331275",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 4.936,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "outside_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "age_not_applicable"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-009",
+      "run_id": "abf3dd39-0df3-4e84-b3f3-4010023df41b",
+      "contact_removed": true,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 964,
+          "candidatesTokenCount": 690,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00331050",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.407,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "candidato",
+      "actual": "candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "age_not_applicable"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-010",
+      "run_id": "b9108705-9c51-4259-a88a-340fe6303033",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 963,
+          "candidatesTokenCount": 691,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00331350",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.605,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "current_study"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-012",
+      "run_id": "0cf170ba-b113-43bb-9340-efbd13fe917a",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 966,
+          "candidatesTokenCount": 691,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00331575",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.773,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "different_diagnosis"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "age_not_applicable"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-014",
+      "run_id": "ace9ad48-08ed-465b-a910-e0fc5101d739",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 958,
+          "candidatesTokenCount": 681,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00327225",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 6.072,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "revisar",
+      "actual": "revisar",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "age_not_applicable"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "sin_info",
+          "expected": "sin_info",
+          "reason": "missing_fact"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "not_found"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 0
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-015",
+      "run_id": "be179692-7ef4-4e23-b7dc-019a01777311",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 970,
+          "candidatesTokenCount": 678,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00327000",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.419,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "revisar",
+      "actual": "revisar",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "sin_info",
+          "expected": "sin_info",
+          "reason": "missing_fact"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-017",
+      "run_id": "2dc18ead-355a-4a6d-9913-eb5eb568fa21",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 962,
+          "candidatesTokenCount": 693,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00332025",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.383,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "revisar",
+      "actual": "revisar",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "sin_info",
+          "expected": "sin_info",
+          "reason": "missing_fact"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "not_found",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 0,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-019",
+      "run_id": "74e803cd-71e3-4762-8b5d-55283c911cb3",
+      "contact_removed": true,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 918,
+          "candidatesTokenCount": 691,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 158,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00317310",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 6.339,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "minimum_duration_not_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "negative_pregnancy"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "accepted",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 1,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-020",
+      "run_id": "1f20b139-e4ca-40ba-ba7e-e9c915d23b40",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 963,
+          "candidatesTokenCount": 701,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00335100",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 10.702,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "outside_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "negative_pregnancy"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "accepted",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 1,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-021",
+      "run_id": "50c7147d-3fff-4930-be6e-0758b02a26f7",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 964,
+          "candidatesTokenCount": 696,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00333300",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 6.195,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "candidato",
+      "actual": "candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-022",
+      "run_id": "ac5f70de-f9b7-40e9-96f0-06252458cd93",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 961,
+          "candidatesTokenCount": 385,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00216450",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 4.571,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "revisar",
+      "actual": "revisar",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "sin_info",
+          "expected": "sin_info",
+          "reason": "missing_fact"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "age_not_applicable"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "not_found",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 0,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-024",
+      "run_id": "cae05478-3cc6-49bc-9e81-690e731962be",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 954,
+          "candidatesTokenCount": 649,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00314925",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.355,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "revisar",
+      "actual": "revisar",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "sin_info",
+          "expected": "sin_info",
+          "reason": "missing_fact"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "age_not_applicable"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "not_found",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 0,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-025",
+      "run_id": "e33f7fe6-ce6c-48e6-a5b0-7f3cacdd8ad2",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 967,
+          "candidatesTokenCount": 370,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00211275",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 3.779,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "current_study"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-026",
+      "run_id": "ab98d379-d412-4400-896c-46a63c8abeae",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 968,
+          "candidatesTokenCount": 388,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00218100",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 4.342,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "outside_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "pregnancy_present"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "accepted",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 1,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-027",
+      "run_id": "0ea22873-c7dc-408a-8b70-ebb5dfd08bb4",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 973,
+          "candidatesTokenCount": 703,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00336600",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.53,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "negative_pregnancy"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "current_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "accepted",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 1,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-028",
+      "run_id": "7092fce0-03c5-4a9d-8e39-758a1a42b55a",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 967,
+          "candidatesTokenCount": 705,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00336900",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.322,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "candidato",
+      "actual": "candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "negative_pregnancy"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "accepted",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 1,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-032",
+      "run_id": "6853ec07-aff4-44e6-a2e9-7c057084cd87",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 966,
+          "candidatesTokenCount": 696,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00333450",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 8.161,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "candidato",
+      "actual": "candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "outside_lookback"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-035",
+      "run_id": "da2fd29c-03b7-4016-950a-8183eee65bdc",
+      "contact_removed": true,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 974,
+          "candidatesTokenCount": 741,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00350925",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 10.5,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "candidato",
+      "actual": "candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "negative_pregnancy"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "accepted",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 1,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-038",
+      "run_id": "4f645703-941e-4374-b93f-454a89f0ab77",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 964,
+          "candidatesTokenCount": 698,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00334050",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.147,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "below_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-044",
+      "run_id": "096bd88c-fe29-4b6e-8780-d4ecf26fa8a7",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 962,
+          "candidatesTokenCount": 693,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00332025",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 4.825,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "revisar",
+      "actual": "revisar",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "sin_info",
+          "expected": "sin_info",
+          "reason": "missing_fact"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "not_found",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 0,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-045",
+      "run_id": "ac9ebb01-34f7-4ff4-ba15-0aee65426f26",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 952,
+          "candidatesTokenCount": 670,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00322650",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 8.431,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "below_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-047",
+      "run_id": "c9534397-6146-4d79-886a-bfc3f1bbb183",
+      "contact_removed": true,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 958,
+          "candidatesTokenCount": 691,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00330975",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.991,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "candidato",
+      "actual": "candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "negative_pregnancy"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "accepted",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 1,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-049",
+      "run_id": "3641c059-2eb4-4919-ad2f-a866268237b1",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 971,
+          "candidatesTokenCount": 382,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00216075",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 4.591,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "candidato",
+      "actual": "candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "age_not_applicable"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-051",
+      "run_id": "a550493d-6f9c-40fc-a46f-aeee1ef64960",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 965,
+          "candidatesTokenCount": 695,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00333000",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.823,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "candidato",
+      "actual": "candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "age_not_applicable"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "outside_lookback"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-052",
+      "run_id": "bfd478ea-f5a5-4699-b5f1-14d02be9aa71",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 976,
+          "candidatesTokenCount": 736,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00349200",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.753,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "age_not_applicable"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "current_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-055",
+      "run_id": "f93f6f72-431e-40a5-8332-8476d188bdf7",
+      "contact_removed": true,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 960,
+          "candidatesTokenCount": 389,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00217875",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 4.75,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "outside_range"
+        },
+        "diagnostico": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "minimum_duration_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-059",
+      "run_id": "dcef9373-ab79-4f66-a7ad-5c6148857a3e",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 962,
+          "candidatesTokenCount": 738,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00348900",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 5.706,
+      "journal_events": 5
+    },
+    {
+      "status": "evaluated",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "correct": true,
+      "criteria_correct": 7,
+      "criteria": {
+        "edad": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "diagnostico": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "minimum_duration_not_met"
+        },
+        "hba1c": {
+          "actual": "cumple",
+          "expected": "cumple",
+          "reason": "within_range"
+        },
+        "embarazo": {
+          "actual": "no_aplica",
+          "expected": "no_aplica",
+          "reason": "male_sex"
+        },
+        "renal": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "at_or_above_threshold"
+        },
+        "insulina": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "current_non_use"
+        },
+        "otro_estudio": {
+          "actual": "no_cumple",
+          "expected": "no_cumple",
+          "reason": "no_study_reported"
+        }
+      },
+      "field_reasons": {
+        "age": "accepted",
+        "sex": "accepted",
+        "diagnosis_type": "accepted",
+        "diagnosis_date": "accepted",
+        "hba1c": "accepted",
+        "vfg": "accepted",
+        "pregnancy": "not_found",
+        "insulin_current": "accepted",
+        "other_study": "accepted"
+      },
+      "citations": {
+        "age": 1,
+        "sex": 1,
+        "diagnosis_type": 1,
+        "diagnosis_date": 1,
+        "hba1c": 1,
+        "vfg": 1,
+        "pregnancy": 0,
+        "insulin_current": 1,
+        "other_study": 1
+      },
+      "invalid_fields": 0,
+      "id": "NOTA-060",
+      "run_id": "3541f45c-b62d-4e09-b1e8-9ef8e5f849c8",
+      "contact_removed": false,
+      "usage": {
+        "tokens": {
+          "promptTokenCount": 958,
+          "candidatesTokenCount": 693,
+          "thoughtsTokenCount": 0,
+          "cachedContentTokenCount": 0,
+          "toolUsePromptTokenCount": 0
+        },
+        "estimated_usd": "0.00331725",
+        "rate_date_utc": "2026-12-22",
+        "usd_per_million_input": "0.75",
+        "usd_per_million_output": "3.75",
+        "usd_per_million_cached": "0.075"
+      },
+      "api_attempts": 1,
+      "seconds": 4.684,
+      "journal_events": 5
+    }
+  ]
+}
