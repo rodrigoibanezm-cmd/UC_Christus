@@ -8,6 +8,8 @@ from uuid import UUID, uuid4
 import psycopg
 from uc_christus.ingress import Context, _context
 from evaluation.objective17.trace import Journal, trace_other_study, TraceError, FOUNDATIONS
+from evaluation.objective18.example_prompt import infer_example, VERSION
+from evaluation.objective14.semantic import call_local
 
 ROOT=Path(__file__).resolve().parents[2]
 TENANT=UUID("10000000-0000-0000-0000-000000000001")
@@ -43,7 +45,10 @@ def summarize(rows, elapsed):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--prompt",choices=("original","example"),default="original")
     args=parser.parse_args()
+    infer = infer_example if args.prompt == "example" else call_local
+    print("PROMPT "+args.prompt,flush=True)
     rows=[]
     mapping=[]
     start=monotonic()
@@ -54,8 +59,10 @@ def main():
             mapping.append({"case_id":case["id"],"request_id":str(ctx.request_id)})
             args.output.with_name("objective18-case-map.json").write_text(json.dumps(mapping,indent=2)+"\n")
             journal=Journal(conn,ctx,with_foundation=True)
+            if args.prompt == "example":
+                journal.versions["prompt"]=VERSION
             trace_other_study(case["raw"],journal,annotated_secrets=case.get("secrets",()),
-                              with_foundation=True)
+                              with_foundation=True,infer=infer)
             events=read_trace(conn,ctx,journal.run_id)
             if [r[1] for r in events]!=["recibido","p1_trace_started","p1_trace_result"]:
                 raise TraceError("incomplete_committed_trace")

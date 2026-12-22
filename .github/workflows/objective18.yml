@@ -1,6 +1,12 @@
-name: Objective 18 - ten questions in P3 (15 min max)
+name: Objective 18/20 - one check on ten notes (15 min max)
 on:
   workflow_dispatch:
+    inputs:
+      prompt:
+        description: Prompt under test (example = objective 20)
+        type: choice
+        options: [example, original]
+        default: example
 permissions:
   contents: read
 jobs:
@@ -73,6 +79,8 @@ jobs:
           for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration"; done
           psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
       - name: Infer exactly one field on ten notes (8 min max)
+        env:
+          PROMPT_VARIANT: ${{ inputs.prompt }}
         run: |
           set -euo pipefail
           sudo timeout --signal=TERM --kill-after=5s 480s unshare --net -- bash -c '
@@ -80,7 +88,7 @@ jobs:
             exec runuser -u "$SUDO_USER" -- bash "$@"
           ' _ evaluation/objective14/isolated.sh "$RUNNER_TEMP/objective16-runtime/bin/llama-server" \
             "$RUNNER_TEMP/objective16-weights/model.gguf" --other-study "$RUNNER_TEMP/objective18-venv/bin/python" \
-            --output objective18-results.json
+            --output objective18-results.json --prompt "$PROMPT_VARIANT"
       - name: Export committed synthetic P3 events, even after interrupted inference
         if: always()
         run: |
