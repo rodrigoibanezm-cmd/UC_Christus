@@ -8,9 +8,21 @@ shift 2
 [[ $(ip -o link show | cut -d: -f2 | tr -d " ") == lo ]]
 [[ $(ip route show | wc -l) == 0 ]]
 export LD_LIBRARY_PATH="$(dirname "$binary")"
-"$binary" --host 127.0.0.1 --port 8080 --model "$model" --ctx-size 8192   --threads 4 --parallel 1 --n-gpu-layers 0 --jinja   --chat-template-kwargs '{"enable_thinking":false}' >/dev/null 2>&1 &
+context=8192
+extra_args=()
+if [[ ${UC_EXPERIMENT_MODEL:-qwen} == gemma ]]; then
+  context=4096
+  extra_args+=(--alias local)
+fi
+"$binary" --host 127.0.0.1 --port 8080 --model "$model" --ctx-size "$context" --threads 4 --parallel 1 --n-gpu-layers 0 --jinja --chat-template-kwargs '{"enable_thinking":false}' "${extra_args[@]}" >/dev/null 2>&1 &
 server=$!
-trap 'kill "$server" 2>/dev/null || true' EXIT
+cleanup() {
+  if [[ ${UC_EXPERIMENT_MODEL:-qwen} == gemma && -r /proc/$server/status ]]; then
+    awk '/^VmHWM:/ {print "MODEL_PEAK_RSS_KIB " $2}' "/proc/$server/status" || true
+  fi
+  kill "$server" 2>/dev/null || true
+}
+trap cleanup EXIT
 ready=0
 for _ in $(seq 1 120); do
   if curl --noproxy '*' -fsS http://127.0.0.1:8080/health >/dev/null 2>&1; then

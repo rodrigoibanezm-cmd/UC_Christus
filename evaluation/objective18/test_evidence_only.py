@@ -31,6 +31,19 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(j.events[1][1],reason)
             self.assertEqual(j.events[1][0]["evidence_refs"],[])
 
+    def test_minimal_reference(self):
+        from evaluation.objective18.scoring import minimal_match
+        note = "No usa insulina. Nunca participó; su hermano sí"
+        start = note.index("Nunca participó")
+        end = start + len("Nunca participó")
+        self.assertTrue(minimal_match(note,[(start,end)],"Nunca participó"))
+        self.assertFalse(minimal_match(note,[(0,15),(start,end)],"Nunca participó"))
+        self.assertFalse(minimal_match(note,[(start,len(note))],"Nunca participó"))
+        self.assertFalse(minimal_match(note,[(start,end-1)],"Nunca participó"))
+        self.assertTrue(minimal_match("Nunca participó.",[(0,16)],"Nunca participó"))
+        self.assertTrue(minimal_match(note,[],None))
+        self.assertFalse(minimal_match(note,[(start,end)],None))
+
     def test_reference(self):
         self.assertTrue(matches_reference("Nunca participó",[(0,15)],"Nunca participó"))
         self.assertFalse(matches_reference("Nunca participó",[(6,15)],"Nunca participó"))

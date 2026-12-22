@@ -1,7 +1,12 @@
-name: Objective 18/20/21 - one check on ten notes (15 min max)
+name: Objective 18/20/21/22 - local model comparison (15 min max)
 on:
   workflow_dispatch:
     inputs:
+      model:
+        description: Local model (Gemma = objective 22)
+        type: choice
+        options: [qwen, gemma]
+        default: qwen
       prompt:
         description: Prompt under test (example = objective 20)
         type: choice
@@ -46,20 +51,24 @@ jobs:
         run: |
           git diff --exit-code a98fe0e541d5f411e7b18d38a6d00e8b2f650033 HEAD -- uc_christus db data/original evaluation/objective13_blind evaluation/objective14/focus_cases.json evaluation/objective15/checklist.py evaluation/objective15/fact_reference.json requirements.lock ':(exclude)db/migrations/014_p1_evidence_trace.sql'
           git diff --exit-code 11e9697f77aea042cc8beb7fdbcc5daa8a636279 HEAD -- db/migrations/014_p1_evidence_trace.sql
+          git diff --exit-code 8bf6eac94c823eb692064fa83e6078d20949c6db HEAD -- evaluation/objective18/evidence_only.py evaluation/objective18/evidence_reference.json evaluation/objective18/reference.json evaluation/objective14/semantic.py evaluation/objective17/trace.py
           python3 -m unittest evaluation.objective17.test_trace evaluation.objective18.test_foundation evaluation.objective18.test_evidence_only
-      - name: Restore compiled runtime
+      - name: Restore compiled Qwen runtime
+        if: inputs.model == 'qwen'
         id: runtime
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/objective16-runtime
           key: llama-b6500-a7a98e0-ubuntu24-x64-portable-avx2-v1
-      - name: Restore verified weights
+      - name: Restore verified Qwen weights
+        if: inputs.model == 'qwen'
         id: weights
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/objective16-weights
           key: qwen3-4b-q4km-7485fe6f11af29433-v1
-      - name: Require existing cache (no compilation or download)
+      - name: Require existing Qwen cache (no compilation or download)
+        if: inputs.model == 'qwen'
         env:
           RUNTIME_HIT: ${{ steps.runtime.outputs.cache-hit }}
           WEIGHTS_HIT: ${{ steps.weights.outputs.cache-hit }}
@@ -71,6 +80,55 @@ jobs:
           for feature in avx2 fma f16c; do grep -m1 '^flags' /proc/cpuinfo | grep -qw "$feature"; done
           cd "$RUNNER_TEMP/objective16-weights"
           echo '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5  model.gguf' | sha256sum -c -
+          printf 'MODEL_BINARY=%s\nMODEL_WEIGHTS=%s\n' "$RUNNER_TEMP/objective16-runtime/bin/llama-server" "$RUNNER_TEMP/objective16-weights/model.gguf" >> "$GITHUB_ENV"
+      - name: Validate Gemma experiment and runner resources
+        if: inputs.model == 'gemma'
+        env:
+          PROMPT_VARIANT: ${{ inputs.prompt }}
+        run: |
+          set -euo pipefail
+          [[ "$PROMPT_VARIANT" == evidence ]] || { echo 'gemma_requires_evidence'; exit 1; }
+          free -m
+          df -h "$RUNNER_TEMP"
+          nproc
+          for feature in avx2 fma f16c; do grep -m1 '^flags' /proc/cpuinfo | grep -qw "$feature"; done
+      - name: Restore Gemma public artifacts
+        if: inputs.model == 'gemma'
+        id: gemma_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/objective22-public
+          key: gemma4-e4b-q4-0-a555b900-llama-b12531-5c1bf73c
+      - name: Download pinned public weights and runtime on cache miss
+        if: inputs.model == 'gemma' && steps.gemma_cache.outputs.cache-hit != 'true'
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/objective22-public"
+          cd "$RUNNER_TEMP/objective22-public"
+          curl --fail --silent --show-error --location --retry 1 --max-time 45 \
+            https://github.com/ggml-org/llama.cpp/releases/download/b12531/llama-b12531-bin-ubuntu-x64.tar.gz -o runtime.tar.gz
+          curl --fail --silent --show-error --location --retry 1 --max-time 165 \
+            https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/51db8454ac67b58ed848e54d4111be2ad16ba4bf/gemma-4-E4B-it-Q4_0.gguf -o model.gguf
+      - name: Verify Gemma hashes and prepare exact runtime
+        if: inputs.model == 'gemma'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/objective22-public"
+          echo '5c1bf73c8c338d7934bbe7b43827496685f69b2e2afce2de9c536f755dd94a20  runtime.tar.gz' | sha256sum -c -
+          echo 'a555b900214b477d8880e7832e0b8925e139b0159640036b09fe472b6f2097f2  model.gguf' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/objective22-runtime"
+          tar -xzf runtime.tar.gz -C "$RUNNER_TEMP/objective22-runtime"
+          binary="$(find "$RUNNER_TEMP/objective22-runtime" -name llama-server -print -quit)"
+          test -n "$binary" && test -x "$binary"
+          LD_LIBRARY_PATH="$(dirname "$binary")" "$binary" --version
+          printf 'MODEL_BINARY=%s\nMODEL_WEIGHTS=%s\n' "$binary" "$PWD/model.gguf" >> "$GITHUB_ENV"
+      - name: Cache verified Gemma public artifacts
+        if: inputs.model == 'gemma' && steps.gemma_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/objective22-public
+          key: gemma4-e4b-q4-0-a555b900-llama-b12531-5c1bf73c
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -90,14 +148,16 @@ jobs:
         env:
           PROMPT_VARIANT: ${{ inputs.prompt }}
           SCOPE: ${{ inputs.scope }}
+          MODEL: ${{ inputs.model }}
         run: |
           set -euo pipefail
           sudo timeout --signal=TERM --kill-after=5s 480s unshare --net -- bash -c '
             ip link set lo up
-            exec runuser -u "$SUDO_USER" -- bash "$@"
-          ' _ evaluation/objective14/isolated.sh "$RUNNER_TEMP/objective16-runtime/bin/llama-server" \
-            "$RUNNER_TEMP/objective16-weights/model.gguf" --other-study "$RUNNER_TEMP/objective18-venv/bin/python" \
-            --output objective18-results.json --prompt "$PROMPT_VARIANT" --scope "$SCOPE"
+            model=$1; shift
+            exec runuser -u "$SUDO_USER" -- env UC_EXPERIMENT_MODEL="$model" bash "$@"
+          ' _ "$MODEL" evaluation/objective14/isolated.sh "$MODEL_BINARY" \
+            "$MODEL_WEIGHTS" --other-study "$RUNNER_TEMP/objective18-venv/bin/python" \
+            --output objective18-results.json --prompt "$PROMPT_VARIANT" --scope "$SCOPE" --model "$MODEL"
       - name: Export committed synthetic P3 events, even after interrupted inference
         if: always()
         run: |

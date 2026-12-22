@@ -11,6 +11,10 @@ from evaluation.objective17.trace import Journal, trace_other_study, TraceError,
 from evaluation.objective18.example_prompt import infer_example, VERSION
 from evaluation.objective14.semantic import call_local
 from evaluation.objective18.evidence_only import trace_evidence, matches_reference, VERSION as EVIDENCE_VERSION
+from evaluation.objective18.scoring import minimal_match
+
+GEMMA_VERSION = "Gemma4-E4B-it-Q4_0-a555b900"
+GEMMA_RUNTIME = "llama.cpp-b12531-ctx4096"
 
 ROOT=Path(__file__).resolve().parents[2]
 TENANT=UUID("10000000-0000-0000-0000-000000000001")
@@ -41,15 +45,20 @@ def summarize(rows, elapsed, expected=10):
             "technical_or_invalid":sum(r["reason"] not in ("proposed","evidence_only","missing","privacy_withheld") for r in rows),
             "with_foundation":sum(r["decision"]["foundation"] in FOUNDATIONS for r in rows),
             "journal_events":sum(r["events"] for r in rows),
-            "seconds":round(elapsed,1)}
+            "seconds":round(elapsed,1),
+            **({"minimal_correct":sum(r["minimal_correct"] for r in rows)}
+               if rows and all("minimal_correct" in r for r in rows) else {})}
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--prompt",choices=("original","example","evidence"),default="original")
     parser.add_argument("--scope",choices=("one","ten"),default="ten")
+    parser.add_argument("--model",choices=("qwen","gemma"),default="qwen")
     args=parser.parse_args()
     evidence_only = args.prompt == "evidence"
+    if args.model == "gemma" and not evidence_only:
+        parser.error("Gemma experiment requires evidence prompt")
     cases = cohort()
     if args.scope == "one":
         cases = [pair for pair in cases if pair[0]["id"] == "EST01-IB-032"]
@@ -66,6 +75,8 @@ def main():
             mapping.append({"case_id":case["id"],"request_id":str(ctx.request_id)})
             args.output.with_name("objective18-case-map.json").write_text(json.dumps(mapping,indent=2)+"\n")
             journal=Journal(conn,ctx,with_foundation=not evidence_only)
+            if args.model == "gemma":
+                journal.versions.update(model=GEMMA_VERSION, runtime=GEMMA_RUNTIME)
             if args.prompt == "example":
                 journal.versions["prompt"]=VERSION
             if evidence_only:
@@ -85,6 +96,7 @@ def main():
             if evidence_only:
                 row["expected"] = "evidence_present" if gold[case["id"]] is not None else "no_evidence"
                 row["correct"] = reason in ("evidence_only","missing") and matches_reference(case["raw"],decision["evidence_refs"],gold[case["id"]])
+                row["minimal_correct"] = row["correct"] and minimal_match(case["raw"],decision["evidence_refs"],gold[case["id"]])
             rows.append(row)
             # Output only bounded decisions committed to P3, never proposal prose or original note.
             print(json.dumps(row),flush=True)
@@ -92,7 +104,8 @@ def main():
     summary=summarize(rows,monotonic()-start,len(cases))
     print("SUMMARY "+json.dumps(summary),flush=True)
     if (summary["completed"]!=len(cases) or summary["correct"]!=len(cases) or (not evidence_only and summary["with_foundation"]!=len(cases))
-            or summary["journal_events"]!=3*len(cases) or summary["technical_or_invalid"] or summary["privacy_withheld"]):
+            or summary["journal_events"]!=3*len(cases) or summary["technical_or_invalid"] or summary["privacy_withheld"]
+            or (args.model=="gemma" and summary.get("minimal_correct")!=len(cases))):
         raise SystemExit(1)
 
 if __name__=="__main__":

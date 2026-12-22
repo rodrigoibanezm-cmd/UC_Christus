@@ -1,0 +1,11 @@
+# Objetivo 22 — comparación controlada de modelo local
+
+Autorizado probar Gemma en vez de seguir ajustando Qwen. Sólo diagnóstico de evidencia del campo other_study, ninguna clasificación clínica ni P2. Mismo corpus ficticio, prompt, JSON schema, temperatura 0, seed 42, una llamada por nota, guardas y P3. No se envían notas a proveedores externos. Los modelos externos evaluados manualmente sólo son evidencia exploratoria reportada por el usuario.
+
+- Gemma 4 E4B-IT Q4_0 (4.59 GB): [pesos GGUF publicados por ggml-org](https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/blob/51db8454ac67b58ed848e54d4111be2ad16ba4bf/gemma-4-E4B-it-Q4_0.gguf), SHA256 a555b900214b477d8880e7832e0b8925e139b0159640036b09fe472b6f2097f2, licencia Apache 2.0. [Modelo de Google](https://huggingface.co/google/gemma-4-E4B-it).
+- [llama.cpp b12531](https://github.com/ggml-org/llama.cpp/releases/tag/b12531), binario Ubuntu x64, SHA256 5c1bf73c8c338d7934bbe7b43827496685f69b2e2afce2de9c536f755dd94a20. El runtime anterior b6500 no se presume compatible. Contexto 4096 para limitar memoria (Qwen histórico 8192), 4 threads, CPU, sin GPU. Diferencia adicional de runtime/cuanti/contexto documentada; no es ablación pura de pesos.
+- GitHub Actions manual objective18.yml: model=gemma, prompt=evidence, scope=one. Máximo 15 minutos, descarga con límites y caché exclusivamente binarios/pesos verificados; red aislada durante inferencia y PostgreSQL sintético por socket. Primero una nota; ampliar a diez sólo tras validar recursos y resultado. Registrar memoria disponible, duración y costos si disponibles. No se contratan APIs ni runners superiores.
+- Métrica histórica cobertura (contención de referencia) y adicional minimal_correct (una cita exacta de la referencia anotada, admite punto final literal, o ausencia correcta). Esta métrica conservadora penaliza citas adicionales aun si fueran pertinentes; revisión manual de cualquier discrepancia. Aceptación Gemma requiere ambas 1/1 o 10/10, 3 eventos P3 por nota, cero errores técnicos o retenciones. Baseline Qwen 8/10 y 6/10 en CI 51098677657. No modificar etiquetas ni ajustar prompt al resultado.
+- Tras el experimento, una prueba clínica más amplia y nueva cohorte independiente serían necesarias; no habilitar datos reales, proveedor externo ni despliegue.
+
+Estado: código preparado, CI de regresión e inferencia real pendientes.
