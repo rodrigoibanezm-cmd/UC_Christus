@@ -10,4 +10,8 @@ El objetivo 25 demostró 10/10 clasificaciones y 70/70 criterios en notas fictic
 
 ## Reproducción
 Action manual [objective26.yml](../.github/workflows/objective26.yml), scope one por defecto, scope full sólo tras revisar el resultado y tiempo. En full ocho shards de cinco, cuatro concurrentes máximo, máximo 15 minutos por job. El agregado verifica integridad y cobertura; métricas parciales conservadas. Costo API cero, tiempo de runner no estimado. 
-Pruebas sin inferencia: `python -m unittest evaluation.objective26.test_run evaluation.objective24.test_run evaluation.objective25.test_run evaluation.objective14.test_semantic` (34 aprobadas localmente). Sintaxis Bash y YAML comprobadas. Inferencia real pendiente. El benchmark es conocido y no acredita privacidad independiente.
+Pruebas sin inferencia: `python -m unittest evaluation.objective26.test_run evaluation.objective24.test_run evaluation.objective25.test_run evaluation.objective14.test_semantic` (34 aprobadas localmente). Sintaxis Bash y YAML comprobadas. Inferencia ejecutada; resultado a continuación. El benchmark es conocido y no acredita privacidad independiente.
+
+## Resultado — 22-12-2026
+[CI 51125202127](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51125202127): 1/1 ejecutada, 2/3 secretos completos, 1 parcial, 5/6 fragmentos clínicos dañados, 6/7 referencias por criterio dañadas, 34,95 s, 0 fallos técnicos y 0 llamadas externas. Gate rojo por privacidad y preservación; no ampliar a 40.
+No se observó fallo de infraestructura; la ejecución y agregación terminaron con rechazo por el criterio predefinido. Una sola nota no permite estimar desempeño global, pero es suficiente para impedir ampliación automática. No se modifica el motor ni se habilita transporte externo.
