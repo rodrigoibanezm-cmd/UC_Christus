@@ -8,7 +8,7 @@ from psycopg.rows import dict_row
 
 from .p2 import CertifiedFact, validate_facts, CATALOG
 from .p2_service import _protocol
-from .fixture_privacy import approved, VERSION as FIXTURE_VERSION
+from .fixture_privacy import is_approved_fingerprint, VERSION as FIXTURE_VERSION
 from .privacy import sanitize
 from .access import record_denial
 
@@ -118,7 +118,7 @@ def _evaluation(conn,t,eid):
     fingerprint=row.pop("input_fingerprint")
     row["engine_versions"]=_safe_versions(row["engine_versions"])
     fixture_mode=row["engine_versions"].get("privacy")==FIXTURE_VERSION
-    if fixture_mode and fingerprint not in approved().values():
+    if fixture_mode and not is_approved_fingerprint(fingerprint):
         raise AuditError("unsafe_fixture_fingerprint")
     protocol=_protocol(conn,t,row["study_version_id"])
     row["protocol_rules"]=[{"criterion_id":c.criterion_id,"code":c.code,"kind":c.kind,

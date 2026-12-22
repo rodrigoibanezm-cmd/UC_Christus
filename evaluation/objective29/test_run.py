@@ -5,7 +5,7 @@ from unittest.mock import patch
 from evaluation.objective25.run import FIELDS, ControlledFailure, _generation_body
 from evaluation.objective28.interpreter import FixtureInterpreter
 from evaluation.objective28.test_run import FakeProvider
-from uc_christus.fixture_privacy import sanitize_fixture, authorize_clean
+from uc_christus.fixture_privacy import sanitize_fixture, authorize_clean, is_approved_fingerprint, approved, digest
 from uc_christus.projection import PrivacyBlocked
 from .cohort import inputs, labels, allowed_status, NOTES_SHA
 from .run import IndependentGemini, request_body
@@ -32,6 +32,14 @@ class Tests(unittest.TestCase):
                 self.assertEqual(request_body(raw)["contents"][0]["parts"], [{"text": raw}])
                 with self.assertRaises(PrivacyBlocked):
                     sanitize_fixture(raw + " ")
+
+    def test_shared_audit_fingerprint_gate(self):
+        self.assertTrue(all(is_approved_fingerprint(h) for h in approved().values()))
+        for row in inputs():
+            self.assertEqual(is_approved_fingerprint(digest(row["texto_clinico"])), bool(row["texto_clinico"]))
+            self.assertFalse(is_approved_fingerprint(digest(row["texto_clinico"] + " ")))
+        self.assertFalse(is_approved_fingerprint(None))
+        self.assertFalse(is_approved_fingerprint("0" * 64))
 
     def test_no_network_for_unapproved(self):
         p = IndependentGemini("fake")

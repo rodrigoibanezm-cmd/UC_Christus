@@ -135,3 +135,6 @@ Dirección aprobada por el usuario: separar privacidad local (Qwen) de futura in
 - O28: [CI 51133389692](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51133389692) aprobado, 30/30, 210/210, 1.526 eventos P3, 226,572 s, USD 0,08900640 estimados.
 - O29: [protocolo y reproducción](docs/OBJETIVO29.md). Cohorte independiente declarada de 50 notas ficticias, originales congelados, 50 pruebas unitarias locales aprobadas. Action manual por defecto offline; integración PostgreSQL nueva e inferencia pagada pendientes. P1, P2, P3, Gemini y prompt congelados; sólo ampliación cerrada de hashes de privacidad sintética. Sin datos reales ni despliegue.
 
+
+### Corrección O29 (22-12-2026)
+CI 51137426038: unitarias y preflight O28 aprobados; preflight O29 rojo, primera nota fallo técnico, vacío bloqueado con P3. Causa identificada por inspección: auditor sólo reconocía huellas O28. Se unifica comprobación cerrada de huellas de inferencia y auditoría; 51 unitarias locales y compilación aprobadas. CI offline de confirmación pendiente. Cero inferencias pagadas.

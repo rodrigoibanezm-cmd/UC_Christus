@@ -39,8 +39,13 @@ def approved_objective29():
     return frozenset(hashes)
 
 
+def is_approved_fingerprint(fingerprint):
+    """Shared closed-corpus check for inference and authorized audit reads."""
+    return type(fingerprint) is str and (fingerprint in approved().values() or fingerprint in approved_objective29())
+
+
 def authorize_clean(text):
-    if type(text) is not str or (digest(text) not in approved().values() and digest(text) not in approved_objective29()):
+    if type(text) is not str or not is_approved_fingerprint(digest(text)):
         raise PrivacyBlocked("fixture_not_authorized")
 
 

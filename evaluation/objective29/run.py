@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import tempfile
+import traceback
 from pathlib import Path
 from time import monotonic
 from uuid import uuid4
@@ -68,8 +69,11 @@ def run_cases(conn, selected, provider, output, scope, *, code_start=100):
                                        and "p1_model_started" not in events)
                     row["actual"] = "entrada_invalida" if not raw else "bloqueado_privacidad"
                     row["journal_events"] = len(events)
-            except Exception:
+            except Exception as exc:
+                # Bounded code location only; never print exception text, SQL or note.
+                sites = [(Path(f.filename).name, f.lineno) for f in traceback.extract_tb(exc.__traceback__) if "uc_christus" in f.filename or "evaluation" in f.filename][-4:]
                 row = dict(id=note["id"], status="technical_failure", reason="pipeline_failed",
+                           failure_type=type(exc).__name__, failure_sites=sites,
                            usage=provider.last_usage if provider.attempts > before else None)
             row.update(api_attempts=provider.attempts-before, seconds=round(monotonic()-tick, 3))
             rows.append(row)
