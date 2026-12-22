@@ -84,6 +84,25 @@ class P3TraceIntegration(unittest.TestCase):
                         self.assertIsNone(payload["value"])
                         self.assertEqual(payload["evidence_refs"],[])
 
+    def test_evidence_only_persists_without_classification(self):
+        from evaluation.objective18.evidence_only import trace_evidence
+        with psycopg.connect(autocommit=True) as conn:
+            conn.execute("SET ROLE uc_runtime")
+            ctx=Context(A,ACTOR,uuid4())
+            journal=Journal(conn,ctx,simulated=True)
+            trace_evidence("Nunca estuvo en ensayos",journal,
+                infer=lambda *args:{"evidence":["Nunca estuvo en ensayos"]})
+            with conn.transaction():
+                _context(conn,ctx)
+                events=conn.execute("""SELECT event_type,reason_code,decision_trace
+                    FROM uc.execution_journal WHERE tenant_id=%s AND run_id=%s
+                    ORDER BY sequence""",(A,journal.run_id)).fetchall()
+            self.assertEqual([e[0] for e in events],["recibido","p1_trace_started","p1_trace_result"])
+            self.assertEqual(events[-1][1],"evidence_only")
+            self.assertEqual(events[-1][2]["validation"],"evidence_only")
+            self.assertIsNone(events[-1][2]["value"])
+            self.assertEqual(events[-1][2]["evidence_refs"],[[0,24]])
+
     def test_foundation_persisted(self):
         with psycopg.connect(autocommit=True) as conn:
             conn.execute("SET ROLE uc_runtime")

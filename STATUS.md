@@ -30,7 +30,7 @@ Corte: 21-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría in
 Multi-tenant desde ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local automático y CLI autenticada (no panel web), seis médicos ficticios, P3 permanente, MCP stdio de lectura, P4 externo. Login PostgreSQL vinculado y HMAC de RAW inmutable, no equivalen a autenticación web ni custodia clínica real. El runtime sigue siendo credencial de backend confiable. No proveedor LLM real: simulación permitida por enunciado, sin aporte incremental medido. No despliegue, datos reales, correo, EHR ni costo pagado. Benchmark fijo conocido, no validación clínica real. CA1–CA7 verificados en CI del candidato experimental, no validación de seguridad. No ampliar alcance sin autorización.
 
 ## Siguiente objetivo
-Objetivo 21 — evidencia literal sin clasificación; [contrato](docs/OBJETIVO21.md). Primer CI 51084916770 rojo por contrato P3 (no por el modelo), corrección en migración 014 pendiente de nuevo CI. Primero una nota, luego diez previa autorización. P2 y runtime intactos.
+Objetivo 21 — evidencia literal sin clasificación; [contrato](docs/OBJETIVO21.md). CI 51084916770 rojo por contrato PostgreSQL y CI 51086148230 rojo por allowlist Journal.result; correcciones 014 y REASONS implementadas, prueba de integración incluida, pendiente CI. Primero una nota, luego diez previa autorización. P2 y runtime intactos.
 
 ### Objetivo anterior
 Objetivo 20 — comparar un prompt mínimo con un ejemplo resuelto contra 4/10 del objetivo 18, autorizado repetir las mismas diez notas. Una llamada por nota, máximo 15 minutos, sin cambiar modelo, esquema, P2/P3 ni etiquetas. Sin LLM externo, datos reales ni despliegue.

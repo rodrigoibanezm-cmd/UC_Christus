@@ -3,6 +3,10 @@ from evaluation.objective18.evidence_only import trace_evidence, matches_referen
 from evaluation.objective17.test_trace import MemoryJournal
 
 class EvidenceTests(unittest.TestCase):
+    def test_p3_accepts_evidence_reason(self):
+        from evaluation.objective17.trace import REASONS
+        self.assertIn("evidence_only", REASONS)
+
     def test_literal_only(self):
         j=MemoryJournal()
         def infer(prompt, request, schema):

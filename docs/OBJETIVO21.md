@@ -6,3 +6,6 @@ Action objective18.yml: prompt evidence, scope one (EST01-IB-032), luego ten si 
 
 ## Corrección tras CI 51084916770
 El modelo produjo una propuesta con cita literal, pero la base rechazó `validation=proposed` con `value=null` bajo la restricción `p1_trace_contract`. Migración 014 añade explícitamente `validation=evidence_only` y `reason_code=evidence_only` con `value=null`, al menos una cita por offsets y `foundation=not_requested`. No permite conclusiones clínicas ni modifica estados históricos. Prueba SQL del contrato en Action antes de inferencia. El resultado real de exactitud de la cita sigue pendiente.
+
+## Corrección del segundo CI 51086148230
+El artefacto P3 registra dos eventos (`recibido`, `p1_trace_started`), sin resultado. La migración 014 pasó; el servicio `Journal.result` rechazaba el nuevo `reason_code=evidence_only` por no estar en su allowlist REASONS. Se amplía esa lista sin modificar P2 y se incorpora prueba de persistencia real en PostgreSQL, además de prueba unitaria de correspondencia. La cita no quedó registrada y la exactitud sigue pendiente.

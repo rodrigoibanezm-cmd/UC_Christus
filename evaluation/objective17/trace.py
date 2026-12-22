@@ -9,7 +9,7 @@ from uc_christus.ingress import Context, _context
 FIELD = "other_study"
 VERSIONS = {"p1":"semantic-local-checklist-2","prompt":"objective15-checklist-v1",
             "model":"Qwen3-4B-Q4_K_M-7485fe6f","component_version":"p3-trace-1"}
-REASONS = {"proposed","missing","invalid_schema","invalid_literal","invalid_typed_fact",
+REASONS = {"proposed","evidence_only","missing","invalid_schema","invalid_literal","invalid_typed_fact",
            "technical_failure","new_evidence_needs_review","guard_rejected","privacy_withheld"}
 
 class TraceError(Exception):

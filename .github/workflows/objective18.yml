@@ -84,6 +84,7 @@ jobs:
           for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration"; done
           psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
           psql -X -v ON_ERROR_STOP=1 -f evaluation/objective18/trace_contract.sql
+          "$RUNNER_TEMP/objective18-venv/bin/python" -m unittest tests.integration_p3_trace.P3TraceIntegration.test_evidence_only_persists_without_classification
       - name: Infer exactly one field on ten notes (8 min max)
         env:
           PROMPT_VARIANT: ${{ inputs.prompt }}
