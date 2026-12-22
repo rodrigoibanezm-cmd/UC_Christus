@@ -37,9 +37,9 @@ BEGIN
            OR (v->'end'->>'year')::integer NOT BETWEEN 1 AND 9999
            OR jsonb_typeof(v->'end'->'year') IS DISTINCT FROM 'number' THEN RETURN false; END IF;
         IF v->'end'->>'precision' = 'year' THEN
-            IF v->'end' - ARRAY['year','precision'] <> '{}'::jsonb THEN RETURN false; END IF;
+            IF (v->'end') - ARRAY['year','precision'] <> '{}'::jsonb THEN RETURN false; END IF;
         ELSIF v->'end'->>'precision' = 'month' THEN
-            IF v->'end' - ARRAY['year','month','precision'] <> '{}'::jsonb
+            IF (v->'end') - ARRAY['year','month','precision'] <> '{}'::jsonb
                OR NOT coalesce((v->'end'->>'month') ~ '^[0-9]{1,2}$',false)
                OR (v->'end'->>'month')::integer NOT BETWEEN 1 AND 12
                OR jsonb_typeof(v->'end'->'month') IS DISTINCT FROM 'number' THEN RETURN false; END IF;

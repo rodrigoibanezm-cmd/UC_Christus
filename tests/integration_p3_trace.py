@@ -66,6 +66,8 @@ class P3TraceIntegration(unittest.TestCase):
             for val,note,secret,expected in (
                 ({"status":"ended","end":{"year":2025,"month":2,"precision":"month"}},
                  "Terminó en febrero de 2025",(),"proposed"),
+                ({"status":"ended","end":{"year":2025,"precision":"year"}},
+                 "Terminó en 2025",(),"proposed"),
                 ({"status":"current"},"Nombre Ficticio participa",("Nombre Ficticio",),"privacy_withheld"),
             ):
                 ctx=Context(A,ACTOR,uuid4())

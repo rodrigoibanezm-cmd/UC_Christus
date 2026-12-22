@@ -15,3 +15,5 @@ Aprobado por el usuario: registrar cada decisión antes de ampliar el experiment
 
 ## Verificación
 35 unitarias locales del conjunto experimental aprobadas; integración PG pendiente del CI Database checks (job máximo 12 minutos). Verifica orden y commit antes de inferencia, deduplicación, rechazo de datos fuera de esquema, inmutabilidad, aislamiento entre tenants, fecha y contención de evidencia anotada. No se ha ejecutado el modelo ni se han cambiado P2/P3 históricos, etiquetas o prompts; extensión del journal explícita y limitada al experimento. La validación PostgreSQL efectiva es obligatoria antes de evaluar diez notas.
+
+Corrección del CI [50951691234](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50951691234): migraciones y SQL previos aprobados; integración falló por precedencia de operadores PostgreSQL en `v->'end' - ARRAY[...]` (token JSON `end` inválido). Se parentetiza la extracción del objeto y se comprueban ambas precisiones de fecha. Migración 013 sólo aplicada en bases descartables, no desplegada. Revalidación pendiente.
