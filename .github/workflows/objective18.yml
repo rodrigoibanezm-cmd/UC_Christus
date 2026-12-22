@@ -1,12 +1,17 @@
-name: Objective 18/20 - one check on ten notes (15 min max)
+name: Objective 18/20/21 - one check on ten notes (15 min max)
 on:
   workflow_dispatch:
     inputs:
       prompt:
         description: Prompt under test (example = objective 20)
         type: choice
-        options: [example, original]
-        default: example
+        options: [evidence, example, original]
+        default: evidence
+      scope:
+        description: One note first; ten for comparison
+        type: choice
+        options: [one, ten]
+        default: one
 permissions:
   contents: read
 jobs:
@@ -40,7 +45,7 @@ jobs:
       - name: Check frozen clinical inputs and rules
         run: |
           git diff --exit-code a98fe0e541d5f411e7b18d38a6d00e8b2f650033 HEAD -- uc_christus db data/original evaluation/objective13_blind evaluation/objective14/focus_cases.json evaluation/objective15/checklist.py evaluation/objective15/fact_reference.json requirements.lock
-          python3 -m unittest evaluation.objective17.test_trace evaluation.objective18.test_foundation
+          python3 -m unittest evaluation.objective17.test_trace evaluation.objective18.test_foundation evaluation.objective18.test_evidence_only
       - name: Restore compiled runtime
         id: runtime
         uses: actions/cache/restore@v4
@@ -81,6 +86,7 @@ jobs:
       - name: Infer exactly one field on ten notes (8 min max)
         env:
           PROMPT_VARIANT: ${{ inputs.prompt }}
+          SCOPE: ${{ inputs.scope }}
         run: |
           set -euo pipefail
           sudo timeout --signal=TERM --kill-after=5s 480s unshare --net -- bash -c '
@@ -88,7 +94,7 @@ jobs:
             exec runuser -u "$SUDO_USER" -- bash "$@"
           ' _ evaluation/objective14/isolated.sh "$RUNNER_TEMP/objective16-runtime/bin/llama-server" \
             "$RUNNER_TEMP/objective16-weights/model.gguf" --other-study "$RUNNER_TEMP/objective18-venv/bin/python" \
-            --output objective18-results.json --prompt "$PROMPT_VARIANT"
+            --output objective18-results.json --prompt "$PROMPT_VARIANT" --scope "$SCOPE"
       - name: Export committed synthetic P3 events, even after interrupted inference
         if: always()
         run: |

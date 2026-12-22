@@ -1,0 +1,5 @@
+# Objetivo 21 — extracción de evidencia sin clasificación
+
+Experimento local sobre el mismo check de participación en otros estudios. El modelo sólo devuelve citas literales; backend valida forma, rangos y contención anotada, P3 registra referencias sin texto. No se certifica un hecho clínico ni se ejecuta P2. La interpretación semántica posterior queda pendiente; no se sustituye por diccionarios. 
+
+Action objective18.yml: prompt evidence, scope one (EST01-IB-032), luego ten si se autoriza. Una llamada por nota, mismo modelo y caché, máximo 15 minutos. Referencias de evidencia fijadas antes de inferencia en evidence_reference.json, usadas sólo offline. Ocho notas con evidencia (incluida participación sin fechas), dos sin evidencia del paciente. Acierto exige una cita que cubra la frase anotada o ausencia correcta; no equivale a exactitud del valor tipado ni demuestra suficiencia semántica o privacidad universal. Se permite contexto adicional literal; no se mide precisión de cada cita adicional. P3 debe tener tres eventos por nota y cero errores técnicos o retenciones. Sin despliegue. Pruebas unitarias e inferencia pendientes de Action.

@@ -1,0 +1,32 @@
+import unittest
+from evaluation.objective18.evidence_only import trace_evidence, matches_reference
+from evaluation.objective17.test_trace import MemoryJournal
+
+class EvidenceTests(unittest.TestCase):
+    def test_literal_only(self):
+        j=MemoryJournal()
+        def infer(prompt, request, schema):
+            self.assertEqual(j.events, ["begin"])
+            self.assertEqual(schema["required"], ["evidence"])
+            return {"evidence":["Nunca participó"]}
+        trace_evidence("Nunca participó",j,infer=infer)
+        data,reason,_=j.events[1]
+        self.assertEqual(reason,"proposed")
+        self.assertIsNone(data["value"])
+        self.assertEqual(data["evidence_refs"],[[0,15]])
+        self.assertNotIn("Nunca participó",str(data))
+
+    def test_missing_invalid_and_privacy(self):
+        for answer,reason in [({"evidence":[]},"missing"),
+            ({"evidence":["inventada"]},"invalid_literal"),
+            ({"evidence":["Nombre ficticio"]},"privacy_withheld"),
+            ({"evidence":[],"value":None},"invalid_schema")]:
+            j=MemoryJournal()
+            trace_evidence("Nombre ficticio",j,annotated_secrets=("Nombre ficticio",),infer=lambda *a:answer)
+            self.assertEqual(j.events[1][1],reason)
+            self.assertEqual(j.events[1][0]["evidence_refs"],[])
+
+    def test_reference(self):
+        self.assertTrue(matches_reference("Nunca participó",[(0,15)],"Nunca participó"))
+        self.assertFalse(matches_reference("Nunca participó",[(6,15)],"Nunca participó"))
+        self.assertTrue(matches_reference("Nota",[],None))

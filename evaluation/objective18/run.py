@@ -10,6 +10,7 @@ from uc_christus.ingress import Context, _context
 from evaluation.objective17.trace import Journal, trace_other_study, TraceError, FOUNDATIONS
 from evaluation.objective18.example_prompt import infer_example, VERSION
 from evaluation.objective14.semantic import call_local
+from evaluation.objective18.evidence_only import trace_evidence, matches_reference, VERSION as EVIDENCE_VERSION
 
 ROOT=Path(__file__).resolve().parents[2]
 TENANT=UUID("10000000-0000-0000-0000-000000000001")
@@ -32,8 +33,8 @@ def read_trace(conn, ctx, run_id):
              FROM uc.execution_journal WHERE tenant_id=%s AND run_id=%s ORDER BY sequence""",
              (ctx.tenant_id,run_id)).fetchall()
 
-def summarize(rows, elapsed):
-    return {"completed":len(rows),"expected":10,"calls":len(rows),
+def summarize(rows, elapsed, expected=10):
+    return {"completed":len(rows),"expected":expected,"calls":len(rows),
             "correct":sum(r["correct"] for r in rows),
             "wrong_proposals":sum(r["decision"]["validation"]=="proposed" and not r["correct"] for r in rows),
             "privacy_withheld":sum(r["reason"]=="privacy_withheld" for r in rows),
@@ -45,8 +46,14 @@ def summarize(rows, elapsed):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",type=Path,required=True)
-    parser.add_argument("--prompt",choices=("original","example"),default="original")
+    parser.add_argument("--prompt",choices=("original","example","evidence"),default="original")
+    parser.add_argument("--scope",choices=("one","ten"),default="ten")
     args=parser.parse_args()
+    evidence_only = args.prompt == "evidence"
+    cases = cohort()
+    if args.scope == "one":
+        cases = [pair for pair in cases if pair[0]["id"] == "EST01-IB-032"]
+    gold = json.loads(Path(__file__).with_name("evidence_reference.json").read_text())
     infer = infer_example if args.prompt == "example" else call_local
     print("PROMPT "+args.prompt,flush=True)
     rows=[]
@@ -54,15 +61,19 @@ def main():
     start=monotonic()
     with psycopg.connect(autocommit=True) as conn:
         conn.execute("SET ROLE uc_runtime")
-        for case,expected in cohort():
+        for case,expected in cases:
             ctx=Context(TENANT,ACTOR,uuid4())
             mapping.append({"case_id":case["id"],"request_id":str(ctx.request_id)})
             args.output.with_name("objective18-case-map.json").write_text(json.dumps(mapping,indent=2)+"\n")
-            journal=Journal(conn,ctx,with_foundation=True)
+            journal=Journal(conn,ctx,with_foundation=not evidence_only)
             if args.prompt == "example":
                 journal.versions["prompt"]=VERSION
-            trace_other_study(case["raw"],journal,annotated_secrets=case.get("secrets",()),
-                              with_foundation=True,infer=infer)
+            if evidence_only:
+                journal.versions["prompt"]=EVIDENCE_VERSION
+                trace_evidence(case["raw"],journal,annotated_secrets=case.get("secrets",()))
+            else:
+                trace_other_study(case["raw"],journal,annotated_secrets=case.get("secrets",()),
+                                  with_foundation=True,infer=infer)
             events=read_trace(conn,ctx,journal.run_id)
             if [r[1] for r in events]!=["recibido","p1_trace_started","p1_trace_result"]:
                 raise TraceError("incomplete_committed_trace")
@@ -71,14 +82,17 @@ def main():
                  "reason":reason,"decision":decision,"expected":expected,
                  "correct":decision["value"]==expected and reason in ("proposed","missing"),
                  "duration_ms":duration}
+            if evidence_only:
+                row["expected"] = "evidence_present" if gold[case["id"]] is not None else "no_evidence"
+                row["correct"] = reason in ("proposed","missing") and matches_reference(case["raw"],decision["evidence_refs"],gold[case["id"]])
             rows.append(row)
             # Output only bounded decisions committed to P3, never proposal prose or original note.
             print(json.dumps(row),flush=True)
-            args.output.write_text(json.dumps({"summary":summarize(rows,monotonic()-start),"rows":rows},indent=2)+"\n")
-    summary=summarize(rows,monotonic()-start)
+            args.output.write_text(json.dumps({"summary":summarize(rows,monotonic()-start,len(cases)),"rows":rows},indent=2)+"\n")
+    summary=summarize(rows,monotonic()-start,len(cases))
     print("SUMMARY "+json.dumps(summary),flush=True)
-    if (summary["completed"]!=10 or summary["correct"]!=10 or summary["with_foundation"]!=10
-            or summary["journal_events"]!=30 or summary["technical_or_invalid"] or summary["privacy_withheld"]):
+    if (summary["completed"]!=len(cases) or summary["correct"]!=len(cases) or (not evidence_only and summary["with_foundation"]!=len(cases))
+            or summary["journal_events"]!=3*len(cases) or summary["technical_or_invalid"] or summary["privacy_withheld"]):
         raise SystemExit(1)
 
 if __name__=="__main__":
