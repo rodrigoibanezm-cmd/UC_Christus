@@ -1,0 +1,88 @@
+name: Objective 23 - local GLiNER2 privacy diagnostic
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "one first; full only after resource review"
+        type: choice
+        options: [one, full]
+        default: one
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify frozen runtime, cohort and tests
+        run: |
+          git diff --exit-code 1d4c5d3e5b39ac6a46d7859f5ecb7b5c00f05ee3 HEAD -- uc_christus db data/original tests evaluation/objective13_blind requirements.lock requirements-privacy.lock
+          echo '975f37e46adb20a708be84762e648cf3ce0c5b7fa417a26e54efeb7c8beb7f19  evaluation/objective13_blind/cases.json' | sha256sum -c -
+          python3 -m unittest evaluation.objective23.test_run
+          free -m
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned CPU runtime
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/objective23-venv"
+          py="$RUNNER_TEMP/objective23-venv/bin/python"
+          "$py" -m pip install --no-deps --require-hashes --only-binary=:all: -r evaluation/objective23/requirements.lock
+          "$py" -m pip check
+          "$py" -c 'from gliner2 import GLiNER2; import torch; assert not torch.cuda.is_available(); print(torch.__version__)'
+      - name: Restore public weights
+        id: weights
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/objective23-public
+          key: gliner2-pii-multi-bb79244-0280f6f3-v1
+      - name: Download pinned public checkpoint
+        if: steps.weights.outputs.cache-hit != 'true'
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          base='https://huggingface.co/fastino/gliner2-privacy-filter-PII-multi/resolve/bb79244e189b0b5ae62b0abe00922b5931800864'
+          dir="$RUNNER_TEMP/objective23-public"
+          mkdir -p "$dir/encoder_config"
+          for f in config.json tokenizer_config.json encoder_config/config.json tokenizer.json model.safetensors; do
+            curl -fLsS --retry 1 --connect-timeout 10 --max-time 135 "$base/$f" -o "$dir/$f"
+          done
+      - name: Verify every model file
+        run: |
+          cd "$RUNNER_TEMP/objective23-public"
+          sha256sum -c "$GITHUB_WORKSPACE/evaluation/objective23/model.sha256"
+      - name: Cache only verified public checkpoint
+        if: steps.weights.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/objective23-public
+          key: gliner2-pii-multi-bb79244-0280f6f3-v1
+      - name: Run offline synthetic diagnostic
+        env:
+          SCOPE: ${{ inputs.scope }}
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          sudo timeout --signal=TERM --kill-after=5s 210s unshare --net -- bash -c '
+            exec runuser -u "$SUDO_USER" -- env HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false "$@"
+          ' _ "$RUNNER_TEMP/objective23-venv/bin/python" -m evaluation.objective23.run \
+            --model-dir "$RUNNER_TEMP/objective23-public" --scope "$SCOPE" --output objective23-results.json 2>/dev/null
+      - name: Preserve metrics only, including failed gates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective23-privacy-metrics
+          path: objective23-results.json
+          if-no-files-found: warn
+          retention-days: 7

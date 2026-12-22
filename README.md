@@ -160,3 +160,6 @@ La cohorte nueva congelada antes de ejecutar se evaluó contra `61a426d9` ([CI v
 ## Objetivo 14 — comprensión semántica local (experimento)
 
 La gramática positiva del objetivo 13 tuvo cobertura insuficiente en la cohorte de 40 notas. El nuevo contrato define conceptos y tipos, no listas de términos; un modelo local propone hechos y evidencia verificable, P2 permanece intacto. Ver [diseño](docs/OBJETIVO14.md) y [pre-registro y reproducción](evaluation/objective14/PROTOCOL.md). La alternativa aún no está integrada al flujo P1/P3 operativo. Las cifras anteriores permanecen históricas; no representan resultados del nuevo modelo. Inferencia local con datos ficticios, sin API pagada ni despliegue; evaluación real pendiente de resultados.
+
+## Objetivo 23 — evaluación local de GLiNER2-PII
+[Protocolo y reproducción](docs/OBJETIVO23.md). Diagnóstico de detección y preservación clínica con la cohorte sintética congelada de 40 notas, 90 fragmentos sensibles y 231 clínicos. Workflow manual [objective23.yml](.github/workflows/objective23.yml), una nota primero. Seis pruebas unitarias e instalación verificadas; inferencia real pendiente. Sin cambios de motor, datos reales, API externa ni despliegue.

@@ -25,6 +25,8 @@ Corte: 21-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría in
 | 18 | Diagnóstico de otro estudio en diez notas | Ejecución completa, exactitud 4/10; 30/30 eventos P3 | [Contrato](docs/OBJETIVO18.md); 38 pruebas locales, una llamada por nota, fundamento en P3, límite 15 minutos. |
 | 19 | Diagnóstico del error en conversación real | Ejecutado; reconoció la negación tras mostrar referencia | [CI 50963191377](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50963191377); primera respuesta incorrecta, segunda reconoce la evidencia; no prueba causa interna. |
 | 20 | Prompt mínimo con un ejemplo resuelto | Preparado; inferencia pendiente | [Experimento](docs/OBJETIVO20.md). Mismas diez notas y contrato del objetivo 18, una llamada por nota, sin cambiar P2/P3. |
+| 22 | Gemma local vs Qwen | Ejecutado; exactitud insuficiente | [Una nota](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51104450878) 1/1; [diez notas](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51105714796) 8/10 cobertura, 8/10 minimal, 103 s; Qwen 8/10 y 6/10. |
+| 23 | Diagnóstico local GLiNER2-PII | Preparado; inferencia pendiente | [Diseño y reproducción](docs/OBJETIVO23.md); seis unitarias, dependencias e import verificados; scope one primero, sin API externa. |
 
 ## Decisiones y límites
 Multi-tenant desde ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local automático y CLI autenticada (no panel web), seis médicos ficticios, P3 permanente, MCP stdio de lectura, P4 externo. Login PostgreSQL vinculado y HMAC de RAW inmutable, no equivalen a autenticación web ni custodia clínica real. El runtime sigue siendo credencial de backend confiable. No proveedor LLM real: simulación permitida por enunciado, sin aporte incremental medido. No despliegue, datos reales, correo, EHR ni costo pagado. Benchmark fijo conocido, no validación clínica real. CA1–CA7 verificados en CI del candidato experimental, no validación de seguridad. No ampliar alcance sin autorización.
@@ -110,3 +112,6 @@ Cohorte entregada por el usuario, declaración de autoría independiente sin con
 
 ### Actualización objetivo 14 (21-12-2026)
 Benchmark completo v3 rojo por errores críticos de certificación. No integrar ni repetir full. Variante v4 separada, sólo seis notas focales, dos lecturas concordantes, procedencia directa y magnitud literal. Ejecutar manualmente modo focus para evaluación experimental. Datos reales y despliegue bloqueados.
+
+## Objetivo vigente (22-12-2026)
+Objetivo 23: evaluar GLiNER2 especializado en PII antes de reconsiderar una API externa. Exclusivamente evaluación sintética offline; no sustituir el contrato positivo ni integrar en P1. El objetivo 22 no logró 10/10, y la salida externa permanece bloqueada. Referencia: docs/OBJETIVO23.md.
