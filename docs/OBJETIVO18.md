@@ -12,3 +12,5 @@ Autorizado por el usuario tras aprobar el [CI PostgreSQL 50952861396](https://gi
 - 38 unitarias locales simuladas aprobadas. Prueba de fundamento persistido añadida al CI Database checks. No se ejecuta inferencia automáticamente; revisar resultados íntegros/parciales antes de decidir cualquier cambio.
 
 Ejecutar manualmente [Objective 18](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/workflows/objective18.yml), sin parámetros.
+
+[Run 50954383328](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50954383328) falló antes de inferir: cachés y preparación PG aprobados, import psycopg falló por typing_extensions ausente en Python 3.12 del runner. Corrección: Python 3.13 como CI Database checks, pip check e import previo al modelo. Cero preguntas ejecutadas. Nueva ejecución pendiente.

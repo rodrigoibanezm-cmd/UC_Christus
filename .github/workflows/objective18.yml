@@ -59,12 +59,17 @@ jobs:
           for feature in avx2 fma f16c; do grep -m1 '^flags' /proc/cpuinfo | grep -qw "$feature"; done
           cd "$RUNNER_TEMP/objective16-weights"
           echo '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5  model.gguf' | sha256sum -c -
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
       - name: Prepare synthetic PostgreSQL and pinned driver
         run: |
           set -euo pipefail
           test -S "$PGHOST/.s.PGSQL.5432"
-          python3 -m venv "$RUNNER_TEMP/objective18-venv"
+          python -m venv "$RUNNER_TEMP/objective18-venv"
           "$RUNNER_TEMP/objective18-venv/bin/python" -m pip install --no-deps -r requirements.lock
+          "$RUNNER_TEMP/objective18-venv/bin/python" -m pip check
+          "$RUNNER_TEMP/objective18-venv/bin/python" -c 'import psycopg; import evaluation.objective18.run'
           for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration"; done
           psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
       - name: Infer exactly one field on ten notes (8 min max)
