@@ -90,8 +90,9 @@ class P3TraceIntegration(unittest.TestCase):
             conn.execute("SET ROLE uc_runtime")
             ctx=Context(A,ACTOR,uuid4())
             journal=Journal(conn,ctx,simulated=True)
-            trace_evidence("Nunca estuvo en ensayos",journal,
-                infer=lambda *args:{"evidence":["Nunca estuvo en ensayos"]})
+            note = "Nunca estuvo en ensayos"
+            trace_evidence(note,journal,
+                infer=lambda *args:{"evidence":[note]})
             with conn.transaction():
                 _context(conn,ctx)
                 events=conn.execute("""SELECT event_type,reason_code,decision_trace
@@ -101,7 +102,9 @@ class P3TraceIntegration(unittest.TestCase):
             self.assertEqual(events[-1][1],"evidence_only")
             self.assertEqual(events[-1][2]["validation"],"evidence_only")
             self.assertIsNone(events[-1][2]["value"])
-            self.assertEqual(events[-1][2]["evidence_refs"],[[0,24]])
+            self.assertEqual(events[-1][2]["foundation"],"not_requested")
+            self.assertEqual(events[-1][2]["evidence_refs"],[[0,len(note)]])
+            self.assertNotIn(note,json.dumps(events[-1][2]))
 
     def test_foundation_persisted(self):
         with psycopg.connect(autocommit=True) as conn:

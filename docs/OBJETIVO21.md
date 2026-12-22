@@ -9,3 +9,6 @@ El modelo produjo una propuesta con cita literal, pero la base rechazó `validat
 
 ## Corrección del segundo CI 51086148230
 El artefacto P3 registra dos eventos (`recibido`, `p1_trace_started`), sin resultado. La migración 014 pasó; el servicio `Journal.result` rechazaba el nuevo `reason_code=evidence_only` por no estar en su allowlist REASONS. Se amplía esa lista sin modificar P2 y se incorpora prueba de persistencia real en PostgreSQL, además de prueba unitaria de correspondencia. La cita no quedó registrada y la exactitud sigue pendiente.
+
+## Regresión integral antes de repetir inferencia
+CI 51087097888: la persistencia del evento `evidence_only` pasó; la aserción de offsets esperaba 24 cuando el texto de prueba tiene 23 caracteres. Se deriva el extremo exclusivo del texto y se comprueban fundamento y ausencia de texto en P3. CI 51087097896: el freeze histórico incluye todo `db`; se permiten únicamente las migraciones experimentales 013 y 014, congeladas en su SHA conocido, manteniendo el resto del control. El artefacto de inferencia excluye runs con modelo simulado del preflight, para no mezclar eventos. No se modifica motor, prompt, P2 ni etiquetas. Pendiente resultado de CI y posterior prueba de una nota.
