@@ -1,0 +1,79 @@
+name: Objective 30 - bounded P1 diagnosis
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: One failed case first; nine failed cases after review
+        type: choice
+        options: [offline, one, full]
+        default: offline
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: uc_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d uc_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGPASSWORD: local_test_only
+      PGDATABASE: uc_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify immutable clinical rules, corpus and offline tests
+        run: |
+          set -euo pipefail
+          git diff --exit-code 9fe72df4e1e964fba46b95588825a88ecd9354d4 HEAD -- uc_christus/p2.py uc_christus/p2_service.py uc_christus/p1.py uc_christus/p1_service.py uc_christus/protocol_est01.json uc_christus/approved_fixture_sha256.json data/original evaluation/objective13_blind evaluation/objective25 evaluation/objective27 evaluation/objective28 requirements.lock db/migrations
+          python -m unittest tests.test_p1 tests.test_p2 tests.test_local_evidence evaluation.objective28.test_run evaluation.objective27.test_run evaluation.objective25.test_run evaluation.objective14.test_semantic evaluation.objective29.test_run
+      - name: Prepare local PostgreSQL and run fake-provider operational preflight
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/objective30-venv"
+          PY="$RUNNER_TEMP/objective30-venv/bin/python"
+          "$PY" -m pip install --no-deps -r requirements.lock
+          "$PY" -m pip check
+          for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration"; done
+          psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
+          export UC_RAW_ANCHOR_KEY="$("$PY" -c 'import secrets; print(secrets.token_hex(32))')"
+          echo "::add-mask::$UC_RAW_ANCHOR_KEY"
+          printf 'UC_RAW_ANCHOR_KEY=%s\n' "$UC_RAW_ANCHOR_KEY" >> "$GITHUB_ENV"
+          "$PY" -m evaluation.objective28.preflight
+          "$PY" -m evaluation.objective29.preflight
+      - name: Execute real Gemini in operational service path
+        if: inputs.scope != 'offline'
+        timeout-minutes: 11
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          set -euo pipefail
+          [[ -n "$GEMINI_API_KEY" ]] || { echo 'missing_gemini_api_key'; exit 1; }
+          "$RUNNER_TEMP/objective30-venv/bin/python" -m evaluation.objective30 --scope "$SCOPE" --output objective30-inference.json
+      - name: Preserve bounded diagnostics
+        if: always() && inputs.scope != 'offline'
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective30-diagnostics
+          path: objective30-inference.json
+          if-no-files-found: warn
+          retention-days: 7
