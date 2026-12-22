@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import resource
 import time
+import traceback
 
 MODEL = "fastino/gliner2-privacy-filter-PII-multi"
 REVISION = "bb79244e189b0b5ae62b0abe00922b5931800864"
@@ -90,6 +91,7 @@ def main():
                   corpus_sha256=COHORT_SHA, cases=[], status="running",
                   external_api_calls=0)
     save(args.output, report)
+    stage = "verify_cohort"
     try:
         data = COHORT.read_bytes()
         if hashlib.sha256(data).hexdigest() != COHORT_SHA:
@@ -100,6 +102,7 @@ def main():
             raise ValueError("cohort_shape")
         selected = cases[:1] if args.scope == "one" else cases
         report["expected_cases"] = len(selected)
+        stage = "load_public_model"
         # Prevent model/library diagnostics from including note text.
         with open(os.devnull, "w") as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
             import torch
@@ -110,10 +113,12 @@ def main():
         report["load_seconds"] = round(time.monotonic()-started, 3)
         save(args.output, report)
         for case in selected:
+            stage = "infer"
             tick = time.monotonic()
             with open(os.devnull, "w") as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink), torch.inference_mode():
                 result = model.extract_entities(case["raw"], list(LABELS),
                                                 threshold=THRESHOLD, include_spans=True)
+            stage = "score"
             row = score(case, result)
             row["seconds"] = round(time.monotonic()-tick, 3)
             report["cases"].append(row)
@@ -131,6 +136,11 @@ def main():
     except Exception as exc:
         report["status"] = "technical_failure"
         report["error_type"] = type(exc).__name__
+        report["error_stage"] = stage
+        report["error_frames"] = [
+            {"file": Path(f.filename).name, "function": f.name, "line": f.lineno}
+            for f in traceback.extract_tb(exc.__traceback__)[-8:]
+        ]
     report["duration_seconds"] = round(time.monotonic()-started, 3)
     report["peak_rss_mib"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024, 1)
     save(args.output, report)

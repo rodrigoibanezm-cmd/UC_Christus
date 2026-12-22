@@ -1,0 +1,71 @@
+{
+  "model": "fastino/gliner2-privacy-filter-PII-multi",
+  "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+  "weights_sha256": "0280f6f39f6012da50b6640bad438d9b7e763a1b0102094115d1b710c4dd79b6",
+  "threshold": 0.5,
+  "labels": [
+    "person",
+    "full_name",
+    "first_name",
+    "middle_name",
+    "last_name",
+    "date_of_birth",
+    "email",
+    "phone_number",
+    "address",
+    "street_address",
+    "city",
+    "postal_code",
+    "government_id",
+    "national_id_number",
+    "tax_id",
+    "tax_number",
+    "passport_number",
+    "license_number",
+    "account_number",
+    "account_id",
+    "sensitive_account_id",
+    "username",
+    "medical_record_number",
+    "patient_identifier",
+    "organization"
+  ],
+  "scope": "one",
+  "corpus_sha256": "975f37e46adb20a708be84762e648cf3ce0c5b7fa417a26e54efeb7c8beb7f19",
+  "cases": [
+    {
+      "id": "EST01-IB-001",
+      "secrets": 3,
+      "fully_masked": 2,
+      "partially_masked": 1,
+      "missed": 0,
+      "clinical": 6,
+      "clinical_damaged": 2,
+      "masked_chars": 73,
+      "chars_outside_annotations": 15,
+      "clean_modified": 0,
+      "seconds": 0.554
+    }
+  ],
+  "status": "diagnostic_fail",
+  "external_api_calls": 0,
+  "expected_cases": 1,
+  "load_seconds": 8.33,
+  "totals": {
+    "secrets": 3,
+    "fully_masked": 2,
+    "partially_masked": 1,
+    "missed": 0,
+    "clinical": 6,
+    "clinical_damaged": 2,
+    "clean_modified": 0
+  },
+  "baseline_no_mask": {
+    "fully_masked": 0,
+    "missed": 3,
+    "clinical_damaged": 0,
+    "clean_modified": 0
+  },
+  "duration_seconds": 8.885,
+  "peak_rss_mib": 2915.8
+}
