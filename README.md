@@ -175,3 +175,7 @@ La gramática positiva del objetivo 13 tuvo cobertura insuficiente en la cohorte
 
 ## Objetivo 28 — integración operativa Gemini
 [Contrato](docs/OBJETIVO28.md) y [Action](.github/workflows/objective28.yml), `scope: one` inicialmente. P1 persiste hechos, P2 calcula y P3 audita, aviso local al médico ficticio. Modo de privacidad limitado a 30 RAW aprobados; 44 unitarias locales aprobadas, integración PostgreSQL y Gemini real pendientes. Sin datos reales ni despliegue.
+
+## Objetivo 29 — generalización sintética independiente
+[Protocolo](docs/OBJETIVO29.md) y [Action manual](.github/workflows/objective29.yml): `scope: offline` (por defecto, sin API), `one` y `full` tras revisión. 50 pruebas unitarias locales aprobadas; integración y puntuación real pendientes. No autoriza datos reales.
+

@@ -130,3 +130,8 @@ Objetivo 23: evaluar GLiNER2 especializado en PII antes de reconsiderar una API 
 
 ## Objetivo vigente 24 (22-12-2026)
 Dirección aprobada por el usuario: separar privacidad local (Qwen) de futura interpretación externa (Gemini). Diagnóstico aislado con muestras ficticias, sin datos reales, API externa ni cambio de P1/P2/P3. Gate y límites en docs/OBJETIVO24.md.
+
+## Actualización objetivos 28–29 (22-12-2026)
+- O28: [CI 51133389692](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51133389692) aprobado, 30/30, 210/210, 1.526 eventos P3, 226,572 s, USD 0,08900640 estimados.
+- O29: [protocolo y reproducción](docs/OBJETIVO29.md). Cohorte independiente declarada de 50 notas ficticias, originales congelados, 50 pruebas unitarias locales aprobadas. Action manual por defecto offline; integración PostgreSQL nueva e inferencia pagada pendientes. P1, P2, P3, Gemini y prompt congelados; sólo ampliación cerrada de hashes de privacidad sintética. Sin datos reales ni despliegue.
+

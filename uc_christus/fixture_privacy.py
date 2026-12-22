@@ -25,8 +25,22 @@ def approved():
     return out
 
 
+NEW_MANIFEST = Path(__file__).with_name("approved_objective29_sha256.json")
+NEW_MANIFEST_SHA = "8be1f0c3204ad0d8a8f649eb1b157008425ba5110fc4d8339efe3f916e6bb722"
+
+
+def approved_objective29():
+    raw = NEW_MANIFEST.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != NEW_MANIFEST_SHA:
+        raise PrivacyBlocked("fixture_approval_modified")
+    hashes = json.loads(raw)
+    if type(hashes) is not list or len(hashes) != 49 or len(set(hashes)) != 49:
+        raise PrivacyBlocked("invalid_fixture_approval")
+    return frozenset(hashes)
+
+
 def authorize_clean(text):
-    if type(text) is not str or digest(text) not in approved().values():
+    if type(text) is not str or (digest(text) not in approved().values() and digest(text) not in approved_objective29()):
         raise PrivacyBlocked("fixture_not_authorized")
 
 
@@ -52,6 +66,8 @@ def sanitize_fixture(raw):
     if type(raw) is not str or not 1<=len(raw)<=16000:
         raise PrivacyBlocked("invalid_fixture")
     expected=approved().get(digest(raw))
+    if expected is None and digest(raw) in approved_objective29():
+        expected=digest(raw)
     if expected is None:
         raise PrivacyBlocked("fixture_not_authorized")
     clean=raw.partition("Datos de contacto:")[0].rstrip()

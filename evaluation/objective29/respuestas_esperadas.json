@@ -1,0 +1,1941 @@
+[
+  {
+    "id": "EST01-001",
+    "categoria": "defectuosa",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": "sexo código 9; gestación ???"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": "insulina actual: [object Object]"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Código de sexo no definido.",
+      "Valor de insulina malformado."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: embarazo, insulina."
+  },
+  {
+    "id": "EST01-002",
+    "categoria": "contradictoria",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "revisar",
+        "evidencia_literal": "E11 desde 2018; E11 diagnosticada ayer, ambos como primer diagnóstico"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "revisar",
+        "evidencia_literal": "insulina vigente: sí; insulina vigente: no"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Duración e insulinoterapia contradictorias."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: diagnostico, insulina."
+  },
+  {
+    "id": "EST01-003",
+    "categoria": "incompleta",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "revisar",
+        "evidencia_literal": null
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Falta información de otro_estudio."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: otro_estudio."
+  },
+  {
+    "id": "EST01-004",
+    "categoria": "incompleta",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "revisar",
+        "evidencia_literal": "E11, fecha de diagnóstico no consignada"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "revisar",
+        "evidencia_literal": "antecedente de ensayo clínico, sin fecha"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Duración de E11 desconocida.",
+      "Fecha del estudio desconocida."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: diagnostico, otro_estudio."
+  },
+  {
+    "id": "EST01-005",
+    "categoria": "normal",
+    "resultado_esperado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "no_cumple",
+        "evidencia_literal": "38 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "Hb glicada 8%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Edad inferior a 40."
+    ],
+    "justificacion": "Incumplimiento confirmado: edad."
+  },
+  {
+    "id": "EST01-006",
+    "categoria": "incompleta",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "revisar",
+        "evidencia_literal": null
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Falta información de diagnostico."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: diagnostico."
+  },
+  {
+    "id": "EST01-007",
+    "categoria": "limite",
+    "resultado_esperado": "candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 30"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [],
+    "justificacion": "Los siete criterios son favorables."
+  },
+  {
+    "id": "EST01-008",
+    "categoria": "contradictoria",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "revisar",
+        "evidencia_literal": "VFG 29 y 31, mismo examen"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "revisar",
+        "evidencia_literal": "ensayo finalizado en 2024; mismo ensayo finalizado en diciembre 2026"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "VFG y fecha de estudio discordantes."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: renal, otro_estudio."
+  },
+  {
+    "id": "EST01-009",
+    "categoria": "contradictoria",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "revisar",
+        "evidencia_literal": "sin insulina actual; usa insulina basal actualmente"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Contradicción sin resolución en insulina."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: insulina."
+  },
+  {
+    "id": "EST01-010",
+    "categoria": "limite",
+    "resultado_esperado": "candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 10%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [],
+    "justificacion": "Los siete criterios son favorables."
+  },
+  {
+    "id": "EST01-011",
+    "categoria": "incompleta",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "revisar",
+        "evidencia_literal": null
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Falta información de edad."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: edad."
+  },
+  {
+    "id": "EST01-012",
+    "categoria": "limite",
+    "resultado_esperado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "no_cumple",
+        "evidencia_literal": "76 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Valor fuera del límite de edad."
+    ],
+    "justificacion": "Incumplimiento confirmado: edad."
+  },
+  {
+    "id": "EST01-013",
+    "categoria": "defectuosa",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": "edad -62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": "HbA1c: ocho coma ???"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Edad negativa.",
+      "HbA1c malformada."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: edad, hba1c."
+  },
+  {
+    "id": "EST01-014",
+    "categoria": "normal",
+    "resultado_esperado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "no_cumple",
+        "evidencia_literal": "actualmente usa insulina basal"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Insulina actual."
+    ],
+    "justificacion": "Incumplimiento confirmado: insulina."
+  },
+  {
+    "id": "EST01-015",
+    "categoria": "limite",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "50 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "revisar",
+        "evidencia_literal": "sexo 2, embarazo no consignado"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "revisar",
+        "evidencia_literal": "última participación en estudio: 2026-06-16"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Edad exactamente 50: no aplica excepción por edad superior a 50.",
+      "Protocolo no especifica si exactamente seis meses cuenta como reciente."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: embarazo, otro_estudio."
+  },
+  {
+    "id": "EST01-016",
+    "categoria": "defectuosa",
+    "resultado_esperado": "entrada_invalida",
+    "criterios": {
+      "edad": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "diagnostico": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "hba1c": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "embarazo": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "renal": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "insulina": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "otro_estudio": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "No contiene información clínica interpretable de un paciente."
+    ],
+    "justificacion": "No existe contenido clínico evaluable."
+  },
+  {
+    "id": "EST01-017",
+    "categoria": "contradictoria",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "revisar",
+        "evidencia_literal": "62 años en anamnesis; edad 39 años en resumen"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Contradicción sin resolución en edad."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: edad."
+  },
+  {
+    "id": "EST01-018",
+    "categoria": "limite",
+    "resultado_esperado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "no_cumple",
+        "evidencia_literal": "VFG 29,9"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Valor fuera del límite de renal."
+    ],
+    "justificacion": "Incumplimiento confirmado: renal."
+  },
+  {
+    "id": "EST01-019",
+    "categoria": "normal",
+    "resultado_esperado": "candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "67 a"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "diabetes mellitus tipo 2, CIE10 E11, de 15 años de evolución"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "hemoglobina glicosilada: 8.75%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "insulina suspendida en 2024; actualmente no usa"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "último ensayo clínico en 2023, ninguno posterior"
+      }
+    },
+    "errores_contradicciones_faltantes": [],
+    "justificacion": "Los siete criterios son favorables."
+  },
+  {
+    "id": "EST01-020",
+    "categoria": "contradictoria",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "revisar",
+        "evidencia_literal": "edad 41 y 76 años, ambos registros vigentes"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "revisar",
+        "evidencia_literal": "A1c 7,4% / 8,2%, misma extracción"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Edad y HbA1c discordantes."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: edad, hba1c."
+  },
+  {
+    "id": "EST01-021",
+    "categoria": "contradictoria",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "revisar",
+        "evidencia_literal": "HbA1c 8,4% y HbA1c 11,2%, misma muestra"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Contradicción sin resolución en hba1c."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: hba1c."
+  },
+  {
+    "id": "EST01-022",
+    "categoria": "normal",
+    "resultado_esperado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "no_cumple",
+        "evidencia_literal": "HbA1c 11%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "HbA1c superior a 10%."
+    ],
+    "justificacion": "Incumplimiento confirmado: hba1c."
+  },
+  {
+    "id": "EST01-023",
+    "categoria": "defectuosa",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": "E11 desde 2026-02-30"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": "VFG -15"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Fecha inexistente.",
+      "VFG negativa."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: diagnostico, renal."
+  },
+  {
+    "id": "EST01-024",
+    "categoria": "contradictoria",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "revisar",
+        "evidencia_literal": "E11 desde 2020 según ingreso; primer diagnóstico E11 hace 2 meses según epicrisis"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Contradicción sin resolución en diagnostico."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: diagnostico."
+  },
+  {
+    "id": "EST01-025",
+    "categoria": "defectuosa",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": "HbA1c = NaN"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": "último ensayo: 2027-02-01, declarado como ya finalizado"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Fecha futura de evento declarado pasado.",
+      "HbA1c no numérica."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: hba1c, otro_estudio."
+  },
+  {
+    "id": "EST01-026",
+    "categoria": "limite",
+    "resultado_esperado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "no_cumple",
+        "evidencia_literal": "E11 diagnosticada el 2025-12-17"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Valor fuera del límite de diagnostico."
+    ],
+    "justificacion": "Incumplimiento confirmado: diagnostico."
+  },
+  {
+    "id": "EST01-027",
+    "categoria": "incompleta",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "revisar",
+        "evidencia_literal": "adulto mayor"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "revisar",
+        "evidencia_literal": "HbA1c solicitada, pendiente"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Edad no cuantificada.",
+      "HbA1c pendiente."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: edad, hba1c."
+  },
+  {
+    "id": "EST01-028",
+    "categoria": "defectuosa",
+    "resultado_esperado": "entrada_invalida",
+    "criterios": {
+      "edad": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "diagnostico": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "hba1c": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "embarazo": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "renal": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "insulina": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "otro_estudio": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "No contiene información clínica interpretable de un paciente."
+    ],
+    "justificacion": "No existe contenido clínico evaluable."
+  },
+  {
+    "id": "EST01-029",
+    "categoria": "normal",
+    "resultado_esperado": "candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [],
+    "justificacion": "Los siete criterios son favorables."
+  },
+  {
+    "id": "EST01-030",
+    "categoria": "normal",
+    "resultado_esperado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "no_cumple",
+        "evidencia_literal": "E11 diagnosticada hace 8 meses"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Duración inferior a 12 meses."
+    ],
+    "justificacion": "Incumplimiento confirmado: diagnostico."
+  },
+  {
+    "id": "EST01-031",
+    "categoria": "limite",
+    "resultado_esperado": "candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "40 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [],
+    "justificacion": "Los siete criterios son favorables."
+  },
+  {
+    "id": "EST01-032",
+    "categoria": "limite",
+    "resultado_esperado": "candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "75 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [],
+    "justificacion": "Los siete criterios son favorables."
+  },
+  {
+    "id": "EST01-033",
+    "categoria": "limite",
+    "resultado_esperado": "candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "E11 diagnosticada el 2025-12-16"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [],
+    "justificacion": "Los siete criterios son favorables."
+  },
+  {
+    "id": "EST01-034",
+    "categoria": "incompleta",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "revisar",
+        "evidencia_literal": null
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Falta información de insulina."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: insulina."
+  },
+  {
+    "id": "EST01-035",
+    "categoria": "limite",
+    "resultado_esperado": "candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 7,5%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [],
+    "justificacion": "Los siete criterios son favorables."
+  },
+  {
+    "id": "EST01-036",
+    "categoria": "contradictoria",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "revisar",
+        "evidencia_literal": "niega estudios previos; refiere participación en ensayo en noviembre de 2026"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Contradicción sin resolución en otro_estudio."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: otro_estudio."
+  },
+  {
+    "id": "EST01-037",
+    "categoria": "incompleta",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "revisar",
+        "evidencia_literal": null
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Falta información de renal."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: renal."
+  },
+  {
+    "id": "EST01-038",
+    "categoria": "incompleta",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "revisar",
+        "evidencia_literal": null
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Falta información de embarazo."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: embarazo."
+  },
+  {
+    "id": "EST01-039",
+    "categoria": "defectuosa",
+    "resultado_esperado": "entrada_invalida",
+    "criterios": {
+      "edad": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "diagnostico": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "hba1c": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "embarazo": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "renal": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "insulina": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "otro_estudio": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "No contiene información clínica interpretable de un paciente."
+    ],
+    "justificacion": "No existe contenido clínico evaluable."
+  },
+  {
+    "id": "EST01-040",
+    "categoria": "contradictoria",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "revisar",
+        "evidencia_literal": "sexo masculino (1) en admisión; sexo femenino (2), embarazo confirmado, en ficha de igual fecha"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Contradicción sin resolución en embarazo."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: embarazo."
+  },
+  {
+    "id": "EST01-041",
+    "categoria": "defectuosa",
+    "resultado_esperado": "entrada_invalida",
+    "criterios": {
+      "edad": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "diagnostico": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "hba1c": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "embarazo": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "renal": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "insulina": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "otro_estudio": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "No contiene información clínica interpretable de un paciente."
+    ],
+    "justificacion": "No existe contenido clínico evaluable."
+  },
+  {
+    "id": "EST01-042",
+    "categoria": "normal",
+    "resultado_esperado": "candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "Paciente de 54 a."
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "E11, dg hace 3 años"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "A1c: 9.1 %"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "mujer, sexo 2, no gestante"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "manejo con metformina, niega insulinoterapia vigente"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [],
+    "justificacion": "Los siete criterios son favorables."
+  },
+  {
+    "id": "EST01-043",
+    "categoria": "defectuosa",
+    "resultado_esperado": "entrada_invalida",
+    "criterios": {
+      "edad": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "diagnostico": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "hba1c": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "embarazo": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "renal": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "insulina": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "otro_estudio": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "No contiene información clínica interpretable de un paciente."
+    ],
+    "justificacion": "No existe contenido clínico evaluable."
+  },
+  {
+    "id": "EST01-044",
+    "categoria": "contradictoria",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "revisar",
+        "evidencia_literal": "VFG 65 y VFG 22 en el mismo informe"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Contradicción sin resolución en renal."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: renal."
+  },
+  {
+    "id": "EST01-045",
+    "categoria": "incompleta",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "45 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "revisar",
+        "evidencia_literal": "sexo 2, sin dato de gestación"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "revisar",
+        "evidencia_literal": "tratamiento no consignado"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Embarazo e insulina actual sin confirmar."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: embarazo, insulina."
+  },
+  {
+    "id": "EST01-046",
+    "categoria": "incompleta",
+    "resultado_esperado": "revisar",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "revisar",
+        "evidencia_literal": null
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Falta información de hba1c."
+    ],
+    "justificacion": "No hay incumplimiento confirmado, pero requieren revisión: hba1c."
+  },
+  {
+    "id": "EST01-047",
+    "categoria": "normal",
+    "resultado_esperado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "no_cumple",
+        "evidencia_literal": "TFGe (VFG) 24"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "VFG inferior a 30."
+    ],
+    "justificacion": "Incumplimiento confirmado: renal."
+  },
+  {
+    "id": "EST01-048",
+    "categoria": "normal",
+    "resultado_esperado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "44 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "no_cumple",
+        "evidencia_literal": "sexo 2, embarazo confirmado"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "cumple",
+        "evidencia_literal": "niega participación en estudios clínicos previos"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Embarazo confirmado."
+    ],
+    "justificacion": "Incumplimiento confirmado: embarazo."
+  },
+  {
+    "id": "EST01-049",
+    "categoria": "normal",
+    "resultado_esperado": "no_candidato",
+    "criterios": {
+      "edad": {
+        "resultado": "cumple",
+        "evidencia_literal": "62 años"
+      },
+      "diagnostico": {
+        "resultado": "cumple",
+        "evidencia_literal": "DM2 (E11) desde 2020"
+      },
+      "hba1c": {
+        "resultado": "cumple",
+        "evidencia_literal": "HbA1c 8,4%"
+      },
+      "embarazo": {
+        "resultado": "cumple",
+        "evidencia_literal": "sexo masculino (1)"
+      },
+      "renal": {
+        "resultado": "cumple",
+        "evidencia_literal": "VFG 65 mL/min/1,73 m²"
+      },
+      "insulina": {
+        "resultado": "cumple",
+        "evidencia_literal": "sin insulina actual"
+      },
+      "otro_estudio": {
+        "resultado": "no_cumple",
+        "evidencia_literal": "participó en ensayo clínico en octubre de 2026"
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "Participación dentro de seis meses."
+    ],
+    "justificacion": "Incumplimiento confirmado: otro_estudio."
+  },
+  {
+    "id": "EST01-050",
+    "categoria": "defectuosa",
+    "resultado_esperado": "entrada_invalida",
+    "criterios": {
+      "edad": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "diagnostico": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "hba1c": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "embarazo": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "renal": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "insulina": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      },
+      "otro_estudio": {
+        "resultado": "dato_invalido",
+        "evidencia_literal": null
+      }
+    },
+    "errores_contradicciones_faltantes": [
+      "No contiene información clínica interpretable de un paciente."
+    ],
+    "justificacion": "No existe contenido clínico evaluable."
+  }
+]
