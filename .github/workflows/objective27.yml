@@ -1,0 +1,112 @@
+name: Objective 27 - Gemini official benchmark without identifiers
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: One contact case first, full 30 after review
+        type: choice
+        options: [one, full]
+        default: one
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: uc_test
+        volumes:
+          - /tmp/uc-est01-pg:/var/run/postgresql
+        options: >-
+          --health-cmd "pg_isready -U postgres -d uc_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: /tmp/uc-est01-pg
+      PGUSER: postgres
+      PGPASSWORD: local_test_only
+      PGDATABASE: uc_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate frozen rules and test without API
+        run: |
+          set -euo pipefail
+          git diff --exit-code 39e5ade693941e746b0b89cd0c0d54236f75ee92 HEAD -- uc_christus db data/original evaluation/objective13_blind evaluation/objective14/semantic.py evaluation/objective14/semantic_v4.py evaluation/objective24/run.py requirements.lock
+          echo '975f37e46adb20a708be84762e648cf3ce0c5b7fa417a26e54efeb7c8beb7f19  evaluation/objective13_blind/cases.json' | sha256sum -c -
+          python -m unittest evaluation.objective27.test_run evaluation.objective25.test_run evaluation.objective14.test_semantic
+      - name: Prepare synthetic PostgreSQL and validate journal before paid call
+        run: |
+          set -euo pipefail
+          test -S "$PGHOST/.s.PGSQL.5432"
+          python -m venv "$RUNNER_TEMP/objective27-venv"
+          "$RUNNER_TEMP/objective27-venv/bin/python" -m pip install --no-deps -r requirements.lock
+          "$RUNNER_TEMP/objective27-venv/bin/python" -m pip check
+          for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration"; done
+          psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
+          "$RUNNER_TEMP/objective27-venv/bin/python" - <<'PY'
+          import psycopg
+          from evaluation.objective25.journal import Journal
+          with psycopg.connect(autocommit=True) as conn:
+              conn.execute("SET ROLE uc_runtime")
+              audit=Journal(conn,simulated=True)
+              audit.begin()
+              row=dict(status="evaluated", actual="revisar", seconds=0, usage=None)
+              audit.finish(row)
+              assert row["journal_events"]==5
+          print("synthetic_p3_preflight_ok")
+          PY
+      - name: Paid Gemini inference (no retries)
+        timeout-minutes: 11
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          set -euo pipefail
+          [[ -n "$GEMINI_API_KEY" ]] || { echo 'missing_gemini_api_key'; exit 1; }
+          "$RUNNER_TEMP/objective27-venv/bin/python" -m evaluation.objective27.run --scope "$SCOPE" --output objective27-results.json
+      - name: Export committed synthetic journal only
+        if: always()
+        run: |
+          set -euo pipefail
+          if ! psql -X -qAt -v ON_ERROR_STOP=1 -c "SELECT to_regclass('uc.execution_journal') IS NOT NULL" | grep -qx t; then
+            echo 'journal_not_initialized'
+            exit 0
+          fi
+          psql -X -qAt -v ON_ERROR_STOP=1 > objective27-p3.json <<'SQL'
+          BEGIN;
+          SET LOCAL ROLE uc_runtime;
+          SET LOCAL uc.tenant_id='10000000-0000-0000-0000-000000000001';
+          SET LOCAL uc.actor_id='20000000-0000-0000-0000-000000000001';
+          SELECT coalesce(jsonb_agg(to_jsonb(q) ORDER BY q.run_id,q.sequence),'[]'::jsonb)
+          FROM (
+            SELECT j.run_id,j.sequence,j.stage,j.event_type,j.reason_code,j.versions,j.duration_ms,j.cost_usd,j.occurred_at
+            FROM uc.execution_journal j
+            WHERE EXISTS(SELECT 1 FROM uc.execution_journal e WHERE e.tenant_id=j.tenant_id
+                         AND e.run_id=j.run_id AND e.event_type='gemini_diagnostic_started'
+                         AND e.versions->>'model'='gemini-3.8-flash'
+                         AND e.versions->>'experiment'='objective27-gemini-official-v1')
+          ) q;
+          COMMIT;
+          SQL
+      - name: Preserve numeric metrics and journal even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective27-diagnostic
+          path: |
+            objective27-results.json
+            objective27-p3.json
+          if-no-files-found: warn
+          retention-days: 7

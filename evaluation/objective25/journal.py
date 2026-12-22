@@ -10,6 +10,8 @@ ACTOR = UUID("20000000-0000-0000-0000-000000000001")
 
 
 class Journal:
+    experiment = VERSION
+
     def __init__(self, conn, *, simulated=False):
         if conn.info.dbname != "uc_test" or conn.info.host not in (
                 "localhost","127.0.0.1","::1","/var/run/postgresql","/tmp/uc-est01-pg",""):
@@ -25,7 +27,7 @@ class Journal:
              versions,duration_ms,cost_usd)
             VALUES (%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s,%s)""",
             (self.ctx.tenant_id,self.run_id,uuid5(self.ctx.request_id,event),
-             self.ctx.actor_id,stage,event,reason,json.dumps({"model":self.model,"experiment":VERSION}),duration,cost))
+             self.ctx.actor_id,stage,event,reason,json.dumps({"model":self.model,"experiment":self.experiment}),duration,cost))
 
     def begin(self):
         with self.conn.transaction():

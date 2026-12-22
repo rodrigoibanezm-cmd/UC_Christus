@@ -169,3 +169,6 @@ La gramática positiva del objetivo 13 tuvo cobertura insuficiente en la cohorte
 
 ## Objetivo 26 — privacidad local sin interpretación clínica
 [Protocolo](docs/OBJETIVO26.md), [Action manual](.github/workflows/objective26.yml). Qwen propone fragmentos identificatorios exactos, backend enmascara sólo esos caracteres y mide preservación. 34 pruebas locales aprobadas; inferencia real pendiente. Sin API externa ni modificación de P2/P3.
+
+## Objetivo 27 — Gemini único LLM, benchmark oficial
+[Contrato](docs/OBJETIVO27.md), [Action](.github/workflows/objective27.yml). Retirar campo explícito terminal de contacto antes del proveedor; 30 payloads revisados y congelados, una nota con contacto retirado primero. 24 pruebas locales aprobadas; inferencia y P3 pendientes en CI. No permite texto arbitrario ni datos reales. Qwen queda sólo como historial experimental.

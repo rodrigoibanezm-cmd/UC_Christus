@@ -93,6 +93,10 @@ def strict_json(value):
 
 def request_body(note):
     authorized_note(note)
+    return _generation_body(note)
+
+
+def _generation_body(note):
     return {"systemInstruction": {"parts": [{"text": SYSTEM}]},
             "contents": [{"role": "user", "parts": [{"text": note}]}],
             "generationConfig": {"responseMimeType": "application/json",
@@ -125,6 +129,8 @@ def usage_report(response, today=None):
 
 
 class Gemini:
+    request_body = staticmethod(request_body)
+
     def __init__(self, key):
         if not key:
             raise ControlledFailure("missing_gemini_api_key")
@@ -133,7 +139,7 @@ class Gemini:
         self.last_usage = None
 
     def infer(self, note):
-        body = request_body(note)  # fail closed before network
+        body = self.request_body(note)  # fail closed before network
         self.last_usage = None
         request = Request(ENDPOINT, json.dumps(body, ensure_ascii=False).encode(),
                           {"Content-Type":"application/json", "x-goog-api-key":self.key}, method="POST")
