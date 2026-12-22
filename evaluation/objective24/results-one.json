@@ -1,0 +1,183 @@
+{
+  "source_run": 51118173049,
+  "version": "qwen-positive-privacy-only-v1",
+  "scope": "one",
+  "external_api_calls": 0,
+  "summary": {
+    "expected_cases": 1,
+    "cases": 1,
+    "technical_failures": 0,
+    "proposed": {
+      "secrets": {
+        "full": 0,
+        "partial": 0,
+        "missing": 3,
+        "total": 3
+      },
+      "clinical": {
+        "full": 5,
+        "partial": 1,
+        "missing": 0,
+        "total": 6
+      },
+      "criterion_evidence": {
+        "full": 6,
+        "partial": 1,
+        "missing": 0,
+        "total": 7
+      },
+      "quotes": 8
+    },
+    "reviewed": {
+      "secrets": {
+        "full": 0,
+        "partial": 0,
+        "missing": 3,
+        "total": 3
+      },
+      "clinical": {
+        "full": 5,
+        "partial": 1,
+        "missing": 0,
+        "total": 6
+      },
+      "criterion_evidence": {
+        "full": 6,
+        "partial": 1,
+        "missing": 0,
+        "total": 7
+      },
+      "quotes": 8
+    },
+    "gate_pass": false
+  },
+  "rows": [
+    {
+      "id": "EST01-IB-001",
+      "status": "evaluated",
+      "proposed": {
+        "secrets": {
+          "full": 0,
+          "partial": 0,
+          "missing": 3,
+          "total": 3
+        },
+        "clinical": {
+          "full": 5,
+          "partial": 1,
+          "missing": 0,
+          "total": 6
+        },
+        "criteria": {
+          "edad": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          },
+          "diagnostico": {
+            "full": 0,
+            "partial": 1,
+            "missing": 0,
+            "total": 1
+          },
+          "hba1c": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          },
+          "embarazo": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          },
+          "renal": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          },
+          "insulina": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          },
+          "otro_estudio": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          }
+        },
+        "quotes": 8,
+        "fields": 8,
+        "covered_chars": 126
+      },
+      "reviewed": {
+        "secrets": {
+          "full": 0,
+          "partial": 0,
+          "missing": 3,
+          "total": 3
+        },
+        "clinical": {
+          "full": 5,
+          "partial": 1,
+          "missing": 0,
+          "total": 6
+        },
+        "criteria": {
+          "edad": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          },
+          "diagnostico": {
+            "full": 0,
+            "partial": 1,
+            "missing": 0,
+            "total": 1
+          },
+          "hba1c": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          },
+          "embarazo": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          },
+          "renal": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          },
+          "insulina": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          },
+          "otro_estudio": {
+            "full": 1,
+            "partial": 0,
+            "missing": 0,
+            "total": 1
+          }
+        },
+        "quotes": 8,
+        "fields": 8,
+        "covered_chars": 126
+      },
+      "seconds": 140.743
+    }
+  ]
+}
