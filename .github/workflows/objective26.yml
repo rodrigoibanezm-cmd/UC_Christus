@@ -1,0 +1,100 @@
+name: Objective 26 - Qwen literal privacy redaction
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: One first; full only after reviewing duration and result
+        type: choice
+        options: [one, full]
+        default: one
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: ${{ fromJSON(inputs.scope == 'full' && '[0,1,2,3,4,5,6,7]' || '[0]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check frozen runtime, corpus and contracts
+        run: |
+          git diff --exit-code 9c6259d81b35b0d024f6dd61a5fb64c05e6ffccb HEAD -- uc_christus db data/original evaluation/objective13_blind evaluation/objective14/semantic.py requirements.lock
+          echo '975f37e46adb20a708be84762e648cf3ce0c5b7fa417a26e54efeb7c8beb7f19  evaluation/objective13_blind/cases.json' | sha256sum -c -
+          python3 -m unittest evaluation.objective26.test_run evaluation.objective14.test_semantic
+      - name: Restore compiled Qwen runtime
+        id: runtime
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/objective16-runtime
+          key: llama-b6500-a7a98e0-ubuntu24-x64-portable-avx2-v1
+      - name: Restore verified Qwen weights
+        id: weights
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/objective16-weights
+          key: qwen3-4b-q4km-7485fe6f11af29433-v1
+      - name: Verify existing Qwen cache
+        env:
+          RUNTIME_HIT: ${{ steps.runtime.outputs.cache-hit }}
+          WEIGHTS_HIT: ${{ steps.weights.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          [[ "$RUNTIME_HIT" == true && "$WEIGHTS_HIT" == true ]] || { echo 'cache_missing_no_expensive_fallback'; exit 1; }
+          cd "$RUNNER_TEMP/objective16-runtime"
+          sha256sum -c SHA256SUMS
+          for feature in avx2 fma f16c; do grep -m1 '^flags' /proc/cpuinfo | grep -qw "$feature"; done
+          cd "$RUNNER_TEMP/objective16-weights"
+          echo '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5  model.gguf' | sha256sum -c -
+          printf 'MODEL_BINARY=%s\nMODEL_WEIGHTS=%s\n' "$RUNNER_TEMP/objective16-runtime/bin/llama-server" "$RUNNER_TEMP/objective16-weights/model.gguf" >> "$GITHUB_ENV"
+      - name: Detect identifying spans inside isolated network
+        timeout-minutes: 11
+        env:
+          SCOPE: ${{ inputs.scope }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          sudo timeout --signal=TERM --kill-after=5s 630s unshare --net -- bash -c '
+            ip link set lo up
+            exec runuser -u "$SUDO_USER" -- env UC_EXPERIMENT_MODEL=qwen bash "$@"
+          ' _ evaluation/objective14/isolated.sh "$MODEL_BINARY" "$MODEL_WEIGHTS" \
+            --privacy-redaction --scope "$SCOPE" --shard "$SHARD" --output objective26-results.json
+      - name: Preserve partial and failed metrics, never notes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective26-metrics-${{ matrix.shard }}
+          path: objective26-results.json
+          if-no-files-found: warn
+          retention-days: 7
+  aggregate:
+    if: always()
+    needs: diagnostic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: objective26-metrics-*
+          path: metrics
+      - name: Verify coverage, aggregate only numeric metrics
+        env:
+          SCOPE: ${{ inputs.scope }}
+        run: python3 -m evaluation.objective26.aggregate --scope "$SCOPE" --directory metrics --output objective26-summary.json
+      - name: Preserve aggregate even on rejected gate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective26-summary
+          path: objective26-summary.json
+          if-no-files-found: warn
+          retention-days: 7

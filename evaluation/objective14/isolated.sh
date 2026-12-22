@@ -42,6 +42,9 @@ elif [[ ${1:-} == --other-study ]]; then
   py=$1
   shift
   PGHOST=/tmp/uc-est01-pg PGUSER=postgres PGPASSWORD=local_test_only PGDATABASE=uc_test "$py" -m evaluation.objective18.run "$@"
+elif [[ ${1:-} == --privacy-redaction ]]; then
+  shift
+  python3 -m evaluation.objective26.run "$@"
 elif [[ ${1:-} == --privacy-projection ]]; then
   shift
   python3 -m evaluation.objective24.run "$@"

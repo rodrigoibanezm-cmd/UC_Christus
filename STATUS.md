@@ -31,11 +31,13 @@ Corte: 22-12-2026. Objetivos 1–8 aprobados con observaciones por auditoría in
 
 | 25 | Gemini pagado, diagnóstico semántico sobre notas ficticias limpias | Gate diagnóstico aprobado en CI; no habilita producción | [CI una nota](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51122670932): 1/1, 7/7 criterios, 5/5 eventos, 5,287 s, USD 0,00322350. [CI diez notas](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51123093420): 10/10, 70/70 criterios, 50/50 eventos, 72,808 s, USD 0,030666 estimados; 0 fallos técnicos, falsos candidatos, falsos descartes o campos inválidos. Gate experimental aprobado; privacidad y generalización no certificadas. |
 
+| 26 | Detección local de identificadores y máscara literal Qwen | Implementado diagnóstico; inferencia pendiente | [Protocolo](docs/OBJETIVO26.md), 34 pruebas locales aprobadas. Una llamada de privacidad por nota, sin seleccionar hechos clínicos; no exporta texto ni usa API. |
+
 ## Decisiones y límites
 Multi-tenant desde ingreso, validación independiente de salida, sin intercambio entre tenants. CSV local automático y CLI autenticada (no panel web), seis médicos ficticios, P3 permanente, MCP stdio de lectura, P4 externo. Login PostgreSQL vinculado y HMAC de RAW inmutable, no equivalen a autenticación web ni custodia clínica real. El runtime sigue siendo credencial de backend confiable. Proveedor LLM real de producción no habilitado; objetivo 25 autoriza sólo diagnóstico pagado con diez fichas ficticias limpias congeladas, diagnóstico ejecutado. No despliegue, datos reales, correo ni EHR. Benchmark fijo conocido, no validación clínica real. CA1–CA7 verificados en CI del candidato experimental, no validación de seguridad. No ampliar alcance sin autorización.
 
 ## Siguiente objetivo
-Objetivo 25 — gate diagnóstico completo aprobado. Siguiente objetivo por definir: resolver privacidad local antes de ampliar la evaluación de Gemini. No autoriza transporte de notas arbitrarias ni datos reales.
+Objetivo 26 — medir máscara literal local primero en una nota; ampliar a 40 sólo tras revisar resultado y tiempo. [Protocolo](docs/OBJETIVO26.md). Gemini queda como intérprete experimental; sigue bloqueado para texto no autorizado.
 
 ### Evidencia objetivo 21
 [CI una nota 51097278546](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51097278546) verde: 1/1 cobertura, 23 s, tres eventos P3, una cita irrelevante. [CI diez notas 51098677657](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51098677657) rojo por calidad: 8/10 cobertura, 6/10 respuestas mínimas limpias, 30/30 eventos P3, cero fallos técnicos o retenciones, 106,2 s. Gemini Auto y ChatGPT reportados por usuario 10/10 en prueba manual exploratoria con notas sanitizadas agrupadas; no comparables como benchmark controlado ni reproducibles con versión exacta. No habilitan envío externo.
