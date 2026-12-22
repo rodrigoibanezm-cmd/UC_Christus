@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 40
     env:
       MODE: ${{ matrix.mode == 'single' && inputs.mode || matrix.mode }}
-      SHARD: ${{ matrix.mode == 'single' && toJSON(inputs.shard) || toJSON(matrix.shard) }}
+      SHARD: ${{ matrix.mode == 'single' && format('{0}', inputs.shard) || format('{0}', matrix.shard) }}
       SHARDS: ${{ matrix.mode == 'single' && inputs.shards || matrix.shards }}
       ENABLE_SOS: ${{ inputs.sos && inputs.mode != 'full' && inputs.mode != 'focus' }}
     steps:
@@ -45,6 +45,14 @@ jobs:
           git diff --exit-code 46fbba49605d99df2bc95a3b7fc8a94d8c26a863 HEAD -- uc_christus db data/original evaluation/objective13_blind requirements.lock requirements-privacy.lock
           echo '975f37e46adb20a708be84762e648cf3ce0c5b7fa417a26e54efeb7c8beb7f19  evaluation/objective13_blind/cases.json' | sha256sum -c -
           python3 -m unittest evaluation.objective14.test_semantic evaluation.objective14.test_aggregate evaluation.objective14.test_semantic_v4
+      - name: Validate runner arguments before compiling or downloading
+        run: |
+          set -euo pipefail
+          [[ "$SHARD" =~ ^[0-9]+$ && "$SHARDS" =~ ^[1-9][0-9]*$ ]]
+          (( SHARD < SHARDS ))
+          if [[ "$MODE" == focus ]]; then
+            [[ "$SHARD" == 0 && "$SHARDS" == 1 && "$ENABLE_SOS" == false ]]
+          fi
       - name: Download pinned public runtime and weights (no clinical data)
         run: |
           set -euo pipefail
