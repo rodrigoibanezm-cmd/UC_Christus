@@ -1,0 +1,65 @@
+name: Objective 36 - targeted temporal fallback
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Offline tests, rejected expression first, boundary control second
+        type: choice
+        options: [offline, rejected, boundary]
+        default: offline
+permissions:
+  contents: read
+jobs:
+  targeted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify unchanged runtime, protocol and reference cohorts
+        run: |
+          set -euo pipefail
+          git diff --exit-code 3b24e536d40d7626fbe90b35e38337693bc6e8dc HEAD -- uc_christus db data/original evaluation/objective25 evaluation/objective27 evaluation/objective28 evaluation/objective29 evaluation/objective31.py evaluation/objective31_run.py evaluation/objective32 evaluation/objective33 evaluation/objective34 evaluation/objective35
+          python -m unittest tests.test_p1 tests.test_local_evidence tests.test_p2 evaluation.objective14.test_semantic evaluation.objective25.test_run evaluation.objective27.test_run evaluation.objective28.test_run evaluation.objective29.test_run evaluation.test_objective31 evaluation.objective32.test_run evaluation.objective33.test_run evaluation.objective34.test_run evaluation.objective35.test_run evaluation.objective36.test_run
+      - name: Direct temporal answer on one approved discrepancy
+        if: inputs.scope != 'offline'
+        timeout-minutes: 3
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          set -euo pipefail
+          [[ -n "$GEMINI_API_KEY" ]] || exit 1
+          python -m evaluation.objective36.run --scope "$SCOPE" --output objective36-inference.json --trace "$RUNNER_TEMP/objective36-proposals.json"
+      - name: Score both frozen references separately
+        if: always() && inputs.scope != 'offline'
+        run: |
+          set -euo pipefail
+          [[ -f objective36-inference.json ]]
+          python -m evaluation.objective36.score --input objective36-inference.json --output objective36-results.json
+      - name: Preserve bounded metrics
+        if: always() && inputs.scope != 'offline'
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective36-metrics-${{ inputs.scope }}
+          path: |
+            objective36-inference.json
+            objective36-results.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Preserve temporary synthetic proposal
+        if: always() && inputs.scope != 'offline'
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective36-proposals-${{ inputs.scope }}
+          path: ${{ runner.temp }}/objective36-proposals.json
+          if-no-files-found: warn
+          retention-days: 1
+      - name: Remove local proposal trace
+        if: always()
+        run: rm -f "$RUNNER_TEMP/objective36-proposals.json"

@@ -1,0 +1,23 @@
+{
+  "source_run": 51220831966,
+  "source_commit": "58279296192282575e391379f66a5b5c1d748b2d",
+  "source_trace_sha256": "d5c75f02bb5a3569bff46fe396d8bcc6a0c794de2fde7a8c3556c53bf64d7982",
+  "rows": [
+    {
+      "id": "EST01-015",
+      "scope": "boundary",
+      "note_sha256": "f8ebd4b40d4944cc0a5765310a8a8ce412e74ef61251ba9c6c55bc16ae921181",
+      "historical_state": "accepted",
+      "historical_reason": "certified",
+      "historical_decision": "cumple"
+    },
+    {
+      "id": "EST01-019",
+      "scope": "rejected",
+      "note_sha256": "780b1c9baf6d441c9637a3f5952fdb8b0a58cc4b42e61a6242ffa11cedf8e498",
+      "historical_state": "rejected",
+      "historical_reason": "expression_not_complete_or_ambiguous",
+      "historical_decision": "sin_info"
+    }
+  ]
+}
