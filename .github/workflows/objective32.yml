@@ -1,0 +1,54 @@
+name: Objective 32 - temporal only
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Offline tests, first original 50, then 30 temporal edge cases
+        type: choice
+        options: [offline, original50, border30]
+        default: offline
+permissions:
+  contents: read
+jobs:
+  temporal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify unchanged runtime, protocol, privacy policy and originals
+        run: |
+          set -euo pipefail
+          git diff --exit-code 203f74a0158d9a3d8071e77f1a6bee9452574b81 HEAD -- uc_christus/p1.py uc_christus/p1_service.py uc_christus/p2.py uc_christus/p2_service.py uc_christus/protocol_est01.json uc_christus/fixture_privacy.py uc_christus/approved_fixture_sha256.json uc_christus/approved_objective29_sha256.json db/migrations data/original evaluation/objective25 evaluation/objective27 evaluation/objective28 evaluation/objective29 evaluation/objective31.py evaluation/objective31_run.py
+          python -m unittest tests.test_p1 tests.test_local_evidence tests.test_p2 evaluation.objective14.test_semantic evaluation.objective25.test_run evaluation.objective27.test_run evaluation.objective28.test_run evaluation.objective29.test_run evaluation.test_objective31 evaluation.objective32.test_run
+      - name: Extract only temporal facts (one call per nonempty approved fixture)
+        if: inputs.scope != 'offline'
+        timeout-minutes: 12
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          set -euo pipefail
+          [[ -n "$GEMINI_API_KEY" ]] || { echo 'missing_gemini_api_key'; exit 1; }
+          python -m evaluation.objective32.run --scope "$SCOPE" --output objective32-inference.json
+      - name: Score temporal projections offline (including partial runs)
+        if: always() && inputs.scope != 'offline'
+        run: |
+          set -euo pipefail
+          [[ -f objective32-inference.json ]]
+          python -m evaluation.objective32.score --input objective32-inference.json --output objective32-results.json
+      - name: Preserve bounded metrics
+        if: always() && inputs.scope != 'offline'
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective32-${{ inputs.scope }}
+          path: |
+            objective32-inference.json
+            objective32-results.json
+          if-no-files-found: warn
+          retention-days: 7

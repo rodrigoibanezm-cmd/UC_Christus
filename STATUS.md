@@ -138,3 +138,6 @@ Dirección aprobada por el usuario: separar privacidad local (Qwen) de futura in
 
 ### Corrección O29 (22-12-2026)
 CI 51137426038: unitarias y preflight O28 aprobados; preflight O29 rojo, primera nota fallo técnico, vacío bloqueado con P3. Causa identificada por inspección: auditor sólo reconocía huellas O28. Se unifica comprobación cerrada de huellas de inferencia y auditoría; 51 unitarias locales y compilación aprobadas. CI offline de confirmación pendiente. Cero inferencias pagadas.
+
+## Objetivo 32 — Temporal aislado (22-12-2026)
+Implementado experimentalmente, autorizado por el usuario: extracción sólo de las dos fechas clínicas; P1 valida/normaliza a intervalos y P2 evalúa exclusivamente la condición temporal. 60 pruebas locales aprobadas, incluyendo regresiones O31 y recorrido simulado de 80 fichas (160 predicados temporales); ninguna llamada pagada. Action manual separado, offline por defecto, original50 y border30. Corpus y reglas históricos intactos; integración P1/P2/P3 operativa y evaluación real pendientes. Ver [OBJETIVO32](docs/OBJETIVO32.md).

@@ -1,0 +1,578 @@
+[
+  {
+    "id": "TIME-001",
+    "category": "exact",
+    "fields": {
+      "diagnosis_date": {
+        "state": "accepted",
+        "expression": "16/12/2025",
+        "interval": [
+          "2025-12-16",
+          "2025-12-16"
+        ],
+        "decision": "cumple"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-002",
+    "category": "exact",
+    "fields": {
+      "diagnosis_date": {
+        "state": "accepted",
+        "expression": "17/12/2025",
+        "interval": [
+          "2025-12-17",
+          "2025-12-17"
+        ],
+        "decision": "no_cumple"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-003",
+    "category": "exact",
+    "fields": {
+      "diagnosis_date": {
+        "state": "accepted",
+        "expression": "15 de diciembre de 2025",
+        "interval": [
+          "2025-12-15",
+          "2025-12-15"
+        ],
+        "decision": "cumple"
+      },
+      "other_study_date": {
+        "state": "accepted",
+        "expression": "2024-02-29",
+        "interval": [
+          "2024-02-29",
+          "2024-02-29"
+        ],
+        "decision": "no_cumple"
+      }
+    }
+  },
+  {
+    "id": "TIME-004",
+    "category": "exact",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "accepted",
+        "expression": "16/06/2026",
+        "interval": [
+          "2026-06-16",
+          "2026-06-16"
+        ],
+        "decision": "cumple"
+      }
+    }
+  },
+  {
+    "id": "TIME-005",
+    "category": "exact",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "accepted",
+        "expression": "2026-06-15",
+        "interval": [
+          "2026-06-15",
+          "2026-06-15"
+        ],
+        "decision": "no_cumple"
+      }
+    }
+  },
+  {
+    "id": "TIME-006",
+    "category": "exact",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "accepted",
+        "expression": "17 de junio de 2026",
+        "interval": [
+          "2026-06-17",
+          "2026-06-17"
+        ],
+        "decision": "cumple"
+      }
+    }
+  },
+  {
+    "id": "TIME-007",
+    "category": "partial",
+    "fields": {
+      "diagnosis_date": {
+        "state": "accepted",
+        "expression": "diciembre de 2025",
+        "interval": [
+          "2025-12-01",
+          "2025-12-31"
+        ],
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-008",
+    "category": "partial",
+    "fields": {
+      "diagnosis_date": {
+        "state": "accepted",
+        "expression": "2020",
+        "interval": [
+          "2020-01-01",
+          "2020-12-31"
+        ],
+        "decision": "cumple"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-009",
+    "category": "partial",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "accepted",
+        "expression": "junio de 2026",
+        "interval": [
+          "2026-06-01",
+          "2026-06-30"
+        ],
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-010",
+    "category": "partial",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "accepted",
+        "expression": "2025",
+        "interval": [
+          "2025-01-01",
+          "2025-12-31"
+        ],
+        "decision": "no_cumple"
+      }
+    }
+  },
+  {
+    "id": "TIME-011",
+    "category": "partial",
+    "fields": {
+      "diagnosis_date": {
+        "state": "accepted",
+        "expression": "enero de 2026",
+        "interval": [
+          "2026-01-01",
+          "2026-01-31"
+        ],
+        "decision": "no_cumple"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-012",
+    "category": "partial",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "accepted",
+        "expression": "05/2026",
+        "interval": [
+          "2026-05-01",
+          "2026-05-31"
+        ],
+        "decision": "no_cumple"
+      }
+    }
+  },
+  {
+    "id": "TIME-013",
+    "category": "relative",
+    "fields": {
+      "diagnosis_date": {
+        "state": "accepted",
+        "expression": "hace 8 meses",
+        "interval": [
+          "2026-04-16",
+          "2026-04-16"
+        ],
+        "decision": "no_cumple"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-014",
+    "category": "relative",
+    "fields": {
+      "diagnosis_date": {
+        "state": "accepted",
+        "expression": "hace 1 año",
+        "interval": [
+          "2025-12-16",
+          "2025-12-16"
+        ],
+        "decision": "cumple"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-015",
+    "category": "relative",
+    "fields": {
+      "diagnosis_date": {
+        "state": "accepted",
+        "expression": "hace más de 2 años",
+        "interval": [
+          "0001-01-01",
+          "2024-12-15"
+        ],
+        "decision": "cumple"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-016",
+    "category": "relative",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "accepted",
+        "expression": "hace 6 meses",
+        "interval": [
+          "2026-06-16",
+          "2026-06-16"
+        ],
+        "decision": "cumple"
+      }
+    }
+  },
+  {
+    "id": "TIME-017",
+    "category": "relative",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "accepted",
+        "expression": "hace menos de 3 meses",
+        "interval": [
+          "2026-09-17",
+          "2026-12-16"
+        ],
+        "decision": "cumple"
+      }
+    }
+  },
+  {
+    "id": "TIME-018",
+    "category": "relative",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "accepted",
+        "expression": "hace 7 meses",
+        "interval": [
+          "2026-05-16",
+          "2026-05-16"
+        ],
+        "decision": "no_cumple"
+      }
+    }
+  },
+  {
+    "id": "TIME-019",
+    "category": "invalid",
+    "fields": {
+      "diagnosis_date": {
+        "state": "invalid",
+        "expression": "2025-02-29",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-020",
+    "category": "invalid",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "invalid",
+        "expression": "31/04/2026",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-021",
+    "category": "invalid",
+    "fields": {
+      "diagnosis_date": {
+        "state": "invalid",
+        "expression": "2027-01-01",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-022",
+    "category": "invalid",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "invalid",
+        "expression": "2026-13",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-023",
+    "category": "conflict",
+    "fields": {
+      "diagnosis_date": {
+        "state": "conflicting",
+        "evidence": [
+          "Primer diagnóstico DM2 en 2019",
+          "primer diagnóstico DM2 en 2026"
+        ],
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-024",
+    "category": "conflict",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "conflicting",
+        "evidence": [
+          "Último estudio finalizado en 2024",
+          "el mismo último estudio finalizado en octubre de 2026"
+        ],
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-025",
+    "category": "conflict",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "conflicting",
+        "evidence": [
+          "Niega cualquier participación en estudios",
+          "participación en ensayo clínico en septiembre de 2026"
+        ],
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-026",
+    "category": "conflict",
+    "fields": {
+      "diagnosis_date": {
+        "state": "conflicting",
+        "evidence": [
+          "E11 primer diagnóstico ayer",
+          "E11 primer diagnóstico hace 5 años"
+        ],
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-027",
+    "category": "missing",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-028",
+    "category": "missing",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-029",
+    "category": "missing",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  },
+  {
+    "id": "TIME-030",
+    "category": "missing",
+    "fields": {
+      "diagnosis_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      },
+      "other_study_date": {
+        "state": "missing",
+        "interval": null,
+        "decision": "sin_info"
+      }
+    }
+  }
+]

@@ -179,3 +179,6 @@ La gramática positiva del objetivo 13 tuvo cobertura insuficiente en la cohorte
 ## Objetivo 29 — generalización sintética independiente
 [Protocolo](docs/OBJETIVO29.md) y [Action manual](.github/workflows/objective29.yml): `scope: offline` (por defecto, sin API), `one` y `full` tras revisión. 50 pruebas unitarias locales aprobadas; integración y puntuación real pendientes. No autoriza datos reales.
 
+### Objetivo 32 — Prueba temporal aislada
+
+[Contrato, cohortes y reproducción](docs/OBJETIVO32.md). Action manual [Objective 32 - temporal only](.github/workflows/objective32.yml): `offline` por defecto, `original50` y `border30` por separado. Sólo dos campos temporales; no produce clasificaciones integrales ni requiere PostgreSQL. Pruebas locales: `python -m unittest evaluation.objective32.test_run`. Inferencia real pendiente; no se modifican las etiquetas originales ni reglas clínicas.

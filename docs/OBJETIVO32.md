@@ -1,0 +1,39 @@
+# Objetivo 32 — Contrato temporal aislado
+
+## Alcance autorizado
+
+Corregir y medir exclusivamente la interpretación temporal observada en O29/O30, sin pedir edad, diagnóstico categórico, VFG, HbA1c, insulina, embarazo, candidaturas ni reglas al modelo. Dos ejecuciones manuales separadas: primero las 50 fichas independientes de O29 sin cambios, después 30 fichas temporales sintéticas nuevas (6 exactas, 6 parciales, 6 relativas, 4 inválidas, 4 contradictorias, 4 sin fecha). No se realiza inferencia pagada durante la implementación. El usuario autorizó las dos cohortes completas; el modelo y transporte siguen siendo los ya medidos en O29, sin nuevos proveedores ni reintentos. Máximo 15 minutos por job.
+
+**Experimento de componente**, no flujo integral: no se modifica el P1/P2/P3 operativo, las siete reglas, el modelo, el protocolo, la VFG, las migraciones, ni los benchmarks existentes. No usa PostgreSQL, emite avisos ni clasifica pacientes. Persistencia local de resultados estructurados por nota, no certificación de escritura SQL/P3 operativo. La integración del contrato temporal en el flujo completo y el cambio correspondiente al esquema SQL quedan condicionados al resultado de esta prueba. Las notas completas son exclusivamente las sintéticas aprobadas; se pide al proveedor únicamente salida temporal.
+
+## Contrato
+
+Gemini recibe instrucciones independientes del umbral y el texto sintético autorizado. Devuelve exclusivamente dos campos: fecha de primer diagnóstico E11 y fecha de última participación/término de otro estudio. Cada campo tiene estado (observed, missing, conflicting), expresión temporal literal (o null), y citas literales mínimas con contexto del evento (0, 1 o 2–4). No calcula fechas ni elegibilidad.
+
+P1 experimental (`uc_christus/temporal.py`):
+- Valida el envelope y cada campo en forma aislada; el modelo no puede inventar una fecha ni truncar un token de calendario malformado. Comprueba cita literal no ambigua, expresión completa dentro de ella y rangos de evidencia. Conserva propuesta, estado, motivo de rechazo e intervalo.
+- Normaliza fecha exacta, mes, año, DD/MM/YYYY, ISO, meses castellanos, ayer/hoy/anteayer y duraciones explícitas con unidades días, semanas, meses o años. Admite más de, menos de y al menos; aritmética de calendario con clipping de fin de mes. No usa listas de expresiones clínicas. La asociación semántica al evento y detección de contradicciones siguen siendo hipótesis del modelo, verificadas por el benchmark; literalidad no garantiza corrección semántica.
+- Fechas parciales producen intervalos cerrados; duración explícita sin calificativo se interpreta como desplazamiento exacto respecto a referencia fija del estudio, no a fecha de ejecución (convención experimental para estas fichas sin fecha de nota). Para edades relativas con límite abierto, el día inmediatamente adyacente y la fecha mínima representable son los límites conservadores. Unidades o duraciones vagas no soportadas deben quedar sin información, no adivinarse. Fecha futura imposible, calendario inválido, contradicción o contrato rechazado no producen fecha certificada. No se corrige una fecha inválida por aproximación.
+- P2 experimental compara sólo el intervalo validado: diagnóstico >= 12 meses (inclusión), fecha de otro estudio en últimos 6 meses (exclusión), con umbrales tomados del protocolo versionado y comparación inclusiva. Si todo el intervalo cumple: cumple; si nada cumple: no_cumple; cruce de umbral, intervalo con futuro o falta de dato: sin_info. Comparte el cálculo de meses de P2 existente. No equivale al criterio clínico completo: negar participación, participación vigente sin fecha, diagnóstico no consignado y otras situaciones se marcan sin fecha en este experimento. No se concluye ausencia de participación por falta de fecha.
+
+## Verificación y etiquetas
+
+- O29: 50 notas, 49 no vacías aprobadas por el manifiesto anterior. Una nota vacía se bloquea localmente sin llamada, permanece en denominador.
+- Nuevos casos: 30 notas inventadas para esta prueba, sin nombres, identificadores, contactos o datos reales; corpus de texto congelado con SHA-256, no se acepta texto arbitrario ni una variante de una nota. Las referencias nuevas se congelan por separado. No se amplía la política de privacidad operativa; sólo se permite este corpus cerrado al adaptador experimental.
+- Las etiquetas originales O29 se mantienen intactas. Se añadieron referencias temporales manuales por nota, separadas de inferencia, con intervalos, estados y decisión temporal. No son una nueva evaluación independiente: derivadas por el implementador de las notas y revisables. El caso EST01-015 tiene fecha explícita en límite de seis meses; el predicado temporal cumple, aunque la etiqueta clínica original exige revisar. La discrepancia queda visible y no se cambia la etiqueta. Notas que niegan participación no tienen fecha y no se intenta resolver su exclusión completa.
+- Se puntúan por separado extracción (propuesta y evidencia temporal), normalización (estado e intervalo) y decisión (predicado del umbral), literalidad y operación/costo. Denominadores 100 y 60 hechos temporales, con todos los casos incluidos; la referencia temporal de textos sin nota válida es sin fecha, no clasificación de entrada inválida. Gate: 100% de cada métrica, sin errores técnicos ni llamadas adicionales; se informa desacuerdo con etiqueta clínica histórica cuando hay fecha aceptada, pero no se usa como gate temporal.
+- Informe incremental incluye ID sintético, rangos de evidencia, intervalo normalizado, estado, motivos, tiempo, uso y costo estimado; nunca cita, texto de nota, respuesta cruda ni secreto. El evaluador lee referencias sólo después de inferencia. Sin llamadas automáticas, sin reintento, una por nota no vacía.
+
+## Reproducción
+
+Desde clon del repositorio:
+
+```bash
+python -m unittest evaluation.objective32.test_run
+# GitHub Actions: Objective 32 - temporal only, Run workflow:
+# offline (por defecto), original50, border30
+# Para puntuar un resultado ya existente, no ejecuta inferencia:
+python -m evaluation.objective32.score --input objective32-inference.json --output objective32-results.json
+```
+
+Evidencia local: 60 pruebas unitarias aprobadas incluidas regresiones históricas O31; el proveedor simulado, sin red, recorrió las 80 fichas con propuestas conocidas y verificó 160/160 hechos en el contrato, normalización y predicado, además de bloqueo de corpus no aprobado, truncamiento, calendario y aislamiento. Esto prueba el backend contra propuestas de referencia, no la calidad de Gemini. Pendientes: ejecutar manualmente original50 y border30, revisar discrepancias, decidir integración operativa. No hay inferencia pagada ni despliegue.
