@@ -185,3 +185,6 @@ La gramática positiva del objetivo 13 tuvo cobertura insuficiente en la cohorte
 
 ### Objetivo 33 — Componente VFG aislado
 [Contrato, referencias y reproducción](docs/OBJETIVO33.md). Action manual [Objective 33 - VFG only](.github/workflows/objective33.yml): offline por defecto, original50 y border30 independientes. Sólo magnitud, unidad y evidencia VFG; no decide candidatura. Pruebas locales: `python -m unittest evaluation.objective33.test_run`. Traza de propuestas sintéticas de un día y replay offline. Inferencia real e integración pendientes.
+
+### Objetivo 34 — Integración de fechas y VFG
+[Contrato, evidencia y límites](docs/OBJETIVO34.md) y [Action manual](.github/workflows/objective34.yml): offline por defecto, one y full. Una llamada Gemini por ficha sintética admitida, nueve hechos certificados, siete criterios P2, trazabilidad P3 y avisos mediante el recorrido existente. Incluye preflight PostgreSQL efímero sin API obligatorio antes de cualquier inferencia. 75 pruebas locales aprobadas; validación SQL y benchmark real pendientes. Etiquetas históricas intactas.

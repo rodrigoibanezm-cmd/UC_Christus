@@ -153,3 +153,9 @@ CI 51214288511: 30/30, 59/60 extracción estricta, 60/60 normalización/decisió
 
 ## Objetivo 33 — VFG aislada (22-12-2026)
 Implementado experimentalmente: 50 fichas originales congeladas, 30 nuevos casos sintéticos, extracción exclusiva de VFG, certificación de magnitud y unidad literal, decisión renal determinista, traza temporal y replay sin llamadas nuevas. 69 pruebas locales aprobadas; 80/80 hechos simulados, ninguna inferencia real nueva. Política conservadora sin unidad -> sin_info: tres discrepancias esperadas frente a etiquetas originales, visibles y pendientes de ratificación. Action manual offline/ original50 / border30; sin PostgreSQL ni cambios a reglas clínicas, O32 u operación integral. [Contrato y reproducción](docs/OBJETIVO33.md).
+
+### O33 — Resultados de inferencia
+CI 51217030546 (original50): 50/50 fichas, 49 llamadas, USD 0,01940025, gate componente aprobado. CI 51218034518 (border30): 29/30 extracción estricta, 30/30 normalización, decisión y literalidad, USD 0,01164075, gate estricto rechazado. Total 80/80 decisiones del componente; tres discrepancias de unidad ausente frente a etiquetas O29 se conservan.
+
+## Objetivo 34 — Integración temporal y renal (22-12-2026)
+Contrato integrado de nueve hechos en una llamada Gemini por ficha admitida, P1/P2/P3 operativos, P2 1.1.0 acepta intervalos y participación fechada sin inventar término. Reglas y etiquetas congeladas; VFG sin unidad = sin_info. 75 pruebas locales aprobadas; preflight operacional PostgreSQL simulado y benchmark real pendientes en Action manual. Traza temporal y replay P1/P2 sin llamadas nuevas. USD 0 de inferencia durante implementación. [Detalle](docs/OBJETIVO34.md).

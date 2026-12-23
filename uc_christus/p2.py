@@ -9,7 +9,7 @@ from uuid import UUID
 
 from .p1 import FIELDS
 
-VERSION = "p2-est01-1.0.0"
+VERSION = "p2-est01-1.1.0"
 
 
 class P2Error(Exception):
@@ -66,6 +66,16 @@ def _num(x):
 
 
 def _bounds(value):
+    if type(value) is dict and set(value) == {"precision", "start", "end"} and value["precision"] == "interval":
+        try:
+            if any(type(value[k]) is not str or len(value[k]) != 10 for k in ("start", "end")):
+                raise ValueError
+            lo, hi = (date.fromisoformat(value[k]) for k in ("start", "end"))
+            if lo.isoformat() != value["start"] or hi.isoformat() != value["end"] or lo > hi:
+                raise ValueError
+            return lo, hi
+        except (TypeError, ValueError):
+            raise P2Error("invalid_date") from None
     if type(value) is not dict or type(value.get("year")) is not int:
         raise P2Error("invalid_date")
     year = value["year"]
@@ -165,8 +175,8 @@ def validate_facts(facts):
         else:
             valid = type(v) is dict and (
                 (set(v)=={"status"} and v["status"] in ("current","none_reported")) or
-                (set(v)=={"status","end"} and v["status"]=="ended"))
-            if valid and v["status"]=="ended":
+                (set(v)=={"status","end"} and v["status"] in ("ended","dated")))
+            if valid and v["status"] in ("ended","dated"):
                 _bounds(v["end"])
         if not valid:
             raise P2Error("invalid_fact_value")
@@ -256,7 +266,12 @@ def evaluate(protocol: Protocol, facts: tuple[CertifiedFact, ...]) -> Outcome:
                 elif lo >= cutoff:
                     d = decision("cumple","within_lookback")
                 elif hi < cutoff:
-                    d = decision("no_cumple","outside_lookback")
+                    # A dated participation alone proves presence, not that it was
+                    # the final participation. Do not invent a termination.
+                    if study["status"] == "dated":
+                        d = decision("sin_info","date_not_established")
+                    else:
+                        d = decision("no_cumple","outside_lookback")
                 else:
                     d = decision("sin_info","date_precision_at_boundary")
         decisions.append(d)

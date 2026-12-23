@@ -66,8 +66,11 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                 raise P1Error("fixture_local_database_only")
             if fixture_interpreter is None or fixture_interpreter.model != "gemini-3.8-flash":
                 raise P1Error("fixture_interpreter_required")
+            prompt_version = getattr(fixture_interpreter, "prompt_version", "gemini-json-v1")
+            if prompt_version not in ("gemini-json-v1", "gemini-integrated-v2"):
+                raise P1Error("invalid_fixture_prompt_version")
             versions.update(p1="p1-gemini-fixture-v1",privacy=FIXTURE_VERSION,
-                            prompt="gemini-json-v1",model=fixture_interpreter.model)
+                            prompt=prompt_version,model=fixture_interpreter.model)
         elif fixture_interpreter is not None:
             raise P1Error("fixture_interpreter_not_authorized")
         with conn.transaction():
@@ -87,7 +90,7 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                 FROM uc.evaluations WHERE tenant_id=%s AND run_id=%s""",
                 (ctx.tenant_id,rid)).fetchone()
             if existing:
-                if existing[2:4] != (note_id, study_id) or existing[4].get("privacy")!=versions["privacy"] or existing[4].get("p1")!=versions["p1"]:
+                if existing[2:4] != (note_id, study_id) or existing[4].get("privacy")!=versions["privacy"] or existing[4].get("p1")!=versions["p1"] or existing[4].get("prompt")!=versions["prompt"] or existing[4].get("model")!=versions["model"]:
                     raise P1Error("evaluation_request_conflict")
                 return P1Result(rid,existing[0],existing[1])
             eid = conn.execute("""INSERT INTO uc.evaluations
