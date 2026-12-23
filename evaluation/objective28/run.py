@@ -63,14 +63,25 @@ def pipeline(conn,case,raw,source,study,store,fallback,provider,*,code=None,pati
     ordered=all(e in events for e in required) and [events.index(e) for e in required]==sorted(events.index(e) for e in required)
     completed=[e for e in trace["events"] if e["event_type"]=="p1_completed"]
     usage=adapter.last_usage
+    expected_calls=getattr(adapter,"model_calls",1)
     cost_valid=(len(completed)==1 and usage is not None and completed[0]["cost_usd"] is not None
                 and Decimal(str(completed[0]["cost_usd"]))==Decimal(usage["estimated_usd"])
-                and completed[0]["versions"].get("model_calls")==1)
+                and completed[0]["versions"].get("model_calls")==expected_calls)
+    if getattr(adapter,"prompt_version",None)=="gemini-consolidated-v3":
+        expected_versions=dict(inference_mode=adapter.inference_mode,replayed_proposals=adapter.replayed_proposals,fallback_attempts=adapter.fallback_attempts)
+        cost_valid=cost_valid and all(completed[0]["versions"].get(k)==v for k,v in expected_versions.items()) if completed else False
     p3_valid=ordered and cost_valid and events.count("p1_model_started")==events.count("p1_completed")==1
     persisted_valid=len(audit["facts"])==9 and len(audit["criteria"])==7 and all(f["source"]=="llm_extraction" for f in audit["facts"])
     # Check literal evidence against exact original without exporting it.
     literal_valid=all(raw[e["start_offset"]:e["end_offset"]]==e["literal_text"] for e in audit["evidence"])
-    return dict(status="evaluated",id=case["id"],run_id=str(admission.run_id),evaluation_id=str(p2.evaluation_id),
+    extra={}
+    if getattr(adapter,"prompt_version",None)=="gemini-consolidated-v3":
+        study_fact=next(f for f in audit["facts"] if f["field_code"]=="other_study")
+        extra=dict(model_calls=expected_calls,replayed_proposals=adapter.replayed_proposals,
+                   fallback_attempts=adapter.fallback_attempts,inference_mode=adapter.inference_mode,
+                   study_mechanism=study_fact["choice_audit"].get("reason","primary"),
+                   persisted_window=study_fact["normalized_value"] if study_fact["choice_audit"].get("reason")=="semantic_window_answer" else None)
+    return dict(**extra,status="evaluated",id=case["id"],run_id=str(admission.run_id),evaluation_id=str(p2.evaluation_id),
         expected=case["expected_result"],actual=p2.result,criteria_correct=sum(criteria[k]==v for k,v in expected.items()),
         criteria=criteria,p3_valid=p3_valid,journal_events=len(events),persisted_valid=persisted_valid,
         literal_valid=literal_valid,alert_valid=alert_valid,alert_created=bool(delivery.alert_id),

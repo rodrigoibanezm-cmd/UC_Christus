@@ -65,11 +65,11 @@ def _safe_versions(data):
     # Only documented scalar metadata, not arbitrary JSON or payloads.
     out={}
     for k in ("p1","p2","privacy","prompt","model","template","component_version","study","reference_date",
-              "local_at","request_id","selected_option_id","study_version","model_calls"):
+              "local_at","request_id","selected_option_id","study_version","model_calls","inference_mode","replayed_proposals","fallback_attempts"):
         v=data.get(k)
-        if type(v) is int and k in ("study_version","model_calls") and 0<=v<=1000000:
+        if type(v) is int and k in ("study_version","model_calls","replayed_proposals","fallback_attempts") and 0<=v<=1000000:
             out[k]=v
-        elif type(v) is str and k not in ("study_version","model_calls") and re.fullmatch(r"[A-Za-z0-9_.:/+-]{1,100}",v):
+        elif type(v) is str and k not in ("study_version","model_calls","replayed_proposals","fallback_attempts") and re.fullmatch(r"[A-Za-z0-9_.:/+-]{1,100}",v):
             out[k]=v
     return out
 
@@ -97,7 +97,7 @@ def _safe_choice(data):
     out=_safe_versions(data)
     out={k:v for k,v in out.items() if k in ("request_id","selected_option_id")}
     if data.get("reason") in ("metadata_conflict","contradiction_or_uncertainty","not_established","model_abstention","semantic_mismatch",
-                              "context_conflict_unprojectable","context_not_established"):
+                              "context_conflict_unprojectable","context_not_established","semantic_window_answer","semantic_fallback_unresolved","age_literal_not_certified"):
         out["reason"]=data["reason"]
     if data == {"reason":"structured_sex_code","field":"biological_sex_code"}:
         return dict(data)

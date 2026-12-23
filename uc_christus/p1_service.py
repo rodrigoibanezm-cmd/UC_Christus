@@ -67,10 +67,14 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
             if fixture_interpreter is None or fixture_interpreter.model != "gemini-3.8-flash":
                 raise P1Error("fixture_interpreter_required")
             prompt_version = getattr(fixture_interpreter, "prompt_version", "gemini-json-v1")
-            if prompt_version not in ("gemini-json-v1", "gemini-integrated-v2"):
+            if prompt_version not in ("gemini-json-v1", "gemini-integrated-v2", "gemini-consolidated-v3"):
                 raise P1Error("invalid_fixture_prompt_version")
             versions.update(p1="p1-gemini-fixture-v1",privacy=FIXTURE_VERSION,
                             prompt=prompt_version,model=fixture_interpreter.model)
+            if prompt_version=="gemini-consolidated-v3":
+                mode=getattr(fixture_interpreter,"inference_mode",None)
+                if mode not in ("replay","live"):raise P1Error("invalid_inference_mode")
+                versions["inference_mode"]=mode
         elif fixture_interpreter is not None:
             raise P1Error("fixture_interpreter_not_authorized")
         with conn.transaction():
@@ -90,7 +94,7 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
                 FROM uc.evaluations WHERE tenant_id=%s AND run_id=%s""",
                 (ctx.tenant_id,rid)).fetchone()
             if existing:
-                if existing[2:4] != (note_id, study_id) or existing[4].get("privacy")!=versions["privacy"] or existing[4].get("p1")!=versions["p1"] or existing[4].get("prompt")!=versions["prompt"] or existing[4].get("model")!=versions["model"]:
+                if existing[2:4] != (note_id, study_id) or existing[4].get("privacy")!=versions["privacy"] or existing[4].get("p1")!=versions["p1"] or existing[4].get("prompt")!=versions["prompt"] or existing[4].get("model")!=versions["model"] or existing[4].get("inference_mode")!=versions.get("inference_mode"):
                     raise P1Error("evaluation_request_conflict")
                 return P1Result(rid,existing[0],existing[1])
             eid = conn.execute("""INSERT INTO uc.evaluations
@@ -109,6 +113,15 @@ def certify(conn, ctx: Context, origin_run: UUID, raw: str, study_id: UUID,
             attempted = True
             facts,usage = fixture_interpreter.interpret(safe.text)
             model_calls = 1
+            if versions.get("prompt")=="gemini-consolidated-v3":
+                model_calls=fixture_interpreter.model_calls
+                replayed=fixture_interpreter.replayed_proposals
+                fallback_calls=fixture_interpreter.fallback_attempts
+                if (any(type(n) is not int for n in (model_calls,replayed,fallback_calls))
+                    or fallback_calls not in (0,1)
+                    or (model_calls,replayed)!=( (0,1+fallback_calls) if versions["inference_mode"]=="replay" else (1+fallback_calls,0))):
+                    raise P1Error("invalid_inference_accounting")
+                versions.update(replayed_proposals=replayed,fallback_attempts=fallback_calls)
             cost = usage["estimated_usd"] if usage is not None else None
             if (type(facts) is not tuple or tuple(f.field_code for f in facts)!=FIELDS
                 or any(type(f) is not Fact or f.source!="llm_extraction"

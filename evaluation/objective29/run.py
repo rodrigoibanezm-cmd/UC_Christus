@@ -31,9 +31,12 @@ def run_cases(conn, selected, provider, output, scope, *, code_start=100):
     from uc_christus.auditor import AuditContext, query
     rows = []
     started = monotonic()
+    replay_mode=getattr(provider,"inference_mode",None)=="replay"
     def report():
-        save(output, dict(scope=scope, notes_sha256=NOTES_SHA, selected=[c["id"] for c in selected],
-                          api_attempts=provider.attempts, seconds=round(monotonic()-started, 3), rows=rows))
+        result=dict(scope=scope, notes_sha256=NOTES_SHA, selected=[c["id"] for c in selected],
+                    api_attempts=0 if replay_mode else provider.attempts, seconds=round(monotonic()-started,3),rows=rows)
+        if replay_mode:result.update(replayed_proposals=provider.attempts,inference_mode="replay")
+        save(output,result)
     report()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -75,7 +78,12 @@ def run_cases(conn, selected, provider, output, scope, *, code_start=100):
                 row = dict(id=note["id"], status="technical_failure", reason="pipeline_failed",
                            failure_type=type(exc).__name__, failure_sites=sites,
                            usage=provider.last_usage if provider.attempts > before else None)
-            row.update(api_attempts=provider.attempts-before, seconds=round(monotonic()-tick, 3))
+            delta=provider.attempts-before
+            if replay_mode:
+                if row.get("status")=="evaluated" and row.get("replayed_proposals")!=delta:row["p3_valid"]=False
+                row.update(api_attempts=0,replayed_proposals=delta)
+            else:row["api_attempts"]=delta
+            row.update(seconds=round(monotonic()-tick,3))
             rows.append(row)
             report()
             print(json.dumps(row), flush=True)

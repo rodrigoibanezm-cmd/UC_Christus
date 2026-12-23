@@ -10,6 +10,7 @@ from uuid import UUID
 from .p1 import FIELDS
 
 VERSION = "p2-est01-1.1.0"
+CONSOLIDATED_VERSION = "p2-est01-1.2.0"
 
 
 class P2Error(Exception):
@@ -175,7 +176,11 @@ def validate_facts(facts):
         else:
             valid = type(v) is dict and (
                 (set(v)=={"status"} and v["status"] in ("current","none_reported")) or
-                (set(v)=={"status","end"} and v["status"] in ("ended","dated")))
+                (set(v)=={"status","end"} and v["status"] in ("ended","dated")) or
+                (set(v)=={"status","recent","start","end","protocol_version"} and v["status"]=="window_answer"
+                 and type(v["recent"]) is bool and type(v["protocol_version"]) is int and v["protocol_version"]>=1))
+            if valid and v["status"]=="window_answer":
+                _bounds({"precision":"interval","start":v["start"],"end":v["end"]})
             if valid and v["status"] in ("ended","dated"):
                 _bounds(v["end"])
         if not valid:
@@ -183,7 +188,7 @@ def validate_facts(facts):
     return {f.field:f for f in facts}
 
 
-def evaluate(protocol: Protocol, facts: tuple[CertifiedFact, ...]) -> Outcome:
+def evaluate(protocol: Protocol, facts: tuple[CertifiedFact, ...], *, consolidated=False) -> Outcome:
     validate_protocol(protocol)
     by = validate_facts(facts)
     ref = protocol.reference
@@ -238,7 +243,13 @@ def evaluate(protocol: Protocol, facts: tuple[CertifiedFact, ...]) -> Outcome:
                     d = decision("sin_info","date_precision_at_boundary")
         elif c.rule == "pregnancy":
             sex, age, pregnant = value("sex"),value("age"),value("pregnancy")
-            if sex == p["male_code"]:
+            if consolidated and sex is None:
+                d = decision("sin_info","sex_not_certified",("sex",))
+            elif consolidated and by["pregnancy"].state=="conflicting":
+                d = decision("sin_info","pregnancy_conflicting",("pregnancy",))
+            elif consolidated and sex==p["male_code"] and pregnant is True:
+                d = decision("sin_info","inconsistent_pregnancy_and_sex",("sex","pregnancy"))
+            elif sex == p["male_code"]:
                 d = decision("no_aplica","male_sex",("sex",))
             elif age is not None and age > p["age_above"]:
                 d = decision("no_aplica","age_not_applicable",("age",))
@@ -254,6 +265,13 @@ def evaluate(protocol: Protocol, facts: tuple[CertifiedFact, ...]) -> Outcome:
             study = value("other_study")
             if study is None:
                 d = unknown()
+            elif study["status"] == "window_answer":
+                if not consolidated:
+                    raise P2Error("window_answer_requires_consolidated")
+                if (study["protocol_version"]!=protocol.version or study["start"]!=_months_before(ref,p["months"]).isoformat()
+                        or study["end"]!=ref.isoformat()):
+                    raise P2Error("window_answer_protocol_mismatch")
+                d = truth(study["recent"],"semantic_window_answer","semantic_window_answer")
             elif study["status"] == "current":
                 d = decision("cumple","current_study")
             elif study["status"] == "none_reported":

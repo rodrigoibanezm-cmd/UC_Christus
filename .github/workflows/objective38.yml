@@ -1,0 +1,108 @@
+name: Objective 38 - consolidated operational replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consolidated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_test_only
+          POSTGRES_DB: uc_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d uc_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGPASSWORD: local_test_only
+      PGDATABASE: uc_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify frozen protocol, references and certified components
+        run: |
+          set -euo pipefail
+          git diff --exit-code 46aea6f2eb92360c3c75b2a3eee5940b9a3d4cc5 HEAD -- uc_christus/protocol_est01.json uc_christus/fixture_privacy.py uc_christus/approved_fixture_sha256.json uc_christus/approved_objective29_sha256.json uc_christus/temporal.py uc_christus/renal_measurement.py data/original evaluation/objective29/fichas.json evaluation/objective29/respuestas_esperadas.json evaluation/objective31.py evaluation/objective32 evaluation/objective33 evaluation/objective34 evaluation/objective35 evaluation/objective36 evaluation/objective37 requirements.lock
+          python -m unittest tests.test_p1 tests.test_local_evidence tests.test_p2 evaluation.objective14.test_semantic evaluation.objective25.test_run evaluation.objective27.test_run evaluation.objective28.test_run evaluation.objective29.test_run evaluation.test_objective31 evaluation.objective32.test_run evaluation.objective33.test_run evaluation.objective34.test_run evaluation.objective35.test_run evaluation.objective36.test_run evaluation.objective37.test_run evaluation.objective38.test_run
+      - name: Download historical primary metrics
+        uses: actions/download-artifact@v4
+        with:
+          name: objective34-metrics-full
+          run-id: 51220831966
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/primary
+      - name: Download historical primary proposals
+        uses: actions/download-artifact@v4
+        with:
+          name: objective34-proposals-full
+          run-id: 51220831966
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/primary
+      - name: Download historical fallback metrics
+        uses: actions/download-artifact@v4
+        with:
+          name: objective36-metrics-rejected
+          run-id: 51226647446
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/secondary
+      - name: Download historical fallback proposal
+        uses: actions/download-artifact@v4
+        with:
+          name: objective36-proposals-rejected
+          run-id: 51226647446
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/secondary
+      - name: Prepare ephemeral PostgreSQL and existing operational guards
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/obj38-venv"
+          PY="$RUNNER_TEMP/obj38-venv/bin/python"
+          "$PY" -m pip install --no-deps -r requirements.lock
+          "$PY" -m pip check
+          for migration in db/migrations/*.sql; do psql -X -v ON_ERROR_STOP=1 -f "$migration"; done
+          psql -X -v ON_ERROR_STOP=1 -f db/tests/fixtures.sql
+          export UC_RAW_ANCHOR_KEY="$("$PY" -c 'import secrets; print(secrets.token_hex(32))')"
+          echo "::add-mask::$UC_RAW_ANCHOR_KEY"
+          printf 'UC_RAW_ANCHOR_KEY=%s\n' "$UC_RAW_ANCHOR_KEY" >> "$GITHUB_ENV"
+          "$PY" -m evaluation.objective28.preflight
+          "$PY" -m evaluation.objective29.preflight
+          "$PY" -m evaluation.objective34.preflight
+      - name: Consolidated end-to-end replay 50 notes, no Gemini
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/obj38-venv/bin/python" -m evaluation.objective38.run --input "$RUNNER_TEMP/primary/objective34-inference.json" --trace "$RUNNER_TEMP/primary/objective34-proposals.json" --fallback-input "$RUNNER_TEMP/secondary/objective36-inference.json" --fallback-trace "$RUNNER_TEMP/secondary/objective36-proposals.json" --output objective38-inference.json
+      - name: Score independent references and separate delivery gate
+        if: always()
+        run: |
+          set -euo pipefail
+          [[ -f objective38-inference.json ]]
+          "$RUNNER_TEMP/obj38-venv/bin/python" -m evaluation.objective38.score --input objective38-inference.json --output objective38-results.json
+      - name: Preserve metrics only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective38-consolidated-metrics
+          path: |
+            objective38-inference.json
+            objective38-results.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Remove private historical proposals
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/primary" "$RUNNER_TEMP/secondary"

@@ -199,3 +199,6 @@ Resultado real O35: 30/30 decisiones, 90/90 certificación, 83/90 extracción es
 
 ### Objetivo 37 — Integración offline de respaldo temporal
 [Diseño y replay](docs/OBJETIVO37.md), [Action manual sin API](.github/workflows/objective37.yml). Una activación de respaldo en 50 fichas; criterio otro estudio 42/44 -> 43/44, sin llamadas adicionales. 92 unitarias locales aprobadas. Evaluación sombra; P2 operativo, P3, protocolo y etiquetas intactos.
+
+### Objetivo 38 — Consolidación P1/P2/P3
+[Diseño, resultados y límites](docs/OBJETIVO38.md), [Action manual de replay operacional](.github/workflows/objective38.yml). Proyección local sobre propuestas congeladas: 41/50, 304/308, 0 falsos candidatos/descartes, 96 unitarias, 0 nuevas llamadas. El Action descarga artefactos privados temporales, aplica migración 016 y verifica el flujo con PostgreSQL efímero. Pendiente CI real de esta versión; no se declara gate clínico estricto aprobado.

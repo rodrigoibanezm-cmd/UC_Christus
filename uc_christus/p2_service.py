@@ -7,7 +7,7 @@ from psycopg.types.json import Jsonb
 
 from .ingress import _context, _fallback, _lock_run
 from .access import require_role
-from .p2 import VERSION, CertifiedFact, Criterion, Protocol, P2Error, evaluate, load_protocol, validate_protocol
+from .p2 import VERSION, CONSOLIDATED_VERSION, CertifiedFact, Criterion, Protocol, P2Error, evaluate, load_protocol, validate_protocol
 
 
 @dataclass(frozen=True)
@@ -84,14 +84,14 @@ def calculate(conn,ctx,run_id: UUID,fallback_path):
         with conn.transaction():
             _context(conn,ctx)
             _lock_run(conn,ctx,run_id)
-            row = conn.execute("""SELECT e.evaluation_id,e.study_version_id,e.pipeline_status,e.result
+            row = conn.execute("""SELECT e.evaluation_id,e.study_version_id,e.pipeline_status,e.result,e.engine_versions
                 FROM uc.evaluations e JOIN uc.execution_runs r USING(tenant_id,run_id)
                 WHERE e.tenant_id=%s AND e.run_id=%s AND r.source_actor_id=%s
                   AND r.idempotency_key=%s AND r.source_role=%s FOR UPDATE OF e""",
                 (ctx.tenant_id,run_id,ctx.actor_id,ctx.request_id,ctx.source_role)).fetchone()
             if row is None:
                 raise P2Error("evaluation_not_authorized")
-            eid,sid,status,result = row
+            eid,sid,status,result,engine_versions = row
             if status in ("p2_evaluado","aviso_generado"):
                 return P2Result(run_id,eid,result)
             if status != "p1_validado":
@@ -108,7 +108,9 @@ def calculate(conn,ctx,run_id: UUID,fallback_path):
             facts = tuple(CertifiedFact(*r) for r in rows)
             by = {f.field:f.fact_id for f in facts}
             criteria = {c.code:c.criterion_id for c in protocol.criteria}
-            outcome = evaluate(protocol,facts)
+            consolidated=engine_versions.get("prompt")=="gemini-consolidated-v3"
+            if consolidated:versions["p2"]=CONSOLIDATED_VERSION
+            outcome = evaluate(protocol,facts,consolidated=consolidated)
             for d in outcome.criteria:
                 cid = criteria[d.code]
                 conn.execute("""INSERT INTO uc.criterion_results
