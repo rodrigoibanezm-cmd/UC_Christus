@@ -1,0 +1,861 @@
+[
+  {
+    "id": "EST01-001",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-002",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-003",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-004",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-005",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-006",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-007",
+    "vfg": {
+      "state": "unit_missing",
+      "measurements": [
+        {
+          "quantity": "30",
+          "unit": null
+        }
+      ],
+      "evidence": [
+        "VFG 30"
+      ],
+      "value": "30",
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-008",
+    "vfg": {
+      "state": "conflicting",
+      "measurements": [
+        {
+          "quantity": "29",
+          "unit": null
+        },
+        {
+          "quantity": "31",
+          "unit": null
+        }
+      ],
+      "evidence": [
+        "VFG 29 y 31, mismo examen"
+      ],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-009",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-010",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-011",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-012",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-013",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-014",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-015",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-016",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-017",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-018",
+    "vfg": {
+      "state": "unit_missing",
+      "measurements": [
+        {
+          "quantity": "29,9",
+          "unit": null
+        }
+      ],
+      "evidence": [
+        "VFG 29,9"
+      ],
+      "value": "29.9",
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-019",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-020",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-021",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-022",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-023",
+    "vfg": {
+      "state": "invalid",
+      "measurements": [
+        {
+          "quantity": "-15",
+          "unit": null
+        }
+      ],
+      "evidence": [
+        "VFG -15"
+      ],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-024",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-025",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-026",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-027",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-028",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-029",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-030",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-031",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-032",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-033",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-034",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-035",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-036",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-037",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-038",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-039",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-040",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-041",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-042",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-043",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-044",
+    "vfg": {
+      "state": "conflicting",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": null
+        },
+        {
+          "quantity": "22",
+          "unit": null
+        }
+      ],
+      "evidence": [
+        "VFG 65 y VFG 22 en el mismo informe"
+      ],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-045",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-046",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-047",
+    "vfg": {
+      "state": "unit_missing",
+      "measurements": [
+        {
+          "quantity": "24",
+          "unit": null
+        }
+      ],
+      "evidence": [
+        "TFGe (VFG) 24"
+      ],
+      "value": "24",
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "EST01-048",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-049",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "65",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "VFG 65 mL/min/1,73 m²"
+      ],
+      "value": "65",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "EST01-050",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  }
+]

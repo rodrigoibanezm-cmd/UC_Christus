@@ -1,0 +1,542 @@
+[
+  {
+    "id": "VFG-001",
+    "category": "threshold",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "29",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG actual 29 mL/min."
+      ],
+      "value": "29",
+      "unit": "mL/min",
+      "decision": "cumple"
+    }
+  },
+  {
+    "id": "VFG-002",
+    "category": "threshold",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "30",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG actual 30 mL/min."
+      ],
+      "value": "30",
+      "unit": "mL/min",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "VFG-003",
+    "category": "threshold",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "31",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG actual 31 mL/min."
+      ],
+      "value": "31",
+      "unit": "mL/min",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "VFG-004",
+    "category": "threshold",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "29,999",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG 29,999 mL/min."
+      ],
+      "value": "29.999",
+      "unit": "mL/min",
+      "decision": "cumple"
+    }
+  },
+  {
+    "id": "VFG-005",
+    "category": "threshold",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "30,001",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG 30,001 mL/min."
+      ],
+      "value": "30.001",
+      "unit": "mL/min",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "VFG-006",
+    "category": "threshold",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "0",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "Filtración glomerular medida: 0 mL/min."
+      ],
+      "value": "0",
+      "unit": "mL/min",
+      "decision": "cumple"
+    }
+  },
+  {
+    "id": "VFG-007",
+    "category": "unit",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "29,9",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "TFGe: 29,9 mL/min/1,73 m²."
+      ],
+      "value": "29.9",
+      "unit": "mL/min/1.73m2",
+      "decision": "cumple"
+    }
+  },
+  {
+    "id": "VFG-008",
+    "category": "unit",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "30.0",
+          "unit": "ml/min/1.73m2"
+        }
+      ],
+      "evidence": [
+        "eGFR 30.0 ml/min/1.73m2."
+      ],
+      "value": "30",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "VFG-009",
+    "category": "unit",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "40",
+          "unit": "ML / MIN / 1.73 m^2"
+        }
+      ],
+      "evidence": [
+        "TFG 40 ML / MIN / 1.73 m^2."
+      ],
+      "value": "40",
+      "unit": "mL/min/1.73m2",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "VFG-010",
+    "category": "unit",
+    "vfg": {
+      "state": "unit_missing",
+      "measurements": [
+        {
+          "quantity": "28",
+          "unit": null
+        }
+      ],
+      "evidence": [
+        "VFG 28."
+      ],
+      "value": "28",
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-011",
+    "category": "unit",
+    "vfg": {
+      "state": "unit_incompatible",
+      "measurements": [
+        {
+          "quantity": "42",
+          "unit": "mg/dL"
+        }
+      ],
+      "evidence": [
+        "VFG 42 mg/dL."
+      ],
+      "value": "42",
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-012",
+    "category": "unit",
+    "vfg": {
+      "state": "unit_incompatible",
+      "measurements": [
+        {
+          "quantity": "0.03",
+          "unit": "L/min"
+        }
+      ],
+      "evidence": [
+        "TFG 0.03 L/min."
+      ],
+      "value": "0.03",
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-013",
+    "category": "invalid",
+    "vfg": {
+      "state": "invalid",
+      "measurements": [
+        {
+          "quantity": "-15",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG -15 mL/min."
+      ],
+      "value": null,
+      "unit": "mL/min",
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-014",
+    "category": "invalid",
+    "vfg": {
+      "state": "invalid",
+      "measurements": [
+        {
+          "quantity": "−0,5",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "TFGe −0,5 mL/min/1,73 m²."
+      ],
+      "value": null,
+      "unit": "mL/min/1.73m2",
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-015",
+    "category": "invalid",
+    "vfg": {
+      "state": "invalid",
+      "measurements": [
+        {
+          "quantity": "NaN",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG NaN mL/min."
+      ],
+      "value": null,
+      "unit": "mL/min",
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-016",
+    "category": "invalid",
+    "vfg": {
+      "state": "invalid",
+      "measurements": [
+        {
+          "quantity": "29,9.2",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG 29,9.2 mL/min."
+      ],
+      "value": null,
+      "unit": "mL/min",
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-017",
+    "category": "invalid",
+    "vfg": {
+      "state": "invalid",
+      "measurements": [
+        {
+          "quantity": "<30",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG <30 mL/min."
+      ],
+      "value": null,
+      "unit": "mL/min",
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-018",
+    "category": "invalid",
+    "vfg": {
+      "state": "invalid",
+      "measurements": [
+        {
+          "quantity": "3e1",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG 3e1 mL/min."
+      ],
+      "value": null,
+      "unit": "mL/min",
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-019",
+    "category": "conflict_or_context",
+    "vfg": {
+      "state": "conflicting",
+      "measurements": [
+        {
+          "quantity": "29",
+          "unit": null
+        },
+        {
+          "quantity": "31",
+          "unit": null
+        }
+      ],
+      "evidence": [
+        "VFG 29 y 31, mismo examen."
+      ],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-020",
+    "category": "conflict_or_context",
+    "vfg": {
+      "state": "conflicting",
+      "measurements": [
+        {
+          "quantity": "22",
+          "unit": "mL/min"
+        },
+        {
+          "quantity": "65",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG actual 22 mL/min; VFG actual 65 mL/min, mismo informe."
+      ],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-021",
+    "category": "conflict_or_context",
+    "vfg": {
+      "state": "conflicting",
+      "measurements": [
+        {
+          "quantity": "28",
+          "unit": "mL/min"
+        },
+        {
+          "quantity": "32",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "La misma medición de VFG registra 28 mL/min y 32 mL/min."
+      ],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-022",
+    "category": "conflict_or_context",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "45",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "VFG actual 45 mL/min"
+      ],
+      "value": "45",
+      "unit": "mL/min",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "VFG-023",
+    "category": "conflict_or_context",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "29,8",
+          "unit": "mL/min/1,73 m²"
+        }
+      ],
+      "evidence": [
+        "TFGe actual 29,8 mL/min/1,73 m²"
+      ],
+      "value": "29.8",
+      "unit": "mL/min/1.73m2",
+      "decision": "cumple"
+    }
+  },
+  {
+    "id": "VFG-024",
+    "category": "conflict_or_context",
+    "vfg": {
+      "state": "accepted",
+      "measurements": [
+        {
+          "quantity": "45",
+          "unit": "mL/min"
+        }
+      ],
+      "evidence": [
+        "paciente con VFG 45 mL/min"
+      ],
+      "value": "45",
+      "unit": "mL/min",
+      "decision": "no_cumple"
+    }
+  },
+  {
+    "id": "VFG-025",
+    "category": "missing",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-026",
+    "category": "missing",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-027",
+    "category": "missing",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-028",
+    "category": "missing",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-029",
+    "category": "missing",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  },
+  {
+    "id": "VFG-030",
+    "category": "missing",
+    "vfg": {
+      "state": "missing",
+      "measurements": [],
+      "evidence": [],
+      "value": null,
+      "unit": null,
+      "decision": "sin_info"
+    }
+  }
+]

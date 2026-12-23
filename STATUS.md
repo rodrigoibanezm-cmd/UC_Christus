@@ -147,3 +147,9 @@ CI 51211363166: 50/50 completadas, 49 llamadas, 70/100 extracción, 71/100 norma
 
 ### O32 — Corrección confirmada mediante replay
 CI 51213009061: 49 propuestas capturadas; 34 rechazos de diagnóstico por frase completa vs token. Corrección del normalizador conserva la frase, cita y núcleo temporal, sin modificar Gemini, reglas ni referencias. Replay de las mismas propuestas: 99/100 extracción, 100/100 normalización/decisión/literalidad, 50/50 operación histórica, cero llamadas nuevas. Gate estricto aún rechazado por una cita de conflicto abreviada (EST01-024). 64 pruebas locales aprobadas. Siguiente: Action manual border30; integración operativa pendiente. [Detalle](docs/OBJETIVO32.md).
+
+### O32 — Resultado border30
+CI 51214288511: 30/30, 59/60 extracción estricta, 60/60 normalización/decisión/literalidad, 30 llamadas, 114,569 s, USD 0,01373400. Consolida 158/160 extracción y 160/160 decisión temporal (original50 por replay). Gate estricto todavía rojo por dos citas abreviadas de conflicto. Integración pendiente, no se alteran etiquetas.
+
+## Objetivo 33 — VFG aislada (22-12-2026)
+Implementado experimentalmente: 50 fichas originales congeladas, 30 nuevos casos sintéticos, extracción exclusiva de VFG, certificación de magnitud y unidad literal, decisión renal determinista, traza temporal y replay sin llamadas nuevas. 69 pruebas locales aprobadas; 80/80 hechos simulados, ninguna inferencia real nueva. Política conservadora sin unidad -> sin_info: tres discrepancias esperadas frente a etiquetas originales, visibles y pendientes de ratificación. Action manual offline/ original50 / border30; sin PostgreSQL ni cambios a reglas clínicas, O32 u operación integral. [Contrato y reproducción](docs/OBJETIVO33.md).

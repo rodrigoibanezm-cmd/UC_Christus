@@ -182,3 +182,6 @@ La gramática positiva del objetivo 13 tuvo cobertura insuficiente en la cohorte
 ### Objetivo 32 — Prueba temporal aislada
 
 [Contrato, cohortes y reproducción](docs/OBJETIVO32.md). Action manual [Objective 32 - temporal only](.github/workflows/objective32.yml): `offline` por defecto, `original50` y `border30` por separado. Sólo dos campos temporales; no produce clasificaciones integrales ni requiere PostgreSQL. Pruebas locales: `python -m unittest evaluation.objective32.test_run`. Inferencia real pendiente; no se modifican las etiquetas originales ni reglas clínicas.
+
+### Objetivo 33 — Componente VFG aislado
+[Contrato, referencias y reproducción](docs/OBJETIVO33.md). Action manual [Objective 33 - VFG only](.github/workflows/objective33.yml): offline por defecto, original50 y border30 independientes. Sólo magnitud, unidad y evidencia VFG; no decide candidatura. Pruebas locales: `python -m unittest evaluation.objective33.test_run`. Traza de propuestas sintéticas de un día y replay offline. Inferencia real e integración pendientes.

@@ -1,0 +1,65 @@
+name: Objective 33 - VFG only
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Offline tests, first original 50, then 30 VFG edge cases
+        type: choice
+        options: [offline, original50, border30]
+        default: offline
+permissions:
+  contents: read
+jobs:
+  vfg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify frozen runtime, protocol, privacy, original cohorts and temporal component
+        run: |
+          set -euo pipefail
+          git diff --exit-code 6f7be13a3e05d4f6a0604a83dbdd5e26aa7dc7ba HEAD -- uc_christus/p1.py uc_christus/p1_service.py uc_christus/p2.py uc_christus/p2_service.py uc_christus/protocol_est01.json uc_christus/fixture_privacy.py uc_christus/approved_fixture_sha256.json uc_christus/approved_objective29_sha256.json uc_christus/temporal.py db/migrations data/original evaluation/objective25 evaluation/objective27 evaluation/objective28 evaluation/objective29 evaluation/objective31.py evaluation/objective31_run.py evaluation/objective32 .github/workflows/objective32.yml
+          python -m unittest tests.test_p1 tests.test_local_evidence tests.test_p2 evaluation.objective14.test_semantic evaluation.objective25.test_run evaluation.objective27.test_run evaluation.objective28.test_run evaluation.objective29.test_run evaluation.test_objective31 evaluation.objective32.test_run evaluation.objective33.test_run
+      - name: Extract only VFG (one call per nonempty approved fixture)
+        if: inputs.scope != 'offline'
+        timeout-minutes: 12
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          set -euo pipefail
+          [[ -n "$GEMINI_API_KEY" ]] || { echo 'missing_gemini_api_key'; exit 1; }
+          python -m evaluation.objective33.run --scope "$SCOPE" --output objective33-inference.json --trace "$RUNNER_TEMP/objective33-proposals.json"
+      - name: Score VFG projections offline
+        if: always() && inputs.scope != 'offline'
+        run: |
+          set -euo pipefail
+          [[ -f objective33-inference.json ]]
+          python -m evaluation.objective33.score --input objective33-inference.json --output objective33-results.json
+      - name: Preserve bounded metrics
+        if: always() && inputs.scope != 'offline'
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective33-${{ inputs.scope }}
+          path: |
+            objective33-inference.json
+            objective33-results.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Preserve temporary synthetic Gemini proposals
+        if: always() && inputs.scope != 'offline'
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective33-proposals-${{ inputs.scope }}
+          path: ${{ runner.temp }}/objective33-proposals.json
+          if-no-files-found: warn
+          retention-days: 1
+      - name: Remove local proposal trace
+        if: always()
+        run: rm -f "$RUNNER_TEMP/objective33-proposals.json"
