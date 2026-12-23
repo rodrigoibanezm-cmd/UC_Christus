@@ -144,3 +144,6 @@ Implementado experimentalmente, autorizado por el usuario: extracción sólo de 
 
 ### O32 — Resultado original50 y trazabilidad
 CI 51211363166: 50/50 completadas, 49 llamadas, 70/100 extracción, 71/100 normalización/decisión, 109,547 s, USD 0,02363025; gate rechazado. Se habilita captura temporal de propuestas sintéticas en artefacto separado con retención de un día, motivos de rechazo específicos y replay offline sin nuevas llamadas. 62 pruebas locales aprobadas; sin modificación de lógica temporal ni inferencia adicional. Pendiente repetir original50 con traza, auditar causales reales y ejecutar border30 después de resolverlas. [Detalle](docs/OBJETIVO32.md).
+
+### O32 — Corrección confirmada mediante replay
+CI 51213009061: 49 propuestas capturadas; 34 rechazos de diagnóstico por frase completa vs token. Corrección del normalizador conserva la frase, cita y núcleo temporal, sin modificar Gemini, reglas ni referencias. Replay de las mismas propuestas: 99/100 extracción, 100/100 normalización/decisión/literalidad, 50/50 operación histórica, cero llamadas nuevas. Gate estricto aún rechazado por una cita de conflicto abreviada (EST01-024). 64 pruebas locales aprobadas. Siguiente: Action manual border30; integración operativa pendiente. [Detalle](docs/OBJETIVO32.md).

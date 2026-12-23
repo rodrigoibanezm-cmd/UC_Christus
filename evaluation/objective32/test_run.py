@@ -114,7 +114,7 @@ class TemporalTests(unittest.TestCase):
 
     def test_rejected_model_proposal_saved_and_replayed(self):
         note=selected("original50")[0]["texto_clinico"]
-        proposal={FIELDS[0]:dict(state="observed",expression="desde 2020",
+        proposal={FIELDS[0]:dict(state="observed",expression="desde 2021",
                                  evidence=["DM2 (E11) desde 2020"]), FIELDS[1]:MISSING}
         class Fake:
             attempts=0
@@ -130,7 +130,7 @@ class TemporalTests(unittest.TestCase):
                 report=run("original50",Fake(),path,trace_path=trace_path)
             trace=json.loads(trace_path.read_text())
             self.assertEqual(trace["rows"][0]["proposal"],proposal)
-            self.assertEqual(report["rows"][0]["fields"][FIELDS[0]]["reason"],"expression_not_complete_or_ambiguous")
+            self.assertEqual(report["rows"][0]["fields"][FIELDS[0]]["reason"],"expression_not_in_evidence")
             self.assertEqual(replay(report,trace)["rows"],report["rows"])
             trace["rows"][0]["proposal"][FIELDS[0]]["expression"]="2020"
             with self.assertRaisesRegex(ValueError,"trace_proposal_mismatch"):
@@ -144,11 +144,44 @@ class TemporalTests(unittest.TestCase):
             ("2020","DM2 desde 2020","nonliteral_evidence"),
             ("2020","2020","evidence_without_context"),
             ("2021",note,"expression_not_in_evidence"),
-            ("desde 2020",note,"expression_not_complete_or_ambiguous"),
+            ("E11) desde 2020",note,"expression_not_complete_or_ambiguous"),
         ]:
             actual=certify(note,dict(state="observed",expression=expression,evidence=[evidence]),REF)
             self.assertEqual(actual["reason"],code)
             self.assertEqual(actual["state"],"rejected")
+
+    def test_temporal_phrase_preserves_literal_and_canonical_ranges(self):
+        for note, expression, token, bounds in [
+            ("DM2 (E11) desde 2020", "desde 2020", "2020", ["2020-01-01","2020-12-31"]),
+            ("DM2 desde 13 de marzo de 2025", "desde 13 de marzo de 2025", "13 de marzo de 2025", ["2025-03-13"]*2),
+            ("DM2 desde mayo de 2024", "desde mayo de 2024", "mayo de 2024", ["2024-05-01","2024-05-31"]),
+            ("DM2 de 15 años de evolución", "15 años de evolución", "15 años", ["2011-12-16"]*2),
+            ("DM2 con más de 2 años de evolución", "más de 2 años de evolución", "más de 2 años", ["0001-01-01","2024-12-15"]),
+            ("DM2 con 8 meses de evolución", "8 meses de evolución", "8 meses", ["2026-04-16"]*2),
+        ]:
+            with self.subTest(expression=expression):
+                actual=certify(note,dict(state="observed",expression=expression,evidence=[note]),REF)
+                self.assertEqual(actual["state"],"accepted")
+                self.assertEqual(actual["interval"],bounds)
+                self.assertEqual(note[slice(*actual["proposal_range"])],expression)
+                self.assertEqual(note[slice(*actual["expression_range"])],token)
+                self.assertEqual(normalize(expression,REF).json(),bounds)
+
+    def test_temporal_phrase_never_drops_qualifiers_or_extra_dates(self):
+        for expression,note in [
+            ("desde 2026","DM2 desde 2026-02-30"),
+            ("desde 2020 hasta 2022","DM2 desde 2020 hasta 2022"),
+            ("antes de 2020","DM2 antes de 2020"),
+            ("aproximadamente 2020","DM2 aproximadamente 2020"),
+            ("2 años de evolución","DM2 con más de 2 años de evolución"),
+            ("desde 2020","DM2 desde 2020 y antecedente 2020"),
+        ]:
+            with self.subTest(expression=expression):
+                actual=certify(note,dict(state="observed",expression=expression,evidence=[note]),REF)
+                self.assertEqual(actual["state"],"rejected")
+        for expr in ("desde 2026-02-30","aproximadamente 2 años de evolución"):
+            actual=certify("DM2 "+expr,dict(state="observed",expression=expr,evidence=["DM2 "+expr]),REF)
+            self.assertEqual(actual["state"],"invalid")
 
     def test_unapproved_before_network(self):
         with patch("evaluation.objective25.run.build_opener") as network:

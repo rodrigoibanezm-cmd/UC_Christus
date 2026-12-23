@@ -42,11 +42,27 @@ def _month(s):
     return MONTHS.index("septiembre" if s == "setiembre" else s) + 1
 
 
+def temporal_core(expression):
+    """Return canonical temporal token and its offsets within the literal phrase.
+
+    An event-start preposition and elapsed-duration complement do not change
+    the calendar value. Do not strip arbitrary words or temporal operators.
+    """
+    if TOKEN.fullmatch(expression):
+        return expression, 0, len(expression)
+    start = re.fullmatch(r"desde\s+(.+)", expression, re.I)
+    elapsed = re.fullmatch(r"(.+?)\s+de\s+evoluci[oó]n", expression, re.I)
+    if start and TOKEN.fullmatch(start[1]):
+        return start[1], start.start(1), start.end(1)
+    if elapsed and re.fullmatch(DURATION, elapsed[1], re.I):
+        return elapsed[1], elapsed.start(1), elapsed.end(1)
+    raise ValueError("expression_not_complete_or_ambiguous")
+
+
 def normalize(expression, reference):
     """Parse only complete, explicit calendar notation; never invent a date."""
-    if not TOKEN.fullmatch(expression):
-        raise ValueError("unsupported_temporal_expression")
-    s = expression.lower()
+    token, _, _ = temporal_core(expression)
+    s = token.lower()
     relative = RELATIVE.fullmatch(s)
     if s in ("hoy", "ayer", "anteayer"):
         d = reference - timedelta(days=("hoy", "ayer", "anteayer").index(s))
@@ -125,15 +141,23 @@ def certify(note, proposal, reference):
         # Match in the entire note to prevent certifying a substring of a date
         # or a signed/qualified duration by truncating the quote.
         a, b = ranges[0]
-        spans = [(m.start(), m.end()) for m in TOKEN.finditer(note)
-                 if m.group() == expr and a <= m.start() < m.end() <= b]
         if quotes[0] == expr:
             raise ValueError("evidence_without_context")
         if expr not in quotes[0]:
             raise ValueError("expression_not_in_evidence")
-        if len(spans) != 1:
+        phrase_positions = [m.start() for m in re.finditer(re.escape(expr), note[a:b])]
+        if len(phrase_positions) != 1:
             raise ValueError("expression_not_complete_or_ambiguous")
-        result.update(evidence=ranges, expression_range=list(spans[0]))
+        phrase_start = a + phrase_positions[0]
+        token, offset_start, offset_end = temporal_core(expr)
+        canonical = (phrase_start + offset_start, phrase_start + offset_end)
+        spans = [(m.start(), m.end()) for m in TOKEN.finditer(note)
+                 if m.group() == token and a <= m.start() < m.end() <= b]
+        if spans != [canonical]:
+            raise ValueError("expression_not_complete_or_ambiguous")
+        # Preserve the exact full proposal separately from its canonical value.
+        result.update(evidence=ranges, expression_range=list(canonical),
+                      proposal_range=[phrase_start, phrase_start + len(expr)])
         try:
             interval = normalize(expr, reference)
             if interval.start > reference or interval.start > interval.end:
