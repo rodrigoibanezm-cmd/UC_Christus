@@ -19,3 +19,6 @@ Gate operacional: 50 recorridos completos, 50 lecturas de propuesta, 1 respaldo,
 python -m unittest evaluation.objective38.test_run
 # Action manual: Objective 38 - consolidated operational replay
 ```
+
+## Resultado confirmado en CI
+[51229414790](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51229414790) completado correctamente: 96 unitarias y preflights O28/O29/O34 aprobados, PostgreSQL efímero con migración 016, 50/50 recorridos operativos, 41/50 clasificaciones, 304/308 criterios, cero falsos candidatos/descartes, un respaldo, 50 propuestas reutilizadas, cero nuevas llamadas, replay de 17,394 s. Gate operacional y de entrega verdaderos, gate clínico estricto falso. [Métricas del Action conservadas](../evaluation/objective38/results-51229414790.json). Se cierra el desarrollo de la entrega de este prototipo; no se afirma habilitación clínica.

@@ -1,0 +1,555 @@
+{
+  "scope": "full",
+  "labels_sha256": "c52f29910ad33bca45351b7e16a266382cd0e833e75c5ee27ac7734b1d23cc85",
+  "summary": {
+    "expected": 50,
+    "completed": 50,
+    "correct": 41,
+    "criteria_total": 308,
+    "criteria_correct": 304,
+    "false_candidates": 0,
+    "false_discards": 0,
+    "operational_valid": 50,
+    "api_attempts": 0,
+    "seconds": 17.394,
+    "estimated_total_usd": "0E-8",
+    "matrix": {
+      "candidato": {
+        "revisar": 1,
+        "candidato": 8
+      },
+      "no_candidato": {
+        "no_candidato": 8,
+        "revisar": 2
+      },
+      "revisar": {
+        "revisar": 24,
+        "no_candidato": 1
+      },
+      "entrada_invalida": {
+        "revisar": 5,
+        "entrada_invalida": 1
+      }
+    },
+    "gate_pass": false,
+    "replayed_proposals": 50,
+    "fallback_attempts": 1,
+    "new_api_attempts": 0,
+    "historical_costs": {
+      "primary": "0.11528664",
+      "fallback": "0.00035325"
+    },
+    "operational_gate_pass": true,
+    "delivery_gate_pass": true
+  },
+  "cases": [
+    {
+      "id": "EST01-001",
+      "category": "defectuosa",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-002",
+      "category": "contradictoria",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-003",
+      "category": "incompleta",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-004",
+      "category": "incompleta",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-005",
+      "category": "normal",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-006",
+      "category": "incompleta",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-007",
+      "category": "limite",
+      "expected": "candidato",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 6,
+      "criteria_errors": [
+        "renal"
+      ],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-008",
+      "category": "contradictoria",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-009",
+      "category": "contradictoria",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-010",
+      "category": "limite",
+      "expected": "candidato",
+      "actual": "candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-011",
+      "category": "incompleta",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-012",
+      "category": "limite",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-013",
+      "category": "defectuosa",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-014",
+      "category": "normal",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-015",
+      "category": "limite",
+      "expected": "revisar",
+      "actual": "no_candidato",
+      "criteria_total": 7,
+      "criteria_correct": 6,
+      "criteria_errors": [
+        "otro_estudio"
+      ],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-016",
+      "category": "defectuosa",
+      "expected": "entrada_invalida",
+      "actual": "revisar",
+      "criteria_total": 0,
+      "criteria_correct": 0,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-017",
+      "category": "contradictoria",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-018",
+      "category": "limite",
+      "expected": "no_candidato",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 6,
+      "criteria_errors": [
+        "renal"
+      ],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-019",
+      "category": "normal",
+      "expected": "candidato",
+      "actual": "candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-020",
+      "category": "contradictoria",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-021",
+      "category": "contradictoria",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-022",
+      "category": "normal",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-023",
+      "category": "defectuosa",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-024",
+      "category": "contradictoria",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-025",
+      "category": "defectuosa",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-026",
+      "category": "limite",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-027",
+      "category": "incompleta",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-028",
+      "category": "defectuosa",
+      "expected": "entrada_invalida",
+      "actual": "revisar",
+      "criteria_total": 0,
+      "criteria_correct": 0,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-029",
+      "category": "normal",
+      "expected": "candidato",
+      "actual": "candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-030",
+      "category": "normal",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-031",
+      "category": "limite",
+      "expected": "candidato",
+      "actual": "candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-032",
+      "category": "limite",
+      "expected": "candidato",
+      "actual": "candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-033",
+      "category": "limite",
+      "expected": "candidato",
+      "actual": "candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-034",
+      "category": "incompleta",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-035",
+      "category": "limite",
+      "expected": "candidato",
+      "actual": "candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-036",
+      "category": "contradictoria",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-037",
+      "category": "incompleta",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-038",
+      "category": "incompleta",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-039",
+      "category": "defectuosa",
+      "expected": "entrada_invalida",
+      "actual": "revisar",
+      "criteria_total": 0,
+      "criteria_correct": 0,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-040",
+      "category": "contradictoria",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-041",
+      "category": "defectuosa",
+      "expected": "entrada_invalida",
+      "actual": "revisar",
+      "criteria_total": 0,
+      "criteria_correct": 0,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-042",
+      "category": "normal",
+      "expected": "candidato",
+      "actual": "candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-043",
+      "category": "defectuosa",
+      "expected": "entrada_invalida",
+      "actual": "revisar",
+      "criteria_total": 0,
+      "criteria_correct": 0,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-044",
+      "category": "contradictoria",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-045",
+      "category": "incompleta",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-046",
+      "category": "incompleta",
+      "expected": "revisar",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-047",
+      "category": "normal",
+      "expected": "no_candidato",
+      "actual": "revisar",
+      "criteria_total": 7,
+      "criteria_correct": 6,
+      "criteria_errors": [
+        "renal"
+      ],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-048",
+      "category": "normal",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-049",
+      "category": "normal",
+      "expected": "no_candidato",
+      "actual": "no_candidato",
+      "criteria_total": 7,
+      "criteria_correct": 7,
+      "criteria_errors": [],
+      "operational_valid": true
+    },
+    {
+      "id": "EST01-050",
+      "category": "defectuosa",
+      "expected": "entrada_invalida",
+      "actual": "entrada_invalida",
+      "criteria_total": 0,
+      "criteria_correct": 0,
+      "criteria_errors": [],
+      "operational_valid": true
+    }
+  ]
+}

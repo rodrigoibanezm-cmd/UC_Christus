@@ -2,6 +2,22 @@
 
 Prototipo reproducible para el problema 3 del desafío. Datos y estudio 100 % ficticios. No diagnostica, no confirma elegibilidad ni contacta pacientes. **El LLM interpreta. El software determina. El médico decide.**
 
+
+## Entrega consolidada — 22-12-2026
+
+**Estado del prototipo: validación operativa aprobada; benchmark clínico estricto no aprobado.** [CI final O38](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51229414790) · [Resultados por ficha](evaluation/objective38/results-51229414790.json) · [Informe de cierre](docs/ENTREGA.md).
+
+| Indicador | Resultado final |
+|---|---:|
+| Recorrido operativo P1/P2/P3, evidencia, aviso y revisión | 50/50 |
+| Criterios correctos | 304/308 (98,7%) |
+| Clasificaciones correctas | 41/50 (82%) |
+| Falsos candidatos / descartes de candidatos etiquetados | 0 / 0 |
+| Pruebas unitarias en CI | 96/96 |
+| Respuestas históricas reutilizadas / llamadas nuevas | 50 / 0 |
+
+Gemini interpretó previamente el corpus sintético aprobado; la ejecución final reproduce esas propuestas y una de respaldo sobre PostgreSQL efímero real. No hubo nuevas llamadas pagadas. El umbral temporal y las etiquetas no se ajustaron para mejorar la métrica. Las nueve discrepancias restantes se explican en el informe de cierre. Este resultado no constituye autorización de uso clínico ni certificación de generalización del modelo en expedientes reales.
+
 ## Qué hace
 
 CSV local → proyección positiva local fail-closed → P1 (hechos y citas literales seguros, selector opcional sin texto) → P2 (siete criterios versionados) → aviso al médico asignado y decisión humana. P3 registra ingreso, mutaciones, fallos y accesos; MCP permite auditoría externa de sólo lectura. PostgreSQL 16 con RLS y referencias compuestas por tenant. No hay aplicación web desplegada; la interfaz local es CLI y MCP stdio.

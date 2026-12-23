@@ -1,28 +1,41 @@
-# Controles de entrega y trazabilidad
+# Entrega del problema 3 — asistente de preselección EST-01
+Fecha: 22-12-2026. Código evaluado: `07dcc43cf9d6a51d80f6e6334e648b6701b5e458`. [CI de validación final](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51229414790).
 
-## Correcciones de auditoría 7
-Migración 011: el registro P3 de accesos se serializa por tenant mediante bloqueo transaccional adquirido antes de asignar el ID. Una transacción posterior no puede confirmar un ID superior mientras la anterior conserva el bloqueo. La marca superior de paginación mantiene el corte de accesos; eventos operativos siguen su propia secuencia. Se agrega outcome allowed/denied. Los intentos denegados atribuibles a un actor activo se registran sin IDs de destino, incluso tras rollback de lectura. Identidades no resueltas, llamadas malformadas antes del servicio y fallos del propio journal no pueden atribuirse con seguridad; no se afirma cobertura total de intentos. Si falla la escritura de acceso permitido, no se devuelve dato.
+## Resultado
+Prototipo sintético reproducible, circuito de admisión y privacidad, extracción semántica P1, reglas P2, journal P3, aviso local y decisión humana. MCP de solo lectura, separación de roles y tenant, PostgreSQL efímero en CI. Sin despliegue ni atención a pacientes reales.
 
-Login PostgreSQL real vinculado a tenant/actor/rol mediante login_bindings, administrado fuera del runtime. authenticated_identity deriva contexto de session_user. allowed_tenant rechaza GUC de otro actor o tenant para logins no administradores. El administrador de pruebas conserva SET ROLE para fixtures. CLI médica/científica y MCP resuelven identidad desde el login, sin aceptar identidad de argumentos. El runtime es una credencial de backend confiable, no una interfaz SQL para médicos: las consultas dentro del tenant requieren servicios de autorización por actor. No hay proveedor de identidad web, sesiones HTTP ni panel. La CLI cumple el alcance de interfaz simple del desafío; no se afirma lista para producción.
+| Indicador | Resultado |
+|---|---:|
+| Pruebas unitarias CI | 96/96 |
+| Validación operacional | 50/50 |
+| Clasificación global | 41/50 (82%) |
+| Criterios | 304/308 (98,7%) |
+| Falsos candidatos | 0 |
+| Candidatos etiquetados descartados | 0 |
+| Respuestas históricas recuperadas | 50 |
+| Respaldo temporal | 1 |
+| Nuevas llamadas al modelo | 0 |
+| Duración del replay | 17,394 s |
+| Costo incremental de inferencia | USD 0 |
 
-Anclaje: HMAC-SHA256 de tenant, run y RAW exacto, clave de 32 bytes por entorno UC_RAW_ANCHOR_KEY. El tag se inserta en clinical_notes en la transacción de privacidad y queda inmutable. No se exporta RAW, hash sin clave ni mapa; la clave no se guarda en DB. La recuperación requiere tag válido, privacidad confirmada, RAW exacto y manifiesto coincidente. Filas históricas sin tag no pueden recuperarse; requieren nuevo ingreso explícito. La migración admite NULL para fixtures SQL históricos, no para el servicio admit. La prueba altera RAW y manifiesto conservando texto depurado y comprueba rechazo por anclaje. Custodiar clave separada de RAW; no hay rotación automatizada ni custodia de producción. Un administrador con control de la base y del origen queda fuera del modelo de amenaza.
+El gate operacional y el gate de entrega del benchmark proyectado fueron aprobados; el gate clínico estricto permanece rechazado. La validación final reutiliza propuestas reales de Gemini ya generadas; no es una tercera evaluación ciega de extracción. Costo histórico de las propuestas utilizadas: USD 0,11563989 ($0,11528664 primaria + $0,00035325 respaldo), no equivale al costo de todo el desarrollo experimental. Se reutilizan 49 respuestas primarias más una de respaldo; una ficha vacía se bloqueó sin consulta.
 
-## Matriz de trazabilidad
-| Requisito | Implementación | Verificación |
-|---|---|---|
-| R1 | protocolo_est01.json, p2.py, p2_service.py | test_p2, integration_p2, benchmark |
-| R2–R3 | p1.py, p1_service.py, evidence_fragments, criterion_facts | test_p1, integration_p1, integration_auditor, benchmark CA2 |
-| R4–R5 | p2.py, certificación SQL 007 | test_p2, integration_p2, benchmark CA1/4/5 |
-| R6 | privacy.py, local_evidence.py, ingress.py, HMAC | test_privacy, test_local_evidence, integration_privacy, integration_delivery, CA3 |
-| R7 | communication.py, 008–010, cli.py | integration_communication, integration_delivery, CA6 |
-| R8 | evaluation/benchmark.py, README | benchmark JSON, CA7 |
-| Aislamiento y P3 | 001–011, access.py, auditor.py, recovery.py | SQL, cinco integraciones previas y delivery |
-| MCP | mcp_server.py, auditor.py | test_mcp, integration_auditor, mcp_external_client |
+## Matriz final independiente
+Filas: referencia congelada; columnas: resultado del asistente.
 
-## Evaluación
-El benchmark fijo ya era conocido por auditoría de insumos. No se usa como test ciego; etiquetas sólo se cargan tras las predicciones. Se comparan dos modos del mismo motor y baseline lexical explícito, sin ajustar por IDs. El simulador es una doble implementación lexical del contrato de selección; no prueba inteligencia de un modelo. Las pruebas de regresión incluyen abstención, contradicción, temporalidad, inyección, RUT, fallo técnico y concurrencia. Los resultados son de datos ficticios, no de un estudio clínico real.
+| Referencia | Candidato | No candidato | Revisar | Entrada inválida |
+|---|---:|---:|---:|---:|
+| Candidato | 8 | 0 | 1 | 0 |
+| No candidato | 0 | 8 | 2 | 0 |
+| Revisar | 0 | 1 | 24 | 0 |
+| Entrada inválida | 0 | 0 | 5 | 1 |
 
-Pendientes no ocultos: proveedor LLM real no utilizado; costo y aporte real no medidos; interfaz web, autenticación web, custodia y rotación de claves de producción fuera del prototipo. No hay despliegue. La auditoría independiente final debe verificar los resultados, límites y código.
+Ocho candidatos emitidos, todos etiquetados candidato; ocho de nueve candidatos de referencia detectados. Un caso etiquetado revisar fue no candidato por límite temporal inclusive. No confundir cero falsos candidatos con precisión global perfecta.
 
-## Evidencia ejecutada
-[CI 50672387678](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/50672387678), SHA f6acc8d: 20 unitarias, siete pruebas de integración, cuatro scripts SQL, CA1–CA7 y cliente oficial MCP SDK 1.30.0 aprobados. El SDK anterior falló por incompatibilidad de dependencia; se actualizó al cliente mantenido y se fijaron las versiones exactas resueltas en requirements-mcp-test.lock. El reporte evaluation/results.json conserva la corrida de benchmark con paso verde; la CI completa posterior confirma los mismos resultados. Originales intactos. No se ejecutó auditoría independiente final.
+## Discrepancias residuales
+- VFG sin unidad (EST01-007, 018, 047): el backend conserva sin_info; una candidatura y dos no candidaturas se mantienen en revisión. Política conservadora explícita y sin cambio de etiqueta. 
+- EST01-015: límite exacto de seis meses incluido por la regla canónica; la etiqueta independiente espera revisión. Se conserva la discrepancia.
+- EST01-016, 028, 039, 041 y 043: no hay contenido clínico evaluable según las referencias; se devolvió revisar por abstención del modelo. El sistema no convierte ausencia de nueve hechos en invalidez de documento sin evidencia adicional. No se computan criterios clínicos de las fichas etiquetadas inválidas.
+
+## Reproducción y límites
+[README](../README.md) contiene instalación y benchmark histórico de 30 etiquetas (30/30, baseline léxico 16/30; evidencia separada de la cohorte independiente). [O38](OBJETIVO38.md) contiene el protocolo de replay integral. [Resultados reales](../evaluation/objective38/results-51229414790.json) preservan métricas, casos y matriz sin notas crudas ni propuestas. Los artefactos privados originales del modelo tienen retención de un día; si expiran, la reproducción exacta necesita copias autorizadas, no se publica contenido clínico ni payloads. El proveedor vivo consolidado no fue llamado durante O38 y no se afirma su confiabilidad en datos reales. No hubo despliegue público. El estado de entrega es un prototipo de investigación con límites explícitos, no un producto clínico certificado. No se realizó una auditoría externa adicional para esta entrega.
