@@ -6,12 +6,14 @@ import json
 import os
 from pathlib import Path
 from time import monotonic
+from uuid import uuid4
 
 from evaluation.objective25.run import Gemini, MODEL, _generation_body, save, ControlledFailure
 from evaluation.objective29.cohort import inputs
 from uc_christus.fixture_privacy import approved_objective29, digest
 from uc_christus.temporal import FIELDS, evaluate
 from uc_christus.p2 import load_protocol
+from .trace import TRACE_VERSION, bounded, fingerprint, save_private
 
 HERE = Path(__file__).parent
 BORDER_SHA = "0c92655c681ed9e545f228bbf8815102ab25e208d1c322ed638b303ad2e05990"
@@ -74,15 +76,31 @@ def selected(scope):
     return inputs() if scope == "original50" else borders() if scope == "border30" else []
 
 
-def run(scope, provider, output, budget=650):
+def run(scope, provider, output, budget=650, trace_path=None):
     cases = selected(scope)
     if not cases:
         raise ValueError("invalid_scope")
     protocol = load_protocol()
     started = monotonic()
     rows = []
-    report = dict(version=VERSION, model=MODEL, scope=scope, reference=protocol.reference.isoformat(),
+    report = dict(version=VERSION, run_id=uuid4().hex, model=MODEL, scope=scope, reference=protocol.reference.isoformat(),
                   selected=[c["id"] for c in cases], rows=rows, api_attempts=0, seconds=0)
+    if trace_path is not None and Path(trace_path).resolve() == Path(output).resolve():
+        raise ValueError("trace_and_report_must_be_separate")
+    trace = dict(version=TRACE_VERSION, run_id=report["run_id"], model=MODEL, scope=scope,
+                 reference=report["reference"], protocol_version=protocol.version,
+                 source_commit=os.environ.get("GITHUB_SHA"), prompt_sha256=fingerprint(SYSTEM),
+                 schema_sha256=fingerprint(SCHEMA), rows=[])
+    def record_trace(case, note, state, proposal=None):
+        if trace_path is not None:
+            entry = dict(id=case["id"], note_sha256=digest(note), state=state)
+            if state == "captured":
+                entry["proposal"] = proposal
+                entry["proposal_sha256"] = fingerprint(proposal)
+            trace["rows"].append(entry)
+            save_private(trace_path, trace)
+    if trace_path is not None:
+        save_private(trace_path, trace)
     def persist():
         report.update(api_attempts=provider.attempts, seconds=round(monotonic()-started, 3))
         save(output, report)
@@ -97,13 +115,21 @@ def run(scope, provider, output, budget=650):
         if not note:
             # Preserve the denominator but never send an empty note.
             missing = {f: {"state": "missing", "expression": None, "evidence": []} for f in FIELDS}
+            record_trace(case, note, "empty_blocked")
             row.update(status="empty_blocked", fields=evaluate(note, missing, protocol))
         else:
             try:
                 proposal = provider.infer(note)
-                row.update(status="evaluated", fields=evaluate(note, proposal, protocol))
             except (ControlledFailure, ValueError, TypeError, KeyError):
-                row["reason"] = "contract_or_provider_failure"
+                record_trace(case, note, "provider_failure")
+                row["reason"] = "provider_failure"
+            else:
+                # Preserve before validation so even a rejected proposal is replayable.
+                record_trace(case, note, "captured" if bounded(proposal) else "unsafe_shape_omitted", proposal)
+                try:
+                    row.update(status="evaluated", fields=evaluate(note, proposal, protocol))
+                except (ValueError, TypeError, KeyError):
+                    row["reason"] = "contract_failure"
             row["usage"] = provider.last_usage
         row.update(api_attempts=provider.attempts-before, seconds=round(monotonic()-tick, 3))
         rows.append(row)
@@ -116,8 +142,11 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--scope", choices=("original50", "border30"), required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--trace", type=Path, help="Temporary synthetic-only structured proposals")
     args = p.parse_args()
-    report = run(args.scope, TemporalGemini(os.environ.get("GEMINI_API_KEY")), args.output)
+    if args.trace is not None and args.trace.resolve() == args.output.resolve():
+        p.error("trace and metrics must be separate files")
+    report = run(args.scope, TemporalGemini(os.environ.get("GEMINI_API_KEY")), args.output, trace_path=args.trace)
     return 0 if len(report["rows"]) == len(report["selected"]) else 1
 
 

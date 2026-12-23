@@ -37,3 +37,17 @@ python -m evaluation.objective32.score --input objective32-inference.json --outp
 ```
 
 Evidencia local: 60 pruebas unitarias aprobadas incluidas regresiones históricas O31; el proveedor simulado, sin red, recorrió las 80 fichas con propuestas conocidas y verificó 160/160 hechos en el contrato, normalización y predicado, además de bloqueo de corpus no aprobado, truncamiento, calendario y aislamiento. Esto prueba el backend contra propuestas de referencia, no la calidad de Gemini. Pendientes: ejecutar manualmente original50 y border30, revisar discrepancias, decidir integración operativa. No hay inferencia pagada ni despliegue.
+
+## Diagnóstico real y trazabilidad temporal (22-12-2026)
+
+[CI 51211363166](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51211363166): 50/50 completadas, 49 llamadas, 70/100 extracción, 71/100 normalización y predicado, 50/50 operación, 109,547 s, USD 0,02363025. Gate rechazado. Los 29 rechazos de certificación son de diagnóstico; 28 esperan 2020 y uno duración de 15 años. El estado observado de Gemini llegó al backend; no se guardó la propuesta y no es posible confirmar la causa específica de cada rechazo. Se reprodujo la hipótesis `desde 2020` frente a `2020`, sin cambiar la gramática ni atribuir causalidad no demostrada.
+
+El usuario autorizó conservar temporalmente la propuesta estructurada para evitar repetir inferencia. El Action ahora genera otro artefacto privado `objective32-proposals-<scope>`, de retención de un día; el runner elimina su copia local. Incluye propuesta JSON exacta antes de certificación para los dos campos autorizados, IDs sintéticos, hashes de nota/propuesta/prompt/esquema, modelo, referencia, versión de protocolo, commit y run_id de enlace con métricas. No incluye nota original como campo, cabeceras, claves, respuesta HTTP ni razonamiento del proveedor; no se imprime ni se versiona. Payload fuera de los campos o límites permitidos se omite con estado explícito, aun cuando no pueda reproducirse. Sólo corpus sintético aprobado, nunca datos reales. Los motivos de rechazo del backend son códigos específicos. Artefactos de métricas siguen con 7 días, sin propuestas. Borrar el artefacto de propuestas cuando concluya análisis; la retención automática se configura a un día (según política GitHub).
+
+Descargar los dos artefactos de la misma ejecución y reproducir offline desde el checkout del código a evaluar:
+
+```bash
+python -m evaluation.objective32.replay --input objective32-inference.json --trace objective32-proposals.json --output objective32-replay.json
+```
+
+El replay valida IDs, huellas, referencia y enlace a ejecución, conserva métricas de costo histórico, informa explícitamente cero nuevas llamadas y cuántas filas reprodujo; no trata respuesta ausente como éxito. Se permite revisar el backend sin pagar una segunda inferencia. No modifica el prompt, normalizador, predicados, etiquetas, VFG ni el runtime operativo. 62 pruebas locales aprobadas (incluyendo propuesta rechazada capturada, replay de 80 fichas simuladas y alteración de hash rechazada). Nueva ejecución paga pendiente, no disparada por la implementación.

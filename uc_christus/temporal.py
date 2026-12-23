@@ -94,8 +94,10 @@ def _literal(note, quote):
     if type(quote) is not str or not 1 <= len(quote) <= 600:
         raise ValueError("invalid_evidence")
     i = note.find(quote)
-    if i < 0 or note.find(quote, i + 1) >= 0:
-        raise ValueError("nonunique_or_nonliteral_evidence")
+    if i < 0:
+        raise ValueError("nonliteral_evidence")
+    if note.find(quote, i + 1) >= 0:
+        raise ValueError("nonunique_evidence")
     return [i, i + len(quote)]
 
 
@@ -106,8 +108,10 @@ def certify(note, proposal, reference):
         if type(proposal) is not dict or set(proposal) != {"state", "expression", "evidence"}:
             return result
         state, expr, quotes = (proposal[k] for k in ("state", "expression", "evidence"))
-        if state not in ("observed", "missing", "conflicting") or type(quotes) is not list or len(quotes) > 4:
-            return result
+        if state not in ("observed", "missing", "conflicting"):
+            return dict(result, reason="invalid_proposal_state")
+        if type(quotes) is not list or len(quotes) > 4:
+            return dict(result, reason="invalid_evidence_structure")
         result["proposal_state"] = state
         if state == "missing" and expr is None and quotes == []:
             return dict(result, state="missing", reason="missing")
@@ -117,25 +121,35 @@ def certify(note, proposal, reference):
         if state == "conflicting" and expr is None and len(ranges) >= 2:
             return dict(result, state="conflicting", reason="conflicting", evidence=ranges)
         if state != "observed" or type(expr) is not str or not 1 <= len(expr) <= 100 or len(ranges) != 1:
-            return result
+            return dict(result, reason="invalid_field_structure")
         # Match in the entire note to prevent certifying a substring of a date
         # or a signed/qualified duration by truncating the quote.
         a, b = ranges[0]
         spans = [(m.start(), m.end()) for m in TOKEN.finditer(note)
                  if m.group() == expr and a <= m.start() < m.end() <= b]
-        if len(spans) != 1 or quotes[0] == expr:
-            raise ValueError("expression_not_literal_or_complete")
+        if quotes[0] == expr:
+            raise ValueError("evidence_without_context")
+        if expr not in quotes[0]:
+            raise ValueError("expression_not_in_evidence")
+        if len(spans) != 1:
+            raise ValueError("expression_not_complete_or_ambiguous")
         result.update(evidence=ranges, expression_range=list(spans[0]))
         try:
             interval = normalize(expr, reference)
             if interval.start > reference or interval.start > interval.end:
-                raise ValueError("future_or_inverted_interval")
+                return dict(result, state="invalid", reason="future_or_inverted_interval")
         except (ValueError, OverflowError):
             return dict(result, state="invalid", reason="invalid_temporal_value")
         return dict(result, state="accepted", reason="certified", interval=interval.json())
-    except (ValueError, TypeError):
-        # Exception text originates only in bounded local validation above.
-        return dict(result, reason="literal_or_structure_rejected")
+    except ValueError as exc:
+        # Only fixed local rejection codes may leave this boundary.
+        codes = {"invalid_evidence", "nonliteral_evidence", "nonunique_evidence",
+                 "duplicate_evidence", "evidence_without_context",
+                 "expression_not_in_evidence", "expression_not_complete_or_ambiguous"}
+        reason = str(exc)
+        return dict(result, reason=reason if reason in codes else "literal_or_structure_rejected")
+    except TypeError:
+        return dict(result, reason="invalid_field_type")
 
 
 def decide(field, fact, protocol):

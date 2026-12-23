@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ -n "$GEMINI_API_KEY" ]] || { echo 'missing_gemini_api_key'; exit 1; }
-          python -m evaluation.objective32.run --scope "$SCOPE" --output objective32-inference.json
+          python -m evaluation.objective32.run --scope "$SCOPE" --output objective32-inference.json --trace "$RUNNER_TEMP/objective32-proposals.json"
       - name: Score temporal projections offline (including partial runs)
         if: always() && inputs.scope != 'offline'
         run: |
@@ -52,3 +52,14 @@ jobs:
             objective32-results.json
           if-no-files-found: warn
           retention-days: 7
+      - name: Preserve temporary synthetic Gemini proposals
+        if: always() && inputs.scope != 'offline'
+        uses: actions/upload-artifact@v4
+        with:
+          name: objective32-proposals-${{ inputs.scope }}
+          path: ${{ runner.temp }}/objective32-proposals.json
+          if-no-files-found: warn
+          retention-days: 1
+      - name: Remove local proposal trace
+        if: always()
+        run: rm -f "$RUNNER_TEMP/objective32-proposals.json"

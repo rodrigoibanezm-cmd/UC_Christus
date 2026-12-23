@@ -9,6 +9,8 @@ from evaluation.objective25.run import ControlledFailure
 from uc_christus.temporal import FIELDS, evaluate, normalize, certify
 from .run import request_body, selected, run, TemporalGemini
 from .score import references, field_scores, score
+from .replay import replay
+from .trace import bounded
 
 REF = date(2026,12,16)
 MISSING = {"state":"missing","expression":None,"evidence":[]}
@@ -95,12 +97,58 @@ class TemporalTests(unittest.TestCase):
                     return proposals[note]
             with tempfile.TemporaryDirectory() as tmp, patch("builtins.print"):
                 path=Path(tmp)/"report.json"
-                report=run(scope,Fake(),path)
+                trace_path=Path(tmp)/"trace.json"
+                report=run(scope,Fake(),path,trace_path=trace_path)
                 self.assertEqual(json.loads(path.read_text()),report)
+                trace=json.loads(trace_path.read_text())
+                self.assertEqual(len(trace["rows"]),len(report["rows"]))
+                replayed=replay(report,trace)
+                self.assertEqual(replayed["replay"]["new_api_attempts"],0)
+                self.assertEqual(score(replayed),score(report))
+                self.assertEqual(trace_path.stat().st_mode & 0o777,0o600)
+                self.assertNotIn("proposal",report["rows"][0])
                 summary=score(report)["summary"]
                 self.assertTrue(summary["gate_pass"],summary)
                 self.assertEqual(summary["api_attempts"],49 if scope=="original50" else 30)
                 self.assertEqual(summary["fields_total"],100 if scope=="original50" else 60)
+
+    def test_rejected_model_proposal_saved_and_replayed(self):
+        note=selected("original50")[0]["texto_clinico"]
+        proposal={FIELDS[0]:dict(state="observed",expression="desde 2020",
+                                 evidence=["DM2 (E11) desde 2020"]), FIELDS[1]:MISSING}
+        class Fake:
+            attempts=0
+            last_usage=None
+            def infer(self, text):
+                self.attempts+=1
+                self.last_usage={"estimated_usd":"0"}
+                return proposal
+        with tempfile.TemporaryDirectory() as tmp, patch("builtins.print"):
+            path=Path(tmp)/"metrics.json"
+            trace_path=Path(tmp)/"trace.json"
+            with patch("evaluation.objective32.run.selected",return_value=selected("original50")[:1]):
+                report=run("original50",Fake(),path,trace_path=trace_path)
+            trace=json.loads(trace_path.read_text())
+            self.assertEqual(trace["rows"][0]["proposal"],proposal)
+            self.assertEqual(report["rows"][0]["fields"][FIELDS[0]]["reason"],"expression_not_complete_or_ambiguous")
+            self.assertEqual(replay(report,trace)["rows"],report["rows"])
+            trace["rows"][0]["proposal"][FIELDS[0]]["expression"]="2020"
+            with self.assertRaisesRegex(ValueError,"trace_proposal_mismatch"):
+                replay(report,trace)
+        self.assertFalse(bounded({"arbitrary_payload":"do not store"}))
+        self.assertFalse(bounded({FIELDS[0]:{"expression":"x"*601}}))
+
+    def test_specific_rejection_codes(self):
+        note="DM2 (E11) desde 2020"
+        for expression, evidence, code in [
+            ("2020","DM2 desde 2020","nonliteral_evidence"),
+            ("2020","2020","evidence_without_context"),
+            ("2021",note,"expression_not_in_evidence"),
+            ("desde 2020",note,"expression_not_complete_or_ambiguous"),
+        ]:
+            actual=certify(note,dict(state="observed",expression=expression,evidence=[evidence]),REF)
+            self.assertEqual(actual["reason"],code)
+            self.assertEqual(actual["state"],"rejected")
 
     def test_unapproved_before_network(self):
         with patch("evaluation.objective25.run.build_opener") as network:

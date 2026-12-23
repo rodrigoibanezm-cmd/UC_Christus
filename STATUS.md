@@ -141,3 +141,6 @@ CI 51137426038: unitarias y preflight O28 aprobados; preflight O29 rojo, primera
 
 ## Objetivo 32 — Temporal aislado (22-12-2026)
 Implementado experimentalmente, autorizado por el usuario: extracción sólo de las dos fechas clínicas; P1 valida/normaliza a intervalos y P2 evalúa exclusivamente la condición temporal. 60 pruebas locales aprobadas, incluyendo regresiones O31 y recorrido simulado de 80 fichas (160 predicados temporales); ninguna llamada pagada. Action manual separado, offline por defecto, original50 y border30. Corpus y reglas históricos intactos; integración P1/P2/P3 operativa y evaluación real pendientes. Ver [OBJETIVO32](docs/OBJETIVO32.md).
+
+### O32 — Resultado original50 y trazabilidad
+CI 51211363166: 50/50 completadas, 49 llamadas, 70/100 extracción, 71/100 normalización/decisión, 109,547 s, USD 0,02363025; gate rechazado. Se habilita captura temporal de propuestas sintéticas en artefacto separado con retención de un día, motivos de rechazo específicos y replay offline sin nuevas llamadas. 62 pruebas locales aprobadas; sin modificación de lógica temporal ni inferencia adicional. Pendiente repetir original50 con traza, auditar causales reales y ejecutar border30 después de resolverlas. [Detalle](docs/OBJETIVO32.md).
