@@ -18,6 +18,20 @@ def request_body(note):
     body["generationConfig"].update(responseJsonSchema=SCHEMA,maxOutputTokens=2048)
     return body
 
+def raw_extraction(note,q):
+    def extracted(k):
+        item=q[k]; value=item["value"]; state=item["state"]; quotes=item["evidence"]
+        safe=(value is None or (k=="age" and type(value) is int and -150<=value<=150)
+              or (k=="sex" and value in ("1","2")) or (k=="pregnancy" and type(value) is bool))
+        valid=(safe and state in ("accepted","missing","conflicting") and
+               all(s and note.count(s)==1 for s in quotes) and
+               ((state=="missing" and not quotes and value is None) or
+                (state=="conflicting" and len(quotes)>=2 and value is None) or
+                (state=="accepted" and bool(quotes) and value is not None)))
+        return dict(state=state if valid else "invalid",value=value if safe else None,
+            ranges=[[note.index(s),note.index(s)+len(s)] for s in quotes if s and note.count(s)==1])
+    return {k:extracted(k) for k in KEYS}
+
 class Provider(Gemini):
     request_body=staticmethod(request_body)
 
@@ -45,19 +59,7 @@ def run(scope,provider,output,trace_path):
             result=evaluate(note,q)
             entry["certification"]=result
             row.update(status="evaluated",**result)
-            # Bounded literal positions only; no proposal strings in metrics.
-            def extracted(k):
-                item=q[k]; value=item["value"]; state=item["state"]; quotes=item["evidence"]
-                safe=(value is None or (k=="age" and type(value) is int and -150<=value<=150)
-                      or (k=="sex" and value in ("1","2")) or (k=="pregnancy" and type(value) is bool))
-                valid=(safe and state in ("accepted","missing","conflicting") and
-                       all(s and note.count(s)==1 for s in quotes) and
-                       ((state=="missing" and not quotes and value is None) or
-                        (state=="conflicting" and len(quotes)>=2 and value is None) or
-                        (state=="accepted" and bool(quotes) and value is not None)))
-                return dict(state=state if valid else "invalid",value=value if safe else None,
-                    ranges=[[note.index(s),note.index(s)+len(s)] for s in quotes if s and note.count(s)==1])
-            row["extraction"]={k:extracted(k) for k in KEYS}
+            row["extraction"]=raw_extraction(note,q)
         except (ControlledFailure,ValueError,TypeError,KeyError,ArithmeticError):
             row["status"]="technical_failure"
         row.update(usage=provider.last_usage,api_attempts=provider.attempts-before)

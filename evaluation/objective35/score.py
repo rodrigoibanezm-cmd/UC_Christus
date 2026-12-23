@@ -5,6 +5,7 @@ from pathlib import Path
 from evaluation.objective25.run import save
 from .cohort import borders,labels
 from .component import KEYS
+from .context import contextualize
 
 def score(report):
     refs=labels();notes={r["id"]:r["texto_clinico"] for r in borders()}
@@ -23,18 +24,23 @@ def score(report):
             return actual.get("state")==expected["state"] and actual.get("value")==expected["value"]
         extraction=sum(match(r.get("extraction",{}).get(f,{}),ref["facts"][f]) for f in KEYS)
         certification=sum(state_match(r.get("facts",{}).get(f,{}),ref["facts"][f]) for f in KEYS)
+        context=contextualize(note,r["facts"]) if r.get("status")=="evaluated" else {}
+        context_correct=sum(bool(context.get(f,{}).get("context_valid")) and
+                            match(context.get(f,{}),ref["facts"][f]) for f in KEYS)
         actual=r.get("decision",{}).get("status")
-        details.append(dict(id=k,extraction_correct=extraction,certification_correct=certification,
+        details.append(dict(id=k,extraction_correct=extraction,certification_correct=certification,context_correct=context_correct,
                             expected=ref["decision"],actual=actual,decision_correct=actual==ref["decision"],
                             valid=r.get("status")=="evaluated" and r.get("api_attempts")==1 and r.get("usage") is not None))
     n=len(wanted)
     summary=dict(expected=n,completed=len(rows),fields_total=n*3,
         extraction_correct=sum(r["extraction_correct"] for r in details),
         certification_correct=sum(r["certification_correct"] for r in details),
+        context_correct=sum(r["context_correct"] for r in details),
         decision_correct=sum(r["decision_correct"] for r in details),
         valid=sum(r["valid"] for r in details),api_attempts=report["api_attempts"],
         estimated_total_usd=str(sum((Decimal(r["usage"]["estimated_usd"]) for r in rows if r.get("usage")),Decimal(0))))
     summary["gate_pass"]=summary["extraction_correct"]==summary["certification_correct"]==n*3 and summary["decision_correct"]==summary["valid"]==summary["api_attempts"]==n
+    summary["context_gate_pass"]=summary["context_correct"]==summary["certification_correct"]==n*3 and summary["decision_correct"]==summary["valid"]==summary["api_attempts"]==n
     return dict(summary=summary,cases=details)
 def main():
     p=argparse.ArgumentParser()

@@ -18,3 +18,14 @@ python -m evaluation.objective35.replay --input objective34-inference.json --tra
 # scope: offline | one | border30
 ```
 No ejecutar el Action pagado sin autorización. USD 0 adicionales durante implementación. Pendiente prueba real en los 30 casos de borde y ratificación de política de incertidumbre antes de integración.
+
+## Resultado real y tratamiento de evidencia (CI 51223657992)
+- One, CI 51223238025: 3/3 hechos y 1/1 decisión; USD 0,00134175. Border30: 83/90 extracción estricta, 90/90 certificación, 30/30 decisión, 30 llamadas, USD 0,02020725. Gate original rechazado y conservado. Tres citas de sexo omitieron el código redundante, dos citas omitieron calificadores contextuales, dos propuestas de edad inválida/derivada fueron correctamente rechazadas por el certificador.
+- Corrección experimental: conservar el ancla literal certificada, recuperar desde el texto sintético admitido el fragmento contiguo de oración/línea que la contiene, con límite de 200 caracteres y sin separar por punto y coma. El contexto es una referencia de lectura local, separada de la cita del modelo: nunca altera estado, valor, evidencia original, decisión ni crea hechos a partir del contexto. Si el fragmento excede el límite, o la nota no pertenece a los 30 casos congelados, no se amplía. No hay reglas por caso ni consulta a etiquetas para la reconstrucción. La expansión puede contener otros conceptos de la misma oración, por ello no equivale a evidencia mínima semánticamente certificada ni se autoriza para texto real, salidas públicas o envío a Gemini.
+- Replay de las mismas 30 propuestas verifica IDs, huellas de notas, propuestas, prompt/esquema, run_id y reproducción exacta de certificación, extracción y decisión históricas. Métrica independiente de cobertura contextual sobre hechos certificados: 90/90; decisión 30/30. **Gate de extracción original sigue rojo (83/90)**; gate de contexto y decisión experimental verdadero. Las dos edades rechazadas se cuentan como hechos ausentes en certificación, sin fabricar citas. No equivale a validación semántica clínica general.
+- [Resultado replay](../evaluation/objective35/context-replay-51223657992.json) conserva sólo valores tipados sintéticos, offsets, métricas y hashes, sin propuestas ni notas crudas. 84 unitarias locales aprobadas. USD 0 adicionales. P2, protocolo, etiquetas, Gemini y demás criterios intactos. Pendiente ratificar la política de aplicabilidad antes de integrar.
+
+```bash
+python -m evaluation.objective35.replay_border --input objective35-inference.json --trace objective35-proposals.json --output context-replay.json
+```
+Usar artefactos del CI original mientras estén disponibles; no es necesario pagar ni repetir el Action para reproducir el análisis.

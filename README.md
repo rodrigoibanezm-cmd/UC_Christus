@@ -191,3 +191,5 @@ La gramática positiva del objetivo 13 tuvo cobertura insuficiente en la cohorte
 
 ### Objetivo 35 — Embarazo aislado
 [Experimento y resultados](docs/OBJETIVO35.md), [Action manual](.github/workflows/objective35.yml) offline/one/border30. Replay O34: 44/44 comparables frente a 41/44, sin nuevas llamadas. 30 casos de borde y 80 unitarias locales aprobadas. P2 operativo y reglas originales intactos; pendiente inferencia de borde y ratificación de política.
+
+Resultado real O35: 30/30 decisiones, 90/90 certificación, 83/90 extracción estricta; gate original rojo. Replay local de las mismas propuestas: 90/90 cobertura contextual de hechos certificados, sin alterar anclas ni decisiones y USD 0 adicionales. 84 unitarias locales aprobadas. [Reproducción](docs/OBJETIVO35.md#resultado-real-y-tratamiento-de-evidencia-ci-51223657992).

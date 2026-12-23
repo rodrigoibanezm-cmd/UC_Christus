@@ -1,0 +1,1862 @@
+{
+  "source_run_id": "e482c1fbc93549c8ae8b1a3167ceef4f",
+  "source_commit": "68e9525bd8f8e4623a539b36c9dcf9335b1835e8",
+  "historical_api_attempts": 30,
+  "new_api_attempts": 0,
+  "summary": {
+    "expected": 30,
+    "completed": 30,
+    "fields_total": 90,
+    "extraction_correct": 83,
+    "certification_correct": 90,
+    "context_correct": 90,
+    "decision_correct": 30,
+    "valid": 30,
+    "api_attempts": 30,
+    "estimated_total_usd": "0.02020725",
+    "gate_pass": false,
+    "context_gate_pass": true
+  },
+  "cases": [
+    {
+      "id": "PREG-B01",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "cumple",
+      "actual": "cumple",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B02",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "no_cumple",
+      "actual": "no_cumple",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B03",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "no_aplica",
+      "actual": "no_aplica",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B04",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B05",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "no_aplica",
+      "actual": "no_aplica",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B06",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "no_aplica",
+      "actual": "no_aplica",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B07",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B08",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B09",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B10",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B11",
+      "extraction_correct": 2,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B12",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B13",
+      "extraction_correct": 2,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "no_cumple",
+      "actual": "no_cumple",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B14",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B15",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B16",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B17",
+      "extraction_correct": 2,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B18",
+      "extraction_correct": 2,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B19",
+      "extraction_correct": 2,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B20",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B21",
+      "extraction_correct": 2,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "no_cumple",
+      "actual": "no_cumple",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B22",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "no_aplica",
+      "actual": "no_aplica",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B23",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "no_aplica",
+      "actual": "no_aplica",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B24",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B25",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B26",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B27",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "no_cumple",
+      "actual": "no_cumple",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B28",
+      "extraction_correct": 2,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "no_aplica",
+      "actual": "no_aplica",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B29",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "sin_info",
+      "actual": "sin_info",
+      "decision_correct": true,
+      "valid": true
+    },
+    {
+      "id": "PREG-B30",
+      "extraction_correct": 3,
+      "certification_correct": 3,
+      "context_correct": 3,
+      "expected": "cumple",
+      "actual": "cumple",
+      "decision_correct": true,
+      "valid": true
+    }
+  ],
+  "lineage": [
+    {
+      "id": "PREG-B01",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 50,
+          "anchor_ranges": [
+            [
+              12,
+              19
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              20
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              21,
+              38
+            ]
+          ],
+          "ranges": [
+            [
+              21,
+              39
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": true,
+          "anchor_ranges": [
+            [
+              40,
+              67
+            ]
+          ],
+          "ranges": [
+            [
+              40,
+              68
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B02",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 49,
+          "anchor_ranges": [
+            [
+              16,
+              23
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              24
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              14
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              24
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": false,
+          "anchor_ranges": [
+            [
+              25,
+              46
+            ]
+          ],
+          "ranges": [
+            [
+              25,
+              47
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B03",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 51,
+          "anchor_ranges": [
+            [
+              19,
+              36
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              37
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              17
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              37
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B04",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 50,
+          "anchor_ranges": [
+            [
+              12,
+              19
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              50
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              21,
+              27
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              50
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B05",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 42,
+          "anchor_ranges": [
+            [
+              25,
+              32
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              33
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "1",
+          "anchor_ranges": [
+            [
+              7,
+              23
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              33
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B06",
+      "facts": {
+        "age": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "1",
+          "anchor_ranges": [
+            [
+              0,
+              18
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              19
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B07",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 63,
+          "anchor_ranges": [
+            [
+              12,
+              19
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              20
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B08",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 55,
+          "anchor_ranges": [
+            [
+              15,
+              34
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              61
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B09",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 54,
+          "anchor_ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              76
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "conflicting",
+          "value": null,
+          "anchor_ranges": [
+            [
+              14,
+              31
+            ],
+            [
+              34,
+              75
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              76
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B10",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 46,
+          "anchor_ranges": [
+            [
+              74,
+              81
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              82
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "conflicting",
+          "value": null,
+          "anchor_ranges": [
+            [
+              0,
+              18
+            ],
+            [
+              21,
+              51
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              82
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": true,
+          "anchor_ranges": [
+            [
+              53,
+              72
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              82
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B11",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 45,
+          "anchor_ranges": [
+            [
+              66,
+              73
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              74
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "1",
+          "anchor_ranges": [
+            [
+              0,
+              18
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              74
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": true,
+          "anchor_ranges": [
+            [
+              20,
+              46
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              74
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B12",
+      "facts": {
+        "age": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              17
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              71
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": true,
+          "anchor_ranges": [
+            [
+              39,
+              70
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              71
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B13",
+      "facts": {
+        "age": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              13
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              65
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": false,
+          "anchor_ranges": [
+            [
+              39,
+              64
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              65
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B14",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 48,
+          "anchor_ranges": [
+            [
+              8,
+              15
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              81
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              81
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B15",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 46,
+          "anchor_ranges": [
+            [
+              8,
+              15
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              76
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              76
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B16",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 44,
+          "anchor_ranges": [
+            [
+              8,
+              15
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              66
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              66
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B17",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 44,
+          "anchor_ranges": [
+            [
+              8,
+              15
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              102
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              102
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "conflicting",
+          "value": null,
+          "anchor_ranges": [
+            [
+              17,
+              38
+            ],
+            [
+              40,
+              85
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              102
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B18",
+      "facts": {
+        "age": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              44
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": true,
+          "anchor_ranges": [
+            [
+              23,
+              43
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              44
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B19",
+      "facts": {
+        "age": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              80
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B20",
+      "facts": {
+        "age": {
+          "state": "conflicting",
+          "value": null,
+          "anchor_ranges": [
+            [
+              8,
+              32
+            ],
+            [
+              35,
+              69
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              92
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              92
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": true,
+          "anchor_ranges": [
+            [
+              71,
+              91
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              92
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B21",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 50,
+          "anchor_ranges": [
+            [
+              19,
+              26
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              52
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              13
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              52
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": false,
+          "anchor_ranges": [
+            [
+              28,
+              51
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              52
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B22",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 75,
+          "anchor_ranges": [
+            [
+              19,
+              26
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              51
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              17
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              51
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B23",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 51,
+          "anchor_ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              60
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              14,
+              31
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              60
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": true,
+          "anchor_ranges": [
+            [
+              33,
+              59
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              60
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B24",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 40,
+          "anchor_ranges": [
+            [
+              0,
+              12
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              72
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": true,
+          "anchor_ranges": [
+            [
+              14,
+              41
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              72
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B25",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 45,
+          "anchor_ranges": [
+            [
+              19,
+              26
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              76
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              17
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              76
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B26",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 48,
+          "anchor_ranges": [
+            [
+              60,
+              67
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              85
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": false,
+          "anchor_ranges": [
+            [
+              69,
+              84
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              85
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B27",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 49,
+          "anchor_ranges": [
+            [
+              8,
+              15
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              36
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              36
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": false,
+          "anchor_ranges": [
+            [
+              17,
+              35
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              36
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B28",
+      "facts": {
+        "age": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "1",
+          "anchor_ranges": [
+            [
+              15,
+              29
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              59
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B29",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 50,
+          "anchor_ranges": [
+            [
+              8,
+              15
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              50
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              0,
+              6
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              50
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "missing",
+          "value": null,
+          "anchor_ranges": [],
+          "ranges": [],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    },
+    {
+      "id": "PREG-B30",
+      "facts": {
+        "age": {
+          "state": "accepted",
+          "value": 43,
+          "anchor_ranges": [
+            [
+              12,
+              19
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              53
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "sex": {
+          "state": "accepted",
+          "value": "2",
+          "anchor_ranges": [
+            [
+              21,
+              27
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              53
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        },
+        "pregnancy": {
+          "state": "accepted",
+          "value": true,
+          "anchor_ranges": [
+            [
+              29,
+              52
+            ]
+          ],
+          "ranges": [
+            [
+              0,
+              53
+            ]
+          ],
+          "context_valid": true,
+          "source": "backend_literal_context"
+        }
+      }
+    }
+  ],
+  "report_sha256": "183a3e07f3002c97a143db1d254fc8a95b4ab0f3678ff28cea7e09447367b87b",
+  "trace_sha256": "676a55a764aa04a9ea263ba9b3cf4abbb963304a55f517dc0d89029ae8cf3b9c"
+}

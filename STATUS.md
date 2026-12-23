@@ -165,3 +165,6 @@ CI 51220831966: preflight SQL aprobado, 50/50 recorridos operativos, 38/50 clasi
 
 ## Objetivo 35 — Embarazo aislado (22-12-2026)
 Política experimental de incertidumbre en aplicabilidad, sin modificar P2 operativo ni protocolo. Replay de 50 fichas originales (49 propuestas), 41/44 -> 44/44 decisiones comparables, cero inferencia adicional; 6 entradas inválidas fuera del denominador. 30 casos nuevos congelados, 90/90 hechos y 30/30 decisiones con propuestas simuladas, 80 pruebas locales aprobadas. Action manual offline/one/border30; inferencia real y ratificación de política pendientes. [Detalle](docs/OBJETIVO35.md).
+
+### O35 — Resultado real y replay de contexto
+CI 51223238025 one aprobado (USD 0,00134175). CI 51223657992 border30: 83/90 extracción estricta, 90/90 certificación, 30/30 decisión, USD 0,02020725; gate estricto rechazado. Replay exacto de 30 propuestas sin llamadas: 90/90 cobertura contextual de hechos certificados, 30/30 decisión, conservando 83/90 extracción original y su gate rojo. Contexto de lectura local separado de anclas originales, limitado a 200 caracteres y cohorte sintética congelada. 84 pruebas locales aprobadas; política experimental pendiente de ratificación e integración, sin cambios de P2. [Detalle](docs/OBJETIVO35.md).
