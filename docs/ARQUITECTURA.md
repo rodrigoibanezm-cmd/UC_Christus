@@ -1,5 +1,23 @@
 # Arquitectura funcional y contrato backend–LLM — EST-01
 
+## Arquitectura vigente — objetivo 38 (22-12-2026)
+
+El código validado en [CI O38](https://github.com/rodrigoibanezm-cmd/UC_Christus/actions/runs/51229414790) es el commit `07dcc43cf9d6a51d80f6e6334e648b6701b5e458`. El flujo final es experimental sobre corpus sintético autorizado, sin despliegue. Conserva el principio rector: el modelo propone, el backend certifica y determina, el médico decide.
+
+| Capa / responsabilidad | Implementación vigente |
+|---|---|
+| Entrada de validación | [run.py](../evaluation/objective38/run.py): verifica propuestas históricas O34/O36 y utiliza RecordedProvider; inyecta ConsolidatedInterpreter mediante un parche de evaluación de FixtureInterpreter O28. |
+| Privacidad, ingreso y P1 | [ingress.py](../uc_christus/ingress.py), [p1_service.py](../uc_christus/p1_service.py): admisión, hechos tipados y evidencia; el [intérprete O38](../evaluation/objective38/interpreter.py) reutiliza O34, O35 y el respaldo temporal O36/O37 bajo control del backend. |
+| Persistencia y P2 | PostgreSQL efímero con migración 016; [p2_service.py](../uc_christus/p2_service.py) selecciona P2 1.2.0 para el contrato consolidado versionado, y conserva la ruta histórica para versiones anteriores. Siete criterios y clasificación, sin modificar las etiquetas ni el protocolo. |
+| Comunicación, P3 y auditoría | Aviso local y revisión humana, journal y MCP de solo lectura; recorrido operacional validado 50/50. |
+| Proveedor vivo | [live.py](../evaluation/objective38/live.py), limitado al corpus sintético; no invocado en el CI O38. |
+
+El flujo consolidado reside en evaluation/ y reutiliza módulos de objetivos anteriores; no es una interfaz estable del runtime. La consolidación en un punto de entrada propio e inyección explícita del intérprete sin parche de prueba queda pendiente de un refactor posterior. El replay exacto depende de propuestas privadas temporales, según [README](../README.md) y [detalle O38](OBJETIVO38.md). El CI aprobó operación y entrega, no el gate clínico estricto; [métricas y límites](ENTREGA.md).
+
+## Arquitectura histórica hasta O13/O14 (referencia)
+
+El contenido siguiente describe el diseño y los contratos en aquella etapa, no el punto de entrada consolidado O38.
+
 Estado: arquitectura lógica consolidada, modelo físico, runtime histórico P1–P3 y MCP local validados en CI. Fecha: 21-12-2026. Corrección arquitectónica vigente: [Objetivo 14 — comprensión semántica local](OBJETIVO14.md), implementación experimental separada del runtime. El flujo y contrato históricos que siguen documentan lo construido hasta el objetivo 13, no la nueva alternativa. Sin despliegue.
 Fuentes: [requisitos del desafío](REQUISITOS.md), protocolo original y [auditoría de datos](AUDITORIA_DATOS.md). La [metodología de diseño](METODOLOGIA_DISENO.md) define las responsabilidades canónicas; [STATUS.md](../STATUS.md) mantiene el estado vigente.
 

@@ -8,12 +8,12 @@ Se incorpora el hecho other_study con estado window_answer (booleano, inicio, fi
 - O34 inicial: 38/50 clasificaciones, 299/308 criterios, 2 falsos candidatos.
 - Consolidado O38 sobre las mismas propuestas O34 + O36: 41/50 clasificaciones, 304/308 criterios, 0 falsos candidatos, 0 falsos descartes. Una activación del respaldo, 50 propuestas históricas leídas, cero llamadas nuevas. [Detalle por ficha](../evaluation/objective38/projected.json).
 - Pendientes sin modificar etiquetas: 3 discrepancias renales sin unidad (política conservadora), 1 discrepancia en el límite exacto de estudio (O29 frente a regla inclusiva), 5 entradas no clínicas que el sistema clasifica revisar (no convertir silencio de campos en entrada inválida por heurística). No corresponde declarar 100% de elegibilidad ni aptitud clínica.
-- Pruebas unitarias locales: 96 aprobadas. PostgreSQL/psycopg no disponibles localmente. Validación operacional de esta versión pendiente en GitHub.
+- Pruebas unitarias locales: 96 aprobadas. PostgreSQL/psycopg no disponibles localmente. La validación operacional quedó pendiente en ese momento y posteriormente fue confirmada en CI (ver resultado inferior).
 
 ## Validación integral
 Action manual Objective 38 - consolidated operational replay. Descarga métricas y propuestas sintéticas de O34 51220831966 y O36 51226647446 desde los artefactos privados de Actions, verifica integridad y reproduce el recorrido PostgreSQL efímero P1/P2/P3, avisos y revisión. No requiere clave Gemini. Propuestas no incorporadas al repositorio ni reexportadas; se eliminan al finalizar. Los artefactos históricos de propuestas tienen retención de un día; si expiran, la reproducción exacta no puede ejecutarse sin copias autorizadas. Las métricas no incluyen notas crudas. La ejecución de esta prueba no constituye una nueva validación de extracción del modelo.
 
-Gate operacional: 50 recorridos completos, 50 lecturas de propuesta, 1 respaldo, 0 llamadas; gate de entrega del benchmark proyectado: 41/50, 304/308, 0 falsos candidatos o descartes, además del gate operacional. **Gate clínico estricto de 50/50 y 308/308 permanece rechazado**, independientemente del estado verde del gate operacional/de entrega. Esta distinción conserva la transparencia y no relaja las referencias. No se afirma resultado de Action antes de ejecutarlo.
+Gate operacional: 50 recorridos completos, 50 lecturas de propuesta, 1 respaldo, 0 llamadas; gate de entrega del benchmark proyectado: 41/50, 304/308, 0 falsos candidatos o descartes, además del gate operacional. **Gate clínico estricto de 50/50 y 308/308 permanece rechazado**, independientemente del estado verde del gate operacional/de entrega. Esta distinción conserva la transparencia y no relaja las referencias. El resultado confirmado del Action se consigna en la sección siguiente.
 
 ```bash
 python -m unittest evaluation.objective38.test_run
