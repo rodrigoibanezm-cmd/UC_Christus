@@ -188,3 +188,6 @@ La gramática positiva del objetivo 13 tuvo cobertura insuficiente en la cohorte
 
 ### Objetivo 34 — Integración de fechas y VFG
 [Contrato, evidencia y límites](docs/OBJETIVO34.md) y [Action manual](.github/workflows/objective34.yml): offline por defecto, one y full. Una llamada Gemini por ficha sintética admitida, nueve hechos certificados, siete criterios P2, trazabilidad P3 y avisos mediante el recorrido existente. Incluye preflight PostgreSQL efímero sin API obligatorio antes de cualquier inferencia. 75 pruebas locales aprobadas; validación SQL y benchmark real pendientes. Etiquetas históricas intactas.
+
+### Objetivo 35 — Embarazo aislado
+[Experimento y resultados](docs/OBJETIVO35.md), [Action manual](.github/workflows/objective35.yml) offline/one/border30. Replay O34: 44/44 comparables frente a 41/44, sin nuevas llamadas. 30 casos de borde y 80 unitarias locales aprobadas. P2 operativo y reglas originales intactos; pendiente inferencia de borde y ratificación de política.

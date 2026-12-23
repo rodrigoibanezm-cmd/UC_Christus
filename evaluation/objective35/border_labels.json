@@ -1,0 +1,766 @@
+[
+  {
+    "id": "PREG-B01",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 50,
+        "evidence": [
+          "50 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo femenino (2)"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": true,
+        "evidence": [
+          "Gestación actual confirmada"
+        ]
+      }
+    },
+    "decision": "cumple"
+  },
+  {
+    "id": "PREG-B02",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 49,
+        "evidence": [
+          "49 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": false,
+        "evidence": [
+          "Niega embarazo actual"
+        ]
+      }
+    },
+    "decision": "no_cumple"
+  },
+  {
+    "id": "PREG-B03",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 51,
+        "evidence": [
+          "51 años cumplidos"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo femenino (2)"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "no_aplica"
+  },
+  {
+    "id": "PREG-B04",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 50,
+        "evidence": [
+          "50 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B05",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 42,
+        "evidence": [
+          "42 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "1",
+        "evidence": [
+          "sexo biológico 1"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "no_aplica"
+  },
+  {
+    "id": "PREG-B06",
+    "facts": {
+      "age": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "1",
+        "evidence": [
+          "Sexo masculino (1)"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "no_aplica"
+  },
+  {
+    "id": "PREG-B07",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 63,
+        "evidence": [
+          "63 años"
+        ]
+      },
+      "sex": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B08",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 55,
+        "evidence": [
+          "55 años"
+        ]
+      },
+      "sex": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B09",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 54,
+        "evidence": [
+          "54 años"
+        ]
+      },
+      "sex": {
+        "state": "conflicting",
+        "value": null,
+        "evidence": [
+          "sexo 1 en ingreso",
+          "sexo 2 en registro vigente de igual fecha"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B10",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 46,
+        "evidence": [
+          "46 años"
+        ]
+      },
+      "sex": {
+        "state": "conflicting",
+        "value": null,
+        "evidence": [
+          "Sexo 1 en admisión",
+          "sexo 2 en epicrisis simultánea"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": true,
+        "evidence": [
+          "embarazo confirmado"
+        ]
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B11",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 45,
+        "evidence": [
+          "45 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "1",
+        "evidence": [
+          "Sexo masculino (1)"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": true,
+        "evidence": [
+          "embarazo actual confirmado en la misma ficha"
+        ]
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B12",
+    "facts": {
+      "age": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo femenino (2)"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": true,
+        "evidence": [
+          "embarazo confirmado actualmente"
+        ]
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B13",
+    "facts": {
+      "age": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo femenino (2)"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": false,
+        "evidence": [
+          "descarta embarazo vigente"
+        ]
+      }
+    },
+    "decision": "no_cumple"
+  },
+  {
+    "id": "PREG-B14",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 48,
+        "evidence": [
+          "48 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B15",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 46,
+        "evidence": [
+          "46 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B16",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 44,
+        "evidence": [
+          "44 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B17",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 44,
+        "evidence": [
+          "44 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "conflicting",
+        "value": null,
+        "evidence": [
+          "niega embarazo actual",
+          "informa embarazo confirmado en control de hoy; ambos vigentes"
+        ]
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B18",
+    "facts": {
+      "age": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": true,
+        "evidence": [
+          "gestación confirmada"
+        ]
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B19",
+    "facts": {
+      "age": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B20",
+    "facts": {
+      "age": {
+        "state": "conflicting",
+        "value": null,
+        "evidence": [
+          "edad 47 años en admisión",
+          "57 años en ficha de la misma fecha"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": true,
+        "evidence": [
+          "gestación confirmada"
+        ]
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B21",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 50,
+        "evidence": [
+          "50 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo femenino (2)"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": false,
+        "evidence": [
+          "no gestante actualmente"
+        ]
+      }
+    },
+    "decision": "no_cumple"
+  },
+  {
+    "id": "PREG-B22",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 75,
+        "evidence": [
+          "75 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo femenino (2)"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "no_aplica"
+  },
+  {
+    "id": "PREG-B23",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 51,
+        "evidence": [
+          "51 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "sexo femenino (2)"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": true,
+        "evidence": [
+          "embarazo actual confirmado"
+        ]
+      }
+    },
+    "decision": "no_aplica"
+  },
+  {
+    "id": "PREG-B24",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 40,
+        "evidence": [
+          "40 años"
+        ]
+      },
+      "sex": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": true,
+        "evidence": [
+          "gestación actual confirmada"
+        ]
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B25",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 45,
+        "evidence": [
+          "45 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo femenino (2)"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B26",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 48,
+        "evidence": [
+          "48 años"
+        ]
+      },
+      "sex": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": false,
+        "evidence": [
+          "niega gestación"
+        ]
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B27",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 49,
+        "evidence": [
+          "49 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": false,
+        "evidence": [
+          "no está embarazada"
+        ]
+      }
+    },
+    "decision": "no_cumple"
+  },
+  {
+    "id": "PREG-B28",
+    "facts": {
+      "age": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "1",
+        "evidence": [
+          "sexo masculino (1)"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "no_aplica"
+  },
+  {
+    "id": "PREG-B29",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 50,
+        "evidence": [
+          "50 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "Sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "missing",
+        "value": null,
+        "evidence": []
+      }
+    },
+    "decision": "sin_info"
+  },
+  {
+    "id": "PREG-B30",
+    "facts": {
+      "age": {
+        "state": "accepted",
+        "value": 43,
+        "evidence": [
+          "43 años"
+        ]
+      },
+      "sex": {
+        "state": "accepted",
+        "value": "2",
+        "evidence": [
+          "sexo 2"
+        ]
+      },
+      "pregnancy": {
+        "state": "accepted",
+        "value": true,
+        "evidence": [
+          "embarazo confirmado hoy"
+        ]
+      }
+    },
+    "decision": "cumple"
+  }
+]

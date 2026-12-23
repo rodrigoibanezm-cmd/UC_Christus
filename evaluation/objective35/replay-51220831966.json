@@ -1,0 +1,796 @@
+{
+  "source_run_id": "5d621a53a1a3499989c8802182cfa183",
+  "source_commit": "58279296192282575e391379f66a5b5c1d748b2d",
+  "rows": [
+    {
+      "id": "EST01-001",
+      "comparable": true,
+      "expected": [
+        "sin_info"
+      ],
+      "before": "no_aplica",
+      "after": "sin_info",
+      "reason": "sex_not_certified",
+      "certification": {
+        "age": "accepted",
+        "sex": "missing",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-002",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-003",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-004",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-005",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-006",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-007",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-008",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-009",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-010",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-011",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "missing",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-012",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-013",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "missing",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-014",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-015",
+      "comparable": true,
+      "expected": [
+        "sin_info"
+      ],
+      "before": "sin_info",
+      "after": "sin_info",
+      "reason": "pregnancy_not_certified",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-016",
+      "comparable": false,
+      "expected": [
+        "sin_info"
+      ],
+      "before": "sin_info",
+      "after": "sin_info",
+      "reason": "sex_not_certified",
+      "certification": {
+        "age": "missing",
+        "sex": "missing",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-017",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "conflicting",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-018",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-019",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-020",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "conflicting",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-021",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-022",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-023",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-024",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-025",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-026",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-027",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "missing",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-028",
+      "comparable": false,
+      "expected": [
+        "sin_info"
+      ],
+      "before": "sin_info",
+      "after": "sin_info",
+      "reason": "sex_not_certified",
+      "certification": {
+        "age": "missing",
+        "sex": "missing",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-029",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-030",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-031",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-032",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-033",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-034",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-035",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-036",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-037",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-038",
+      "comparable": true,
+      "expected": [
+        "sin_info"
+      ],
+      "before": "no_aplica",
+      "after": "sin_info",
+      "reason": "sex_not_certified",
+      "certification": {
+        "age": "accepted",
+        "sex": "missing",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-039",
+      "comparable": false,
+      "expected": [
+        "sin_info"
+      ],
+      "before": "sin_info",
+      "after": "sin_info",
+      "reason": "sex_not_certified",
+      "certification": {
+        "age": "missing",
+        "sex": "missing",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-040",
+      "comparable": true,
+      "expected": [
+        "sin_info"
+      ],
+      "before": "no_aplica",
+      "after": "sin_info",
+      "reason": "sex_not_certified",
+      "certification": {
+        "age": "accepted",
+        "sex": "conflicting",
+        "pregnancy": "accepted"
+      }
+    },
+    {
+      "id": "EST01-041",
+      "comparable": false,
+      "expected": [
+        "sin_info"
+      ],
+      "before": "sin_info",
+      "after": "sin_info",
+      "reason": "sex_not_certified",
+      "certification": {
+        "age": "missing",
+        "sex": "missing",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-042",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "age_not_applicable",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "accepted"
+      }
+    },
+    {
+      "id": "EST01-043",
+      "comparable": false,
+      "expected": [
+        "sin_info"
+      ],
+      "before": "sin_info",
+      "after": "sin_info",
+      "reason": "sex_not_certified",
+      "certification": {
+        "age": "missing",
+        "sex": "missing",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-044",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-045",
+      "comparable": true,
+      "expected": [
+        "sin_info"
+      ],
+      "before": "sin_info",
+      "after": "sin_info",
+      "reason": "pregnancy_not_certified",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-046",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-047",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-048",
+      "comparable": true,
+      "expected": [
+        "cumple"
+      ],
+      "before": "cumple",
+      "after": "cumple",
+      "reason": "pregnancy_present",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "accepted"
+      }
+    },
+    {
+      "id": "EST01-049",
+      "comparable": true,
+      "expected": [
+        "no_cumple",
+        "no_aplica"
+      ],
+      "before": "no_aplica",
+      "after": "no_aplica",
+      "reason": "male_sex",
+      "certification": {
+        "age": "accepted",
+        "sex": "accepted",
+        "pregnancy": "missing"
+      }
+    },
+    {
+      "id": "EST01-050",
+      "comparable": false,
+      "expected": [
+        "sin_info"
+      ],
+      "before": null,
+      "after": null
+    }
+  ],
+  "summary": {
+    "selected": 50,
+    "replayed": 49,
+    "comparable": 44,
+    "before_correct": 41,
+    "after_correct": 44,
+    "new_api_attempts": 0
+  }
+}

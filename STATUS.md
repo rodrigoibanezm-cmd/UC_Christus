@@ -159,3 +159,9 @@ CI 51217030546 (original50): 50/50 fichas, 49 llamadas, USD 0,01940025, gate com
 
 ## Objetivo 34 — Integración temporal y renal (22-12-2026)
 Contrato integrado de nueve hechos en una llamada Gemini por ficha admitida, P1/P2/P3 operativos, P2 1.1.0 acepta intervalos y participación fechada sin inventar término. Reglas y etiquetas congeladas; VFG sin unidad = sin_info. 75 pruebas locales aprobadas; preflight operacional PostgreSQL simulado y benchmark real pendientes en Action manual. Traza temporal y replay P1/P2 sin llamadas nuevas. USD 0 de inferencia durante implementación. [Detalle](docs/OBJETIVO34.md).
+
+### O34 — Resultado full
+CI 51220831966: preflight SQL aprobado, 50/50 recorridos operativos, 38/50 clasificación, 299/308 criterios, 2 falsos candidatos, 0 descartes de candidatos, 49 llamadas, USD 0,11528664, gate rechazado. Replay integral reprodujo exactamente métricas sin nuevas llamadas.
+
+## Objetivo 35 — Embarazo aislado (22-12-2026)
+Política experimental de incertidumbre en aplicabilidad, sin modificar P2 operativo ni protocolo. Replay de 50 fichas originales (49 propuestas), 41/44 -> 44/44 decisiones comparables, cero inferencia adicional; 6 entradas inválidas fuera del denominador. 30 casos nuevos congelados, 90/90 hechos y 30/30 decisiones con propuestas simuladas, 80 pruebas locales aprobadas. Action manual offline/one/border30; inferencia real y ratificación de política pendientes. [Detalle](docs/OBJETIVO35.md).
