@@ -196,3 +196,6 @@ Resultado real O35: 30/30 decisiones, 90/90 certificación, 83/90 extracción es
 
 ### Objetivo 36 — Respaldo temporal dirigido
 [Experimento](docs/OBJETIVO36.md) y [Action manual](.github/workflows/objective36.yml) offline/rejected/boundary. Únicamente las dos discrepancias históricas de otro estudio; una pregunta semántica directa con ventana inclusiva calculada por backend, respuesta booleana/null y evidencia. No cambia el motor operativo ni etiquetas. 87 unitarias locales aprobadas; pruebas reales pendientes.
+
+### Objetivo 37 — Integración offline de respaldo temporal
+[Diseño y replay](docs/OBJETIVO37.md), [Action manual sin API](.github/workflows/objective37.yml). Una activación de respaldo en 50 fichas; criterio otro estudio 42/44 -> 43/44, sin llamadas adicionales. 92 unitarias locales aprobadas. Evaluación sombra; P2 operativo, P3, protocolo y etiquetas intactos.

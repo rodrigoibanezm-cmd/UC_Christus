@@ -17,3 +17,6 @@ python -m unittest evaluation.objective36.test_run
 python -m evaluation.objective36.replay --input objective36-inference.json --trace objective36-proposals.json --output replay.json
 ```
 Pruebas simuladas de ambos scopes, límites, tipos, citas inventadas, alcance y trazabilidad aprobadas; 87 unitarias locales. USD 0 de inferencia durante implementación. Resultados reales pendientes.
+
+## Resultado de los Actions
+CI 51226647446 rejected: no_cumple correcto contra O32 y O29; contrato y contexto válidos, USD 0,00035325. CI 51226769086 boundary: cumple correcto contra O32 y P2, discrepante con O29 (sin_info); contrato y contexto válidos, USD 0,00036150. Ambas pruebas con gate temporal aprobado, ninguna modificación de etiquetas. [Integración experimental offline siguiente](OBJETIVO37.md).

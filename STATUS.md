@@ -171,3 +171,9 @@ CI 51223238025 one aprobado (USD 0,00134175). CI 51223657992 border30: 83/90 ext
 
 ## Objetivo 36 — Respaldo temporal dirigido (22-12-2026)
 Experimento acotado a las dos discrepancias de otro estudio de O34: EST01-019 rechazo semántico del normalizador y EST01-015 discrepancia de etiquetas en frontera inclusiva (no error del motor). Contrato booleano/null y evidencia literal, ventana calculada por backend, sin ampliar parser ni cambiar P2. Action manual offline/rejected/boundary, una llamada por scope, simulación de ambas aprobada; 87 unitarias locales. USD 0 adicionales, inferencia real y decisión de integración pendientes. No se repiten los 42 casos correctos. [Detalle](docs/OBJETIVO36.md).
+
+### O36 — Resultado real
+CI 51226647446 y 51226769086: 2/2 decisiones temporales y evidencias válidas (O32), una discrepancia con O29 en límite exacto conservada. USD 0,00071475 en dos llamadas.
+
+## Objetivo 37 — Integración offline del respaldo (22-12-2026)
+Replay 50 fichas O34 y dos propuestas O36: una activación del respaldo ante rechazo formal, ninguna activación por frontera, invalidez, contradicción o ausencia. 42/44 -> 43/44 otro estudio; 299/308 -> 300/308 criterios y 38/50 -> 39/50 clasificación proyectada. 92 pruebas locales. Cero nuevas llamadas. Integración experimental en evaluación sombra, no modifica runtime P1/P2/P3 ni activa proveedor vivo, conserva los otros seis criterios. Pendiente persistencia de hecho temporal con ventana y trazabilidad operativa si se autoriza. [Detalle](docs/OBJETIVO37.md).

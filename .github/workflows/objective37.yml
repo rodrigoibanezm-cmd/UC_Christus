@@ -1,0 +1,22 @@
+name: Objective 37 - offline fallback integration
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify unchanged operational runtime and frozen references
+        run: |
+          set -euo pipefail
+          git diff --exit-code 0a5e4290e30d5f84e94b3e289d8064bbe006bc3f HEAD -- uc_christus db data/original evaluation/objective25 evaluation/objective27 evaluation/objective28 evaluation/objective29 evaluation/objective31.py evaluation/objective31_run.py evaluation/objective32 evaluation/objective33 evaluation/objective34 evaluation/objective35 evaluation/objective36
+          python -m unittest tests.test_p1 tests.test_local_evidence tests.test_p2 evaluation.objective14.test_semantic evaluation.objective25.test_run evaluation.objective27.test_run evaluation.objective28.test_run evaluation.objective29.test_run evaluation.test_objective31 evaluation.objective32.test_run evaluation.objective33.test_run evaluation.objective34.test_run evaluation.objective35.test_run evaluation.objective36.test_run evaluation.objective37.test_run

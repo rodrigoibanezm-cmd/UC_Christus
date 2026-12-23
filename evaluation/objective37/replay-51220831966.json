@@ -1,0 +1,793 @@
+{
+  "source_run_id": "5d621a53a1a3499989c8802182cfa183",
+  "source_commit": "58279296192282575e391379f66a5b5c1d748b2d",
+  "summary": {
+    "selected": 50,
+    "comparable": 44,
+    "other_before_correct": 42,
+    "other_after_correct": 43,
+    "criteria_total": 308,
+    "criteria_before_correct": 299,
+    "criteria_after_correct": 300,
+    "classification_before_correct": 38,
+    "classification_after_correct": 39,
+    "fallback_activations": 1,
+    "recorded_proposals_available": 2,
+    "recorded_proposals_used": 1,
+    "new_api_attempts": 0
+  },
+  "rows": [
+    {
+      "id": "EST01-001",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-002",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-003",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "sin_info",
+      "other_after": "sin_info",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "missing",
+        "primary_reason": "missing",
+        "primary_decision": "sin_info",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-004",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "sin_info",
+      "other_after": "sin_info",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "missing",
+        "primary_reason": "missing",
+        "primary_decision": "sin_info",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-005",
+      "before": "no_candidato",
+      "after": "no_candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "no_candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-006",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-007",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-008",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "sin_info",
+      "other_after": "sin_info",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "conflicting",
+        "primary_reason": "conflicting",
+        "primary_decision": "sin_info",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-009",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-010",
+      "before": "candidato",
+      "after": "candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-011",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-012",
+      "before": "no_candidato",
+      "after": "no_candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "no_candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-013",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-014",
+      "before": "no_candidato",
+      "after": "no_candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "no_candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-015",
+      "before": "no_candidato",
+      "after": "no_candidato",
+      "other_before": "cumple",
+      "other_after": "cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified",
+        "primary_decision": "cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-016",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "sin_info",
+      "other_after": "sin_info",
+      "expected": "entrada_invalida",
+      "audit": {
+        "primary_state": "missing",
+        "primary_reason": "missing",
+        "primary_decision": "sin_info",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-017",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-018",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "no_candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-019",
+      "before": "revisar",
+      "after": "candidato",
+      "other_before": "sin_info",
+      "other_after": "no_cumple",
+      "expected": "candidato",
+      "audit": {
+        "primary_state": "rejected",
+        "primary_reason": "expression_not_complete_or_ambiguous",
+        "primary_decision": "sin_info",
+        "mechanism": "fallback_literal_proposal",
+        "fallback_attempts": 1,
+        "anchor": [
+          194,
+          201
+        ],
+        "fallback": {
+          "valid": true,
+          "reason": "literal_contract_valid",
+          "value": false,
+          "decision": "no_cumple",
+          "ranges": [
+            [
+              172,
+              221
+            ]
+          ]
+        },
+        "reason": "literal_window_answer"
+      }
+    },
+    {
+      "id": "EST01-020",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-021",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-022",
+      "before": "no_candidato",
+      "after": "no_candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "no_candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-023",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-024",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-025",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "sin_info",
+      "other_after": "sin_info",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "invalid",
+        "primary_reason": "future_or_inverted_interval",
+        "primary_decision": "sin_info",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-026",
+      "before": "no_candidato",
+      "after": "no_candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "no_candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-027",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-028",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "sin_info",
+      "other_after": "sin_info",
+      "expected": "entrada_invalida",
+      "audit": {
+        "primary_state": "missing",
+        "primary_reason": "missing",
+        "primary_decision": "sin_info",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-029",
+      "before": "candidato",
+      "after": "candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-030",
+      "before": "no_candidato",
+      "after": "no_candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "no_candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-031",
+      "before": "candidato",
+      "after": "candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-032",
+      "before": "candidato",
+      "after": "candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-033",
+      "before": "candidato",
+      "after": "candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-034",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-035",
+      "before": "candidato",
+      "after": "candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-036",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "sin_info",
+      "other_after": "sin_info",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "conflicting",
+        "primary_reason": "conflicting",
+        "primary_decision": "sin_info",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-037",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-038",
+      "before": "candidato",
+      "after": "candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-039",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "sin_info",
+      "other_after": "sin_info",
+      "expected": "entrada_invalida",
+      "audit": {
+        "primary_state": "missing",
+        "primary_reason": "missing",
+        "primary_decision": "sin_info",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-040",
+      "before": "candidato",
+      "after": "candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-041",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "sin_info",
+      "other_after": "sin_info",
+      "expected": "entrada_invalida",
+      "audit": {
+        "primary_state": "missing",
+        "primary_reason": "missing",
+        "primary_decision": "sin_info",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-042",
+      "before": "candidato",
+      "after": "candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-043",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "sin_info",
+      "other_after": "sin_info",
+      "expected": "entrada_invalida",
+      "audit": {
+        "primary_state": "missing",
+        "primary_reason": "missing",
+        "primary_decision": "sin_info",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-044",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-045",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-046",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "revisar",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-047",
+      "before": "revisar",
+      "after": "revisar",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "no_candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-048",
+      "before": "no_candidato",
+      "after": "no_candidato",
+      "other_before": "no_cumple",
+      "other_after": "no_cumple",
+      "expected": "no_candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified_study_status",
+        "primary_decision": "no_cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-049",
+      "before": "no_candidato",
+      "after": "no_candidato",
+      "other_before": "cumple",
+      "other_after": "cumple",
+      "expected": "no_candidato",
+      "audit": {
+        "primary_state": "accepted",
+        "primary_reason": "certified",
+        "primary_decision": "cumple",
+        "mechanism": "primary",
+        "fallback_attempts": 0
+      }
+    },
+    {
+      "id": "EST01-050",
+      "before": "entrada_invalida",
+      "after": "entrada_invalida",
+      "other_before": null,
+      "other_after": null,
+      "expected": "entrada_invalida",
+      "audit": {
+        "mechanism": "empty_blocked",
+        "fallback_attempts": 0
+      }
+    }
+  ],
+  "input_sha256": [
+    "7dd405e895f9ab42462fe20bcca9d09c78f703cecc9e88d4f8de437fc8413e60",
+    "d5c75f02bb5a3569bff46fe396d8bcc6a0c794de2fde7a8c3556c53bf64d7982",
+    "a2fa8ee83a14a4d0c2099e0ebdeefa52b6285003ee9784991603dab0bb87d9d9",
+    "1f27373d228d346ec654172ce3abc6fd8fc03440c5f9af0b640546b44e9f541d",
+    "7e96cbf0669adaf8775aa320dd83b629834057c400901b1ebef3781a981d1682",
+    "3bf61447c40e199ed497473668043b5f50ab8328f6aab8b416b7bc68c84f6abf"
+  ]
+}
